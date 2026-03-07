@@ -1,5 +1,6 @@
 import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
+import { eq } from "drizzle-orm";
 import { coffee_products, vinyl_records } from "./schema/products";
 import { moods, mood_pairings } from "./schema/moods";
 import { users } from "./schema/users";
@@ -10,21 +11,17 @@ async function seed() {
 
   console.log("Seeding database...");
 
-  // Seed users
-  const [demoUser] = await db
-    .insert(users)
-    .values({
+  await db.transaction(async (tx) => {
+    // Seed users
+    await tx.insert(users).values({
       email: "demo@example.com",
       name: "Demo User",
       password_hash: "placeholder_hash",
       role: "customer",
-    })
-    .returning();
+    });
 
-  // Seed coffee products
-  const coffees = await db
-    .insert(coffee_products)
-    .values([
+    // Seed coffee products
+    const coffeeData = [
       {
         name: "Ethiopian Yirgacheffe",
         slug: "ethiopian-yirgacheffe",
@@ -113,13 +110,11 @@ async function seed() {
         price: 1799,
         stock_level: 8,
       },
-    ])
-    .returning();
+    ];
+    await tx.insert(coffee_products).values(coffeeData);
 
-  // Seed vinyl records
-  const vinyls = await db
-    .insert(vinyl_records)
-    .values([
+    // Seed vinyl records
+    const vinylData = [
       {
         title: "Kind of Blue",
         slug: "kind-of-blue",
@@ -200,13 +195,11 @@ async function seed() {
         price: 3199,
         stock_level: 12,
       },
-    ])
-    .returning();
+    ];
+    await tx.insert(vinyl_records).values(vinylData);
 
-  // Seed moods
-  const moodData = await db
-    .insert(moods)
-    .values([
+    // Seed moods
+    const moodValues = [
       {
         name: "Slow Morning",
         slug: "slow-morning",
@@ -242,103 +235,127 @@ async function seed() {
           "Bright, vibrant, alive. Bold coffees and upbeat records for weekends that refuse to sit still.",
         colour: "#E07452",
       },
-    ])
-    .returning();
+    ];
+    await tx.insert(moods).values(moodValues);
 
-  // Seed mood pairings
-  await db.insert(mood_pairings).values([
-    {
-      mood_id: moodData[0].id, // Slow Morning
-      coffee_id: coffees[1].id, // Colombian Supremo
-      vinyl_id: vinyls[4].id, // Blue - Joni Mitchell
-      description:
-        "The caramel warmth of Colombian Supremo and Joni Mitchell's tender poetry — a slow morning ritual that feeds the soul.",
-    },
-    {
-      mood_id: moodData[0].id, // Slow Morning
-      coffee_id: coffees[5].id, // Brazilian Santos
-      vinyl_id: vinyls[0].id, // Kind of Blue
-      description:
-        "Smooth, low-acid Brazilian Santos paired with Miles Davis's languid cool. Time stretches. The morning is yours.",
-    },
-    {
-      mood_id: moodData[1].id, // Creative Focus
-      coffee_id: coffees[0].id, // Ethiopian Yirgacheffe
-      vinyl_id: vinyls[1].id, // In Rainbows
-      description:
-        "The bright blueberry spark of Yirgacheffe meets Radiohead's layered textures. Every sip unlocks a new idea.",
-    },
-    {
-      mood_id: moodData[1].id, // Creative Focus
-      coffee_id: coffees[3].id, // Kenyan AA
-      vinyl_id: vinyls[3].id, // Ziggy Stardust
-      description:
-        "Bold Kenyan acidity and Bowie's theatrical energy — a pairing that demands you create something extraordinary.",
-    },
-    {
-      mood_id: moodData[2].id, // Evening Wind Down
-      coffee_id: coffees[2].id, // Sumatra Mandheling
-      vinyl_id: vinyls[2].id, // Blonde
-      description:
-        "Dark, earthy Sumatra and Frank Ocean's dreamlike intimacy. The evening dissolves into velvet.",
-    },
-    {
-      mood_id: moodData[2].id, // Evening Wind Down
-      coffee_id: coffees[4].id, // Guatemala Antigua
-      vinyl_id: vinyls[5].id, // Vespertine
-      description:
-        "Warm spice of Antigua alongside Bjork's crystalline world. A twilight pairing that glitters and soothes.",
-    },
-    {
-      mood_id: moodData[3].id, // Rainy Sunday
-      coffee_id: coffees[2].id, // Sumatra Mandheling
-      vinyl_id: vinyls[4].id, // Blue
-      description:
-        "Earthy Sumatra depth and Joni's raw vulnerability. The rain on the window becomes the percussion.",
-    },
-    {
-      mood_id: moodData[3].id, // Rainy Sunday
-      coffee_id: coffees[5].id, // Brazilian Santos
-      vinyl_id: vinyls[7].id, // A Love Supreme
-      description:
-        "Comforting Brazilian smoothness and Coltrane's spiritual journey. A rainy afternoon becomes a meditation.",
-    },
-    {
-      mood_id: moodData[4].id, // Weekend Energy
-      coffee_id: coffees[3].id, // Kenyan AA
-      vinyl_id: vinyls[3].id, // Ziggy Stardust
-      description:
-        "Vibrant Kenyan brightness meets Bowie's electric showmanship. The weekend starts NOW.",
-    },
-    {
-      mood_id: moodData[4].id, // Weekend Energy
-      coffee_id: coffees[0].id, // Ethiopian Yirgacheffe
-      vinyl_id: vinyls[6].id, // Rumours
-      description:
-        "Floral Ethiopian sparkle and Fleetwood Mac's infectious hooks. Energy, joy, and just a touch of drama.",
-    },
-    {
-      mood_id: moodData[1].id, // Creative Focus
-      coffee_id: coffees[6].id, // Costa Rica Tarrazu
-      vinyl_id: vinyls[5].id, // Vespertine
-      description:
-        "Honeyed Tarrazu sweetness and Bjork's delicate soundscapes. Creativity flows like warm light through a window.",
-    },
-    {
-      mood_id: moodData[0].id, // Slow Morning
-      coffee_id: coffees[7].id, // Rwanda Bourbon
-      vinyl_id: vinyls[7].id, // A Love Supreme
-      description:
-        "Tea-like Rwandan elegance and Coltrane's devotional warmth. A slow morning that touches the transcendent.",
-    },
-  ]);
+    // Helper to look up IDs by slug (safe against insertion order)
+    async function coffeeId(slug: string) {
+      const [row] = await tx
+        .select({ id: coffee_products.id })
+        .from(coffee_products)
+        .where(eq(coffee_products.slug, slug));
+      return row.id;
+    }
+    async function vinylId(slug: string) {
+      const [row] = await tx
+        .select({ id: vinyl_records.id })
+        .from(vinyl_records)
+        .where(eq(vinyl_records.slug, slug));
+      return row.id;
+    }
+    async function moodId(slug: string) {
+      const [row] = await tx
+        .select({ id: moods.id })
+        .from(moods)
+        .where(eq(moods.slug, slug));
+      return row.id;
+    }
+
+    // Seed mood pairings (using slug lookups instead of array indices)
+    await tx.insert(mood_pairings).values([
+      {
+        mood_id: await moodId("slow-morning"),
+        coffee_id: await coffeeId("colombian-supremo"),
+        vinyl_id: await vinylId("blue"),
+        description:
+          "The caramel warmth of Colombian Supremo and Joni Mitchell's tender poetry — a slow morning ritual that feeds the soul.",
+      },
+      {
+        mood_id: await moodId("slow-morning"),
+        coffee_id: await coffeeId("brazilian-santos"),
+        vinyl_id: await vinylId("kind-of-blue"),
+        description:
+          "Smooth, low-acid Brazilian Santos paired with Miles Davis's languid cool. Time stretches. The morning is yours.",
+      },
+      {
+        mood_id: await moodId("creative-focus"),
+        coffee_id: await coffeeId("ethiopian-yirgacheffe"),
+        vinyl_id: await vinylId("in-rainbows"),
+        description:
+          "The bright blueberry spark of Yirgacheffe meets Radiohead's layered textures. Every sip unlocks a new idea.",
+      },
+      {
+        mood_id: await moodId("creative-focus"),
+        coffee_id: await coffeeId("kenyan-aa"),
+        vinyl_id: await vinylId("ziggy-stardust"),
+        description:
+          "Bold Kenyan acidity and Bowie's theatrical energy — a pairing that demands you create something extraordinary.",
+      },
+      {
+        mood_id: await moodId("evening-wind-down"),
+        coffee_id: await coffeeId("sumatra-mandheling"),
+        vinyl_id: await vinylId("blonde"),
+        description:
+          "Dark, earthy Sumatra and Frank Ocean's dreamlike intimacy. The evening dissolves into velvet.",
+      },
+      {
+        mood_id: await moodId("evening-wind-down"),
+        coffee_id: await coffeeId("guatemala-antigua"),
+        vinyl_id: await vinylId("vespertine"),
+        description:
+          "Warm spice of Antigua alongside Bjork's crystalline world. A twilight pairing that glitters and soothes.",
+      },
+      {
+        mood_id: await moodId("rainy-sunday"),
+        coffee_id: await coffeeId("sumatra-mandheling"),
+        vinyl_id: await vinylId("blue"),
+        description:
+          "Earthy Sumatra depth and Joni's raw vulnerability. The rain on the window becomes the percussion.",
+      },
+      {
+        mood_id: await moodId("rainy-sunday"),
+        coffee_id: await coffeeId("brazilian-santos"),
+        vinyl_id: await vinylId("a-love-supreme"),
+        description:
+          "Comforting Brazilian smoothness and Coltrane's spiritual journey. A rainy afternoon becomes a meditation.",
+      },
+      {
+        mood_id: await moodId("weekend-energy"),
+        coffee_id: await coffeeId("kenyan-aa"),
+        vinyl_id: await vinylId("ziggy-stardust"),
+        description:
+          "Vibrant Kenyan brightness meets Bowie's electric showmanship. The weekend starts NOW.",
+      },
+      {
+        mood_id: await moodId("weekend-energy"),
+        coffee_id: await coffeeId("ethiopian-yirgacheffe"),
+        vinyl_id: await vinylId("rumours"),
+        description:
+          "Floral Ethiopian sparkle and Fleetwood Mac's infectious hooks. Energy, joy, and just a touch of drama.",
+      },
+      {
+        mood_id: await moodId("creative-focus"),
+        coffee_id: await coffeeId("costa-rica-tarrazu"),
+        vinyl_id: await vinylId("vespertine"),
+        description:
+          "Honeyed Tarrazu sweetness and Bjork's delicate soundscapes. Creativity flows like warm light through a window.",
+      },
+      {
+        mood_id: await moodId("slow-morning"),
+        coffee_id: await coffeeId("rwanda-bourbon"),
+        vinyl_id: await vinylId("a-love-supreme"),
+        description:
+          "Tea-like Rwandan elegance and Coltrane's devotional warmth. A slow morning that touches the transcendent.",
+      },
+    ]);
+  });
 
   console.log("Seeding complete!");
-  console.log(`  Users: 1`);
-  console.log(`  Coffee products: ${coffees.length}`);
-  console.log(`  Vinyl records: ${vinyls.length}`);
-  console.log(`  Moods: ${moodData.length}`);
-  console.log(`  Pairings: 12`);
+  console.log("  Users: 1");
+  console.log("  Coffee products: 8");
+  console.log("  Vinyl records: 8");
+  console.log("  Moods: 5");
+  console.log("  Pairings: 12");
 
   await pool.end();
 }

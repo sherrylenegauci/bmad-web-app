@@ -7,6 +7,10 @@ import * as orders from "./schema/orders";
 import * as subscriptions from "./schema/subscriptions";
 import * as support from "./schema/support";
 
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL environment variable is required");
+}
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });

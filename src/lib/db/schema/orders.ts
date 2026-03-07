@@ -1,14 +1,16 @@
 import {
   pgTable,
   uuid,
-  varchar,
   text,
   integer,
   timestamp,
   index,
   pgEnum,
+  varchar,
 } from "drizzle-orm/pg-core";
 import { users } from "./users";
+
+export const product_type = pgEnum("product_type", ["coffee", "vinyl"]);
 
 export const order_status = pgEnum("order_status", [
   "pending",
@@ -49,7 +51,7 @@ export const order_items = pgTable(
     order_id: uuid("order_id")
       .notNull()
       .references(() => orders.id, { onDelete: "cascade" }),
-    product_type: varchar("product_type", { length: 50 }).notNull(),
+    product_type: product_type("product_type").notNull(),
     product_id: uuid("product_id").notNull(),
     product_name: varchar("product_name", { length: 255 }).notNull(),
     quantity: integer("quantity").notNull(),
