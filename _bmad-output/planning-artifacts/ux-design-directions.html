@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Directions - Coffee & Vinyl Pairing Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF8F0;
+    --surface: #FFF3E6;
+    --text-primary: #3D2C1E;
+    --text-secondary: #8B7355;
+    --accent: #D4722A;
+    --accent-hover: #B85E1F;
+    --accent-light: #FFE8D6;
+    --espresso: #4A2C17;
+    --success: #6B9E6B;
+    --mood-morning: #E8A849;
+    --mood-focus: #C75D3A;
+    --mood-evening: #B54D2E;
+    --mood-rainy: #A68B6B;
+    --mood-energy: #E07452;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #1a1a1a;
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  .nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(26,26,26,0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-bar button {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: transparent;
+    color: #ccc;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-bar button:hover, .nav-bar button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .direction {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+  }
+
+  .direction.active { display: block; }
+
+  .direction-label {
+    background: var(--espresso);
+    color: #FFE8D6;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .direction-label h2 { font-size: 24px; margin-bottom: 8px; }
+  .direction-label p { font-size: 14px; opacity: 0.8; max-width: 600px; margin: 0 auto; }
+
+  /* ============================================
+     DIRECTION 1: Editorial Warmth
+     ============================================ */
+  .d1 { background: var(--bg); }
+
+  .d1-header {
+    background: var(--bg);
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--accent-light);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .d1-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--espresso);
+  }
+
+  .d1-nav { display: flex; gap: 32px; align-items: center; }
+  .d1-nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .d1-nav a:hover { color: var(--accent); }
+
+  .d1-hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 32px;
+    text-align: center;
+  }
+
+  .d1-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--espresso);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .d1-hero p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .d1-moods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 64px;
+  }
+
+  .d1-mood-card {
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--surface);
+  }
+
+  .d1-mood-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(74,44,23,0.12);
+  }
+
+  .d1-mood-img {
+    height: 200px;
+    position: relative;
+  }
+
+  .d1-mood-img-1 { background: linear-gradient(135deg, #E8A849 0%, #FFE8D6 100%); }
+  .d1-mood-img-2 { background: linear-gradient(135deg, #C75D3A 0%, #E8A849 100%); }
+  .d1-mood-img-3 { background: linear-gradient(135deg, #B54D2E 0%, #A68B6B 100%); }
+
+  .d1-mood-content { padding: 24px; }
+  .d1-mood-content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 8px;
+  }
+  .d1-mood-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .d1-pairing-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+
+  .d1-pairing-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--espresso);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .d1-pairing-card {
+    background: var(--surface);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .d1-pairing-side {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .d1-pairing-side:first-child { border-right: 1px solid var(--accent-light); }
+
+  .d1-pairing-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: var(--accent-light);
+  }
+
+  .d1-pairing-side h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--espresso);
+  }
+
+  .d1-pairing-side .meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .d1-pairing-side .price {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .d1-pairing-desc {
+    background: var(--accent-light);
+    padding: 24px 32px;
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .d1-pairing-desc p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--espresso);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .d1-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .d1-btn:hover { background: var(--accent-hover); }
+
+  .d1-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .d1-btn-outline:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  .d1-pairing-actions {
+    grid-column: 1 / -1;
+    padding: 16px 32px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* ============================================
+     DIRECTION 2: Immersive Full-Bleed
+     ============================================ */
+  .d2 { background: var(--bg); }
+
+  .d2-header {
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .d2-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--espresso);
+    letter-spacing: -0.5px;
+  }
+
+  .d2-hero {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #E8A849 0%, #D4722A 50%, #B54D2E 100%);
+    margin: 0 32px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .d2-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,248,240,0.2), transparent 60%);
+  }
+
+  .d2-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 32px;
+  }
+
+  .d2-hero h1 {
+    font-size: 56px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .d2-hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    max-width: 450px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .d2-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: white;
+    color: var(--espresso);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .d2-btn:hover { transform: scale(1.03); }
+
+  .d2-moods {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1200px;
+    margin: 48px auto;
+    padding: 0 32px;
+  }
+
+  .d2-mood-pill {
+    padding: 20px 24px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .d2-mood-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .d2-mood-pill h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .d2-mood-pill p { font-size: 12px; opacity: 0.7; }
+
+  .d2-mp-1 { background: linear-gradient(135deg, #FFF3E6, #E8A849); color: var(--espresso); }
+  .d2-mp-2 { background: linear-gradient(135deg, #FFE8D6, #C75D3A); color: white; }
+  .d2-mp-3 { background: linear-gradient(135deg, #FFF3E6, #B54D2E); color: white; }
+  .d2-mp-4 { background: linear-gradient(135deg, #FFF8F0, #A68B6B); color: var(--espresso); }
+
+  .d2-featured {
+    max-width: 1200px;
+    margin: 48px auto;
+    padding: 0 32px;
+  }
+
+  .d2-featured h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 24px;
+  }
+
+  .d2-featured-card {
+    background: var(--surface);
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .d2-fc-img {
+    background: linear-gradient(135deg, #E8A849, #D4722A);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+
+  .d2-fc-desc {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .d2-fc-desc h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--espresso);
+  }
+
+  .d2-fc-desc p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .d2-fc-desc .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--accent-light);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    width: fit-content;
+  }
+
+  /* ============================================
+     DIRECTION 3: Card-Forward Grid
+     ============================================ */
+  .d3 { background: var(--bg); }
+
+  .d3-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .d3-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .d3-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    padding: 10px 16px;
+    border-radius: 12px;
+    width: 300px;
+  }
+
+  .d3-search input {
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    width: 100%;
+  }
+
+  .d3-search input::placeholder { color: var(--text-secondary); }
+
+  .d3-mood-tabs {
+    max-width: 1200px;
+    margin: 16px auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .d3-mood-tab {
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .d3-mood-tab.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .d3-mood-tab:not(.active) {
+    background: var(--surface);
+    color: var(--text-secondary);
+  }
+
+  .d3-mood-tab:not(.active):hover {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .d3-grid {
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .d3-card {
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .d3-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(74,44,23,0.1);
+  }
+
+  .d3-card-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .d3-ci-1 { background: linear-gradient(135deg, #E8A849, #FFE8D6); }
+  .d3-ci-2 { background: linear-gradient(135deg, #C75D3A, #E8A849); }
+  .d3-ci-3 { background: linear-gradient(135deg, #A68B6B, #FFE8D6); }
+  .d3-ci-4 { background: linear-gradient(135deg, #B54D2E, #E07452); }
+  .d3-ci-5 { background: linear-gradient(135deg, #D4722A, #E8A849); }
+  .d3-ci-6 { background: linear-gradient(135deg, #E07452, #FFE8D6); }
+
+  .d3-card-pair {
+    display: flex;
+    gap: 8px;
+    font-size: 32px;
+  }
+
+  .d3-card-body { padding: 20px; }
+
+  .d3-card-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 6px;
+  }
+
+  .d3-card-body .desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .d3-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .d3-card-prices {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .d3-card-prices span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .d3-card-prices span:last-child { color: var(--text-secondary); font-weight: 400; }
+
+  .d3-add-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .d3-add-btn:hover { background: var(--accent-hover); }
+
+  /* ============================================
+     DIRECTION 4: Split-Screen Storytelling
+     ============================================ */
+  .d4 { background: var(--bg); }
+
+  .d4-header {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .d4-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--espresso);
+  }
+
+  .d4-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+
+  .d4-split-left {
+    background: linear-gradient(180deg, #E8A849 0%, #D4722A 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    position: relative;
+  }
+
+  .d4-split-left::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: var(--bg);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .d4-split-left .mood-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+  }
+
+  .d4-split-left h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .d4-split-left p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  .d4-split-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    gap: 32px;
+  }
+
+  .d4-product {
+    display: flex;
+    gap: 20px;
+    align-items: start;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: 16px;
+    transition: box-shadow 0.2s;
+  }
+
+  .d4-product:hover { box-shadow: 0 8px 24px rgba(74,44,23,0.08); }
+
+  .d4-product-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .d4-pi-coffee { background: linear-gradient(135deg, var(--accent-light), #E8A849); }
+  .d4-pi-vinyl { background: linear-gradient(135deg, var(--accent-light), var(--accent)); }
+
+  .d4-product-info h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 4px;
+  }
+
+  .d4-product-info .meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .d4-product-info .price {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .d4-product-actions {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .d4-pairing-quote {
+    text-align: center;
+    padding: 24px;
+    background: var(--accent-light);
+    border-radius: 12px;
+  }
+
+  .d4-pairing-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--espresso);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ============================================
+     DIRECTION 5: Minimal Boutique
+     ============================================ */
+  .d5 { background: #FFFBF6; }
+
+  .d5-header {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .d5-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--espresso);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .d5-nav { display: flex; gap: 24px; }
+  .d5-nav a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .d5-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  .d5-hero-text {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .d5-hero-text h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--espresso);
+    margin-bottom: 12px;
+  }
+
+  .d5-hero-text p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .d5-pairing {
+    border-top: 1px solid #E8DDD0;
+    padding: 48px 0;
+  }
+
+  .d5-pairing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .d5-pairing-mood {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .d5-pairing h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--espresso);
+    margin-bottom: 12px;
+  }
+
+  .d5-pairing .desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+
+  .d5-pairing-products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .d5-product {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+    background: var(--surface);
+    border-radius: 12px;
+  }
+
+  .d5-product-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .d5-pi-c { background: linear-gradient(135deg, #FFE8D6, #E8A849); }
+  .d5-pi-v { background: linear-gradient(135deg, #FFE8D6, #D4722A); }
+
+  .d5-product h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 2px;
+  }
+
+  .d5-product .meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .d5-product .price {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ============================================
+     DIRECTION 6: Dashboard Discovery
+     ============================================ */
+  .d6 { background: var(--bg); }
+
+  .d6-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 80px);
+  }
+
+  .d6-sidebar {
+    background: var(--espresso);
+    padding: 32px 24px;
+    color: #FFE8D6;
+  }
+
+  .d6-sidebar-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 40px;
+  }
+
+  .d6-sidebar-section {
+    margin-bottom: 32px;
+  }
+
+  .d6-sidebar-section h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,232,214,0.5);
+    margin-bottom: 16px;
+  }
+
+  .d6-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: rgba(255,232,214,0.8);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 4px;
+  }
+
+  .d6-sidebar-item:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  .d6-sidebar-item.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .d6-main { padding: 32px; }
+
+  .d6-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .d6-main-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--espresso);
+  }
+
+  .d6-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .d6-stat-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .d6-stat-card .label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .d6-stat-card .value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--espresso);
+  }
+
+  .d6-pairings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .d6-pairing-row {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    transition: box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .d6-pairing-row:hover { box-shadow: 0 4px 16px rgba(74,44,23,0.08); }
+
+  .d6-pr-icons {
+    display: flex;
+    gap: 4px;
+    font-size: 20px;
+  }
+
+  .d6-pr-info { flex: 1; }
+
+  .d6-pr-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 2px;
+  }
+
+  .d6-pr-info p {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .d6-pr-mood {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .d6-pm-1 { background: #FFF3E6; color: #E8A849; }
+  .d6-pm-2 { background: #FFE8D6; color: #C75D3A; }
+  .d6-pm-3 { background: #F5EDE4; color: #A68B6B; }
+  .d6-pm-4 { background: #FFE0D6; color: #B54D2E; }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <button class="active" onclick="showDirection(1)">1. Editorial Warmth</button>
+  <button onclick="showDirection(2)">2. Immersive Full-Bleed</button>
+  <button onclick="showDirection(3)">3. Card-Forward Grid</button>
+  <button onclick="showDirection(4)">4. Split-Screen Story</button>
+  <button onclick="showDirection(5)">5. Minimal Boutique</button>
+  <button onclick="showDirection(6)">6. Dashboard Discovery</button>
+</nav>
+
+<!-- DIRECTION 1: Editorial Warmth -->
+<div class="direction d1 active" id="dir-1">
+  <div class="direction-label">
+    <h2>Direction 1: Editorial Warmth</h2>
+    <p>Serif headings, editorial layout, warm surfaces. Feels like a curated lifestyle magazine that you can shop from.</p>
+  </div>
+
+  <header class="d1-header">
+    <div class="d1-logo">Brew & Groove</div>
+    <nav class="d1-nav">
+      <a href="#">Moods</a>
+      <a href="#">Coffee</a>
+      <a href="#">Vinyl</a>
+      <a href="#">Subscriptions</a>
+      <a href="#">Cart (0)</a>
+    </nav>
+  </header>
+
+  <section class="d1-hero">
+    <h1>Find your perfect morning.</h1>
+    <p>Curated coffee and vinyl pairings, matched to your mood. Because brewing and listening is one ritual.</p>
+  </section>
+
+  <section class="d1-moods">
+    <div class="d1-mood-card">
+      <div class="d1-mood-img d1-mood-img-1"></div>
+      <div class="d1-mood-content">
+        <h3>Slow Morning</h3>
+        <p>Light roasts, mellow jazz, golden sunlight. Start your day unhurried.</p>
+      </div>
+    </div>
+    <div class="d1-mood-card">
+      <div class="d1-mood-img d1-mood-img-2"></div>
+      <div class="d1-mood-content">
+        <h3>Creative Focus</h3>
+        <p>Bold flavours, rhythmic grooves. Fuel for making things.</p>
+      </div>
+    </div>
+    <div class="d1-mood-card">
+      <div class="d1-mood-img d1-mood-img-3"></div>
+      <div class="d1-mood-content">
+        <h3>Evening Wind Down</h3>
+        <p>Dark roasts, ambient vinyl. Let the day dissolve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="d1-pairing-section">
+    <h2>Featured Pairing</h2>
+    <div class="d1-pairing-card">
+      <div class="d1-pairing-side">
+        <div class="d1-pairing-icon">&#9749;</div>
+        <h4>Ethiopian Yirgacheffe</h4>
+        <span class="meta">Light roast &middot; Floral, citrus, honey</span>
+        <span class="price">&pound;12.50</span>
+      </div>
+      <div class="d1-pairing-side">
+        <div class="d1-pairing-icon">&#127926;</div>
+        <h4>Norah Jones &mdash; Come Away With Me</h4>
+        <span class="meta">Jazz &middot; 2002 &middot; 180g vinyl</span>
+        <span class="price">&pound;24.99</span>
+      </div>
+      <div class="d1-pairing-desc">
+        <p>"Warm and mellow, like sunlight through curtains. The floral brightness of this Yirgacheffe dances with Norah's honeyed voice &mdash; unhurried, gentle, exactly right."</p>
+      </div>
+      <div class="d1-pairing-actions">
+        <button class="d1-btn">Add Both to Cart &mdash; &pound;37.49</button>
+        <button class="d1-btn d1-btn-outline">Add Coffee Only</button>
+        <button class="d1-btn d1-btn-outline">Add Vinyl Only</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DIRECTION 2: Immersive Full-Bleed -->
+<div class="direction d2" id="dir-2">
+  <div class="direction-label">
+    <h2>Direction 2: Immersive Full-Bleed</h2>
+    <p>Bold gradients, full-width hero, Instagram-inspired immersion. Feels like stepping into an atmosphere.</p>
+  </div>
+
+  <header class="d2-header">
+    <div class="d2-logo">brew&groove</div>
+    <nav class="d1-nav">
+      <a href="#">Discover</a>
+      <a href="#">Shop</a>
+      <a href="#">Subscribe</a>
+      <a href="#">Cart</a>
+    </nav>
+  </header>
+
+  <section class="d2-hero">
+    <div class="d2-hero-content">
+      <h1>How are you<br>feeling today?</h1>
+      <p>Coffee and vinyl, paired to your mood. Curated by people who care about both.</p>
+      <button class="d2-btn">Explore Moods</button>
+    </div>
+  </section>
+
+  <section class="d2-moods">
+    <div class="d2-mood-pill d2-mp-1">
+      <h3>Slow Morning</h3>
+      <p>8 pairings</p>
+    </div>
+    <div class="d2-mood-pill d2-mp-2">
+      <h3>Creative Focus</h3>
+      <p>6 pairings</p>
+    </div>
+    <div class="d2-mood-pill d2-mp-3">
+      <h3>Evening Wind Down</h3>
+      <p>7 pairings</p>
+    </div>
+    <div class="d2-mood-pill d2-mp-4">
+      <h3>Rainy Sunday</h3>
+      <p>5 pairings</p>
+    </div>
+  </section>
+
+  <section class="d2-featured">
+    <h2>This Week's Pick</h2>
+    <div class="d2-featured-card">
+      <div class="d2-fc-img">&#9749; &#127926;</div>
+      <div class="d2-fc-desc">
+        <span class="tag">Slow Morning</span>
+        <h3>Ethiopian Yirgacheffe<br>+ Norah Jones</h3>
+        <p>Warm and mellow, like sunlight through curtains. The floral brightness dances with honeyed voice.</p>
+      </div>
+      <div class="d2-fc-desc" style="justify-content: center; align-items: center;">
+        <button class="d1-btn" style="border-radius: 12px; padding: 16px 32px;">Add Pairing &pound;37.49</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DIRECTION 3: Card-Forward Grid -->
+<div class="direction d3" id="dir-3">
+  <div class="direction-label">
+    <h2>Direction 3: Card-Forward Grid</h2>
+    <p>Pinterest-style grid of pairing cards. Easy scanning, quick add-to-cart. Best for browse-heavy discovery.</p>
+  </div>
+
+  <header class="d3-header">
+    <div class="d3-logo">brew&groove</div>
+    <div class="d3-search">
+      <span>&#128269;</span>
+      <input type="text" placeholder="Search coffee, vinyl, moods...">
+    </div>
+    <nav class="d1-nav">
+      <a href="#">Subscribe</a>
+      <a href="#">Cart (0)</a>
+    </nav>
+  </header>
+
+  <div class="d3-mood-tabs">
+    <button class="d3-mood-tab active">All Pairings</button>
+    <button class="d3-mood-tab">Slow Morning</button>
+    <button class="d3-mood-tab">Creative Focus</button>
+    <button class="d3-mood-tab">Evening Wind Down</button>
+    <button class="d3-mood-tab">Rainy Sunday</button>
+    <button class="d3-mood-tab">Weekend Energy</button>
+  </div>
+
+  <section class="d3-grid">
+    <div class="d3-card">
+      <div class="d3-card-img d3-ci-1"><div class="d3-card-pair">&#9749; &#127926;</div></div>
+      <div class="d3-card-body">
+        <h3>Ethiopian Yirgacheffe + Norah Jones</h3>
+        <p class="desc">Warm and mellow, like sunlight through curtains.</p>
+        <div class="d3-card-footer">
+          <div class="d3-card-prices"><span>&pound;12.50</span><span>+</span><span>&pound;24.99</span></div>
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="d3-card">
+      <div class="d3-card-img d3-ci-2"><div class="d3-card-pair">&#9749; &#127926;</div></div>
+      <div class="d3-card-body">
+        <h3>Colombian Supremo + Miles Davis</h3>
+        <p class="desc">Rich and improvisational. A conversation in flavour and sound.</p>
+        <div class="d3-card-footer">
+          <div class="d3-card-prices"><span>&pound;11.00</span><span>+</span><span>&pound;29.99</span></div>
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="d3-card">
+      <div class="d3-card-img d3-ci-3"><div class="d3-card-pair">&#9749; &#127926;</div></div>
+      <div class="d3-card-body">
+        <h3>Guatemalan Antigua + Fleet Foxes</h3>
+        <p class="desc">Earthy and layered. Like autumn leaves underfoot.</p>
+        <div class="d3-card-footer">
+          <div class="d3-card-prices"><span>&pound;13.00</span><span>+</span><span>&pound;22.50</span></div>
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="d3-card">
+      <div class="d3-card-img d3-ci-4"><div class="d3-card-pair">&#9749; &#127926;</div></div>
+      <div class="d3-card-body">
+        <h3>Kenyan AA + Khruangbin</h3>
+        <p class="desc">Bright and groovy. Saturday morning energy in a cup.</p>
+        <div class="d3-card-footer">
+          <div class="d3-card-prices"><span>&pound;14.00</span><span>+</span><span>&pound;26.99</span></div>
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="d3-card">
+      <div class="d3-card-img d3-ci-5"><div class="d3-card-pair">&#9749; &#127926;</div></div>
+      <div class="d3-card-body">
+        <h3>Sumatran Mandheling + Radiohead</h3>
+        <p class="desc">Deep and complex. For the moments you want to think.</p>
+        <div class="d3-card-footer">
+          <div class="d3-card-prices"><span>&pound;12.00</span><span>+</span><span>&pound;31.99</span></div>
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="d3-card">
+      <div class="d3-card-img d3-ci-6"><div class="d3-card-pair">&#9749; &#127926;</div></div>
+      <div class="d3-card-body">
+        <h3>Brazilian Santos + Tom Misch</h3>
+        <p class="desc">Smooth and sun-drenched. Weekend vibes, bottled.</p>
+        <div class="d3-card-footer">
+          <div class="d3-card-prices"><span>&pound;10.50</span><span>+</span><span>&pound;23.99</span></div>
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DIRECTION 4: Split-Screen Storytelling -->
+<div class="direction d4" id="dir-4">
+  <div class="direction-label">
+    <h2>Direction 4: Split-Screen Storytelling</h2>
+    <p>Mood atmosphere on the left, products on the right. Immersive storytelling that leads naturally to purchase.</p>
+  </div>
+
+  <header class="d4-header">
+    <div class="d4-logo">Brew & Groove</div>
+    <nav class="d1-nav">
+      <a href="#">Moods</a>
+      <a href="#">Coffee</a>
+      <a href="#">Vinyl</a>
+      <a href="#">Cart (0)</a>
+    </nav>
+  </header>
+
+  <section class="d4-split">
+    <div class="d4-split-left">
+      <div class="mood-label">Now Exploring</div>
+      <h1>Slow<br>Morning</h1>
+      <p>Light roasts and mellow records for mornings that aren't going anywhere. Pour slowly, listen carefully, breathe.</p>
+    </div>
+    <div class="d4-split-right">
+      <div class="d4-product">
+        <div class="d4-product-icon d4-pi-coffee">&#9749;</div>
+        <div class="d4-product-info">
+          <h3>Ethiopian Yirgacheffe</h3>
+          <p class="meta">Light roast &middot; Floral, citrus, honey</p>
+          <p class="price">&pound;12.50</p>
+        </div>
+        <div class="d4-product-actions">
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+      <div class="d4-pairing-quote">
+        <p>"Warm and mellow, like sunlight through curtains. The floral brightness of this Yirgacheffe dances with Norah's honeyed voice."</p>
+      </div>
+      <div class="d4-product">
+        <div class="d4-product-icon d4-pi-vinyl">&#127926;</div>
+        <div class="d4-product-info">
+          <h3>Norah Jones &mdash; Come Away With Me</h3>
+          <p class="meta">Jazz &middot; 2002 &middot; 180g vinyl</p>
+          <p class="price">&pound;24.99</p>
+        </div>
+        <div class="d4-product-actions">
+          <button class="d3-add-btn">+</button>
+        </div>
+      </div>
+      <div style="text-align: center; padding-top: 8px;">
+        <button class="d1-btn" style="width: 100%;">Add Both &mdash; &pound;37.49</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DIRECTION 5: Minimal Boutique -->
+<div class="direction d5" id="dir-5">
+  <div class="direction-label">
+    <h2>Direction 5: Minimal Boutique</h2>
+    <p>Ultra-clean, editorial, restrained. Maximum white space. Like a high-end independent shop's website.</p>
+  </div>
+
+  <header class="d5-header">
+    <div class="d5-logo">Brew & Groove</div>
+    <nav class="d5-nav">
+      <a href="#">Moods</a>
+      <a href="#">Coffee</a>
+      <a href="#">Vinyl</a>
+      <a href="#">Subscribe</a>
+      <a href="#">Cart</a>
+    </nav>
+  </header>
+
+  <div class="d5-content">
+    <div class="d5-hero-text">
+      <h1>Coffee and vinyl, paired to your mood.</h1>
+      <p>Curated by people who care about both. Browse by mood, discover what belongs together.</p>
+    </div>
+
+    <div class="d5-pairing">
+      <div class="d5-pairing-header">
+        <span class="d5-pairing-mood">Slow Morning</span>
+      </div>
+      <h3>Ethiopian Yirgacheffe + Norah Jones</h3>
+      <p class="desc">Warm and mellow, like sunlight through curtains. The floral brightness of this Yirgacheffe dances with Norah's honeyed voice &mdash; unhurried, gentle, exactly right.</p>
+      <div class="d5-pairing-products">
+        <div class="d5-product">
+          <div class="d5-product-img d5-pi-c">&#9749;</div>
+          <div>
+            <h4>Ethiopian Yirgacheffe</h4>
+            <p class="meta">Light roast &middot; Floral, citrus</p>
+            <p class="price">&pound;12.50</p>
+          </div>
+        </div>
+        <div class="d5-product">
+          <div class="d5-product-img d5-pi-v">&#127926;</div>
+          <div>
+            <h4>Come Away With Me</h4>
+            <p class="meta">Norah Jones &middot; Jazz</p>
+            <p class="price">&pound;24.99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d5-pairing">
+      <div class="d5-pairing-header">
+        <span class="d5-pairing-mood">Creative Focus</span>
+      </div>
+      <h3>Colombian Supremo + Miles Davis</h3>
+      <p class="desc">Rich and improvisational. A bold, full-bodied roast meets jazz that never sits still. For the hours when your hands are busy and your mind needs fuel.</p>
+      <div class="d5-pairing-products">
+        <div class="d5-product">
+          <div class="d5-product-img d5-pi-c">&#9749;</div>
+          <div>
+            <h4>Colombian Supremo</h4>
+            <p class="meta">Medium roast &middot; Chocolate, nutty</p>
+            <p class="price">&pound;11.00</p>
+          </div>
+        </div>
+        <div class="d5-product">
+          <div class="d5-product-img d5-pi-v">&#127926;</div>
+          <div>
+            <h4>Kind of Blue</h4>
+            <p class="meta">Miles Davis &middot; Jazz</p>
+            <p class="price">&pound;29.99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECTION 6: Dashboard Discovery -->
+<div class="direction d6" id="dir-6">
+  <div class="direction-label">
+    <h2>Direction 6: Dashboard Discovery</h2>
+    <p>Sidebar navigation with mood filters. Structured, scannable, efficient. Best for users who browse often and want quick access.</p>
+  </div>
+
+  <div class="d6-layout">
+    <aside class="d6-sidebar">
+      <div class="d6-sidebar-logo">brew&groove</div>
+      <div class="d6-sidebar-section">
+        <h4>Discover</h4>
+        <div class="d6-sidebar-item active">&#127968; All Pairings</div>
+        <div class="d6-sidebar-item">&#9749; Coffee</div>
+        <div class="d6-sidebar-item">&#127926; Vinyl</div>
+        <div class="d6-sidebar-item">&#128230; Subscriptions</div>
+      </div>
+      <div class="d6-sidebar-section">
+        <h4>Moods</h4>
+        <div class="d6-sidebar-item">&#127749; Slow Morning</div>
+        <div class="d6-sidebar-item">&#127912; Creative Focus</div>
+        <div class="d6-sidebar-item">&#127769; Evening Wind Down</div>
+        <div class="d6-sidebar-item">&#127783; Rainy Sunday</div>
+        <div class="d6-sidebar-item">&#9889; Weekend Energy</div>
+      </div>
+      <div class="d6-sidebar-section">
+        <h4>Account</h4>
+        <div class="d6-sidebar-item">&#128100; Profile</div>
+        <div class="d6-sidebar-item">&#128230; Orders</div>
+        <div class="d6-sidebar-item">&#128172; Support</div>
+      </div>
+    </aside>
+
+    <main class="d6-main">
+      <div class="d6-main-header">
+        <h1>Good morning, Maya</h1>
+        <div class="d3-search" style="width: 280px;">
+          <span>&#128269;</span>
+          <input type="text" placeholder="Search pairings...">
+        </div>
+      </div>
+
+      <div class="d6-stats">
+        <div class="d6-stat-card">
+          <div class="label">New This Week</div>
+          <div class="value">3 pairings</div>
+        </div>
+        <div class="d6-stat-card">
+          <div class="label">Your Subscription</div>
+          <div class="value" style="color: var(--success);">Active</div>
+        </div>
+        <div class="d6-stat-card">
+          <div class="label">Next Delivery</div>
+          <div class="value">Mar 14</div>
+        </div>
+      </div>
+
+      <h2 style="font-size: 18px; font-weight: 600; color: var(--espresso); margin-bottom: 16px;">Featured Pairings</h2>
+
+      <div class="d6-pairings-grid">
+        <div class="d6-pairing-row">
+          <div class="d6-pr-icons">&#9749;&#127926;</div>
+          <div class="d6-pr-info">
+            <h4>Ethiopian Yirgacheffe + Norah Jones</h4>
+            <p>Warm and mellow, sunlight through curtains</p>
+          </div>
+          <span class="d6-pr-mood d6-pm-1">Slow Morning</span>
+        </div>
+        <div class="d6-pairing-row">
+          <div class="d6-pr-icons">&#9749;&#127926;</div>
+          <div class="d6-pr-info">
+            <h4>Colombian Supremo + Miles Davis</h4>
+            <p>Rich and improvisational</p>
+          </div>
+          <span class="d6-pr-mood d6-pm-2">Creative Focus</span>
+        </div>
+        <div class="d6-pairing-row">
+          <div class="d6-pr-icons">&#9749;&#127926;</div>
+          <div class="d6-pr-info">
+            <h4>Guatemalan Antigua + Fleet Foxes</h4>
+            <p>Earthy and layered, like autumn leaves</p>
+          </div>
+          <span class="d6-pr-mood d6-pm-3">Rainy Sunday</span>
+        </div>
+        <div class="d6-pairing-row">
+          <div class="d6-pr-icons">&#9749;&#127926;</div>
+          <div class="d6-pr-info">
+            <h4>Sumatran Mandheling + Radiohead</h4>
+            <p>Deep and complex, for thinking moments</p>
+          </div>
+          <span class="d6-pr-mood d6-pm-4">Evening Wind Down</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+function showDirection(n) {
+  document.querySelectorAll('.direction').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.nav-bar button').forEach(b => b.classList.remove('active'));
+  document.getElementById('dir-' + n).classList.add('active');
+  document.querySelectorAll('.nav-bar button')[n-1].classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
