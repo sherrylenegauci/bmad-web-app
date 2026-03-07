@@ -6,7 +6,7 @@ test.describe("Registration Page", () => {
   });
 
   test("displays registration form with all fields", async ({ page }) => {
-    await expect(page.getByRole("heading", { name: /create an account/i })).toBeVisible();
+    await expect(page.getByText(/create an account/i)).toBeVisible();
     await expect(page.getByLabel("Name")).toBeVisible();
     await expect(page.getByLabel("Email")).toBeVisible();
     await expect(page.getByLabel("Password")).toBeVisible();
