@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.describe("Login Page", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/login");
+    await page.goto("/login", { waitUntil: "networkidle" });
   });
 
   test("displays login form with all fields", async ({ page }) => {
