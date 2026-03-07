@@ -244,6 +244,9 @@ async function seed() {
         .select({ id: coffee_products.id })
         .from(coffee_products)
         .where(eq(coffee_products.slug, slug));
+      if (!row) {
+        throw new Error(`Missing coffee product for slug: ${slug}`);
+      }
       return row.id;
     }
     async function vinylId(slug: string) {
@@ -251,6 +254,9 @@ async function seed() {
         .select({ id: vinyl_records.id })
         .from(vinyl_records)
         .where(eq(vinyl_records.slug, slug));
+      if (!row) {
+        throw new Error(`Missing vinyl record for slug: ${slug}`);
+      }
       return row.id;
     }
     async function moodId(slug: string) {
@@ -258,6 +264,9 @@ async function seed() {
         .select({ id: moods.id })
         .from(moods)
         .where(eq(moods.slug, slug));
+      if (!row) {
+        throw new Error(`Missing mood for slug: ${slug}`);
+      }
       return row.id;
     }
 
