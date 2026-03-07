@@ -1,0 +1,62 @@
+import {
+  pgTable,
+  uuid,
+  varchar,
+  text,
+  integer,
+  timestamp,
+  index,
+  pgEnum,
+} from "drizzle-orm/pg-core";
+import { users } from "./users";
+
+export const order_status = pgEnum("order_status", [
+  "pending",
+  "confirmed",
+  "processing",
+  "shipped",
+  "delivered",
+  "cancelled",
+]);
+
+export const orders = pgTable(
+  "orders",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    user_id: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: order_status("status").notNull().default("pending"),
+    total: integer("total").notNull(),
+    shipping_address: text("shipping_address"),
+    created_at: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updated_at: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("idx_orders_user_id").on(table.user_id),
+    index("idx_orders_status").on(table.status),
+  ]
+);
+
+export const order_items = pgTable(
+  "order_items",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    order_id: uuid("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+    product_type: varchar("product_type", { length: 50 }).notNull(),
+    product_id: uuid("product_id").notNull(),
+    product_name: varchar("product_name", { length: 255 }).notNull(),
+    quantity: integer("quantity").notNull(),
+    unit_price: integer("unit_price").notNull(),
+    created_at: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("idx_order_items_order_id").on(table.order_id)]
+);

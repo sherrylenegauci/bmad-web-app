@@ -73,7 +73,6 @@ No existing platform treats coffee and vinyl as a unified lifestyle. Music servi
 **Core User Journeys Supported:**
 - Maya's journey (discover pairing -> browse -> purchase -> subscribe)
 - Tom's journey (browse products -> discover pairings -> purchase)
-- Admin journey (basic product and pairing management)
 
 **Must-Have Capabilities:**
 - Mood-based pairing discovery (browse by mood, see curated coffee + vinyl pairings)
@@ -82,16 +81,19 @@ No existing platform treats coffee and vinyl as a unified lifestyle. Music servi
 - Coffee subscription plans (select, manage, cancel)
 - User accounts: registration, login, profile, order history
 - Unified cart and checkout with mocked payment integration
-- Basic admin dashboard: product CRUD, pairing management, mood categories, order viewing
-- SEO-optimised product and pairing pages (SSR)
-- Google Analytics integration for funnel tracking
-- In-app contact form + email support
 - WCAG 2.1 AA accessibility compliance
 - Near-real-time stock levels with cart validation
-- GDPR compliance (cookie consent, privacy policy, data export/deletion)
+- GDPR compliance (cookie consent, privacy policy, account deletion)
+
+**Note:** MVP uses seed data and database-managed content. Admin dashboard, SEO optimisation, analytics integration, support features, and personal data export are deferred to Phase 2.
 
 ### Phase 2 — Growth
 
+- Basic admin dashboard: product CRUD, pairing management, mood categories, order viewing
+- SEO-optimised product and pairing pages (SSR with structured data markup)
+- Google Analytics integration for funnel tracking
+- In-app contact form + email support
+- Personal data export (GDPR)
 - Coffee equipment and vinyl equipment added to catalogue
 - Offers and promotions engine
 - Personalised recommendations based on purchase history
@@ -258,7 +260,7 @@ Product pages, pairing pages, and mood collection pages must be server-rendered 
 - FR12: Users can view and edit their profile
 - FR13: Users can view their order history
 - FR14: Users can reset their password
-- FR15: Users can request export of their personal data
+- FR15: _(Phase 2)_ Users can request export of their personal data
 - FR16: Users can request deletion of their account and personal data
 
 ### Shopping & Checkout
@@ -276,36 +278,36 @@ Product pages, pairing pages, and mood collection pages must be server-rendered 
 - FR24: Users can manage their subscription (pause, cancel, change plan)
 - FR25: Users can view their subscription status and next delivery details
 
-### Admin — Product Management
+### Admin — Product Management _(Phase 2)_
 
-- FR26: Admin users can create, read, update, and delete coffee products
-- FR27: Admin users can create, read, update, and delete vinyl products
-- FR28: Admin users can manage product stock levels
-- FR29: Admin users can upload and manage product images
+- FR26: _(Phase 2)_ Admin users can create, read, update, and delete coffee products
+- FR27: _(Phase 2)_ Admin users can create, read, update, and delete vinyl products
+- FR28: _(Phase 2)_ Admin users can manage product stock levels
+- FR29: _(Phase 2)_ Admin users can upload and manage product images
 
-### Admin — Pairing & Mood Management
+### Admin — Pairing & Mood Management _(Phase 2)_
 
-- FR30: Admin users can create, edit, and delete mood categories
-- FR31: Admin users can create pairings by linking a coffee product to a vinyl product with a mood and description
-- FR32: Admin users can edit and delete existing pairings
-- FR33: Admin users can assign pairings to mood collections
+- FR30: _(Phase 2)_ Admin users can create, edit, and delete mood categories
+- FR31: _(Phase 2)_ Admin users can create pairings by linking a coffee product to a vinyl product with a mood and description
+- FR32: _(Phase 2)_ Admin users can edit and delete existing pairings
+- FR33: _(Phase 2)_ Admin users can assign pairings to mood collections
 
-### Admin — Order Management
+### Admin — Order Management _(Phase 2)_
 
-- FR34: Admin users can view all orders and their statuses
-- FR35: Admin users can view subscription details and renewal schedules
+- FR34: _(Phase 2)_ Admin users can view all orders and their statuses
+- FR35: _(Phase 2)_ Admin users can view subscription details and renewal schedules
 
-### Support
+### Support _(Phase 2)_
 
-- FR36: Users can submit a support request via in-app contact form
-- FR37: Users can send support enquiries via email
-- FR38: Support team can view and respond to support requests
+- FR36: _(Phase 2)_ Users can submit a support request via in-app contact form
+- FR37: _(Phase 2)_ Users can send support enquiries via email
+- FR38: _(Phase 2)_ Support team can view and respond to support requests
 
-### SEO & Analytics
+### SEO & Analytics _(Phase 2)_
 
-- FR39: Product pages, pairing pages, and mood collection pages are crawlable by search engines
-- FR40: Product pages include structured data markup (schema.org)
-- FR41: System tracks user engagement funnels via Google Analytics (mood selection -> pairing view -> add to cart -> purchase)
+- FR39: _(Phase 2)_ Product pages, pairing pages, and mood collection pages are crawlable by search engines
+- FR40: _(Phase 2)_ Product pages include structured data markup (schema.org)
+- FR41: _(Phase 2)_ System tracks user engagement funnels via Google Analytics (mood selection -> pairing view -> add to cart -> purchase)
 
 ## Non-Functional Requirements
 
@@ -325,7 +327,7 @@ Product pages, pairing pages, and mood collection pages must be server-rendered 
 - NFR9: User sessions expire after 30 minutes of inactivity
 - NFR10: Admin routes protected by role-based access control — admin functions inaccessible to regular users
 - NFR11: Input validation and sanitisation on all user-submitted data to prevent XSS and injection attacks
-- NFR12: GDPR compliance: cookie consent banner, privacy policy, data export and account deletion capabilities
+- NFR12: GDPR compliance: cookie consent banner, privacy policy, and account deletion capabilities (data export deferred to Phase 2)
 - NFR13: Personal data (email, name, order history) encrypted at rest
 
 ### Scalability
