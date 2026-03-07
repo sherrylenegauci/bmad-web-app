@@ -45,7 +45,7 @@ so that all future stories have a solid, consistent foundation to build on.
     - [x] `subscriptions.ts` — `subscriptions` table
     - [x] `support.ts` — `support_requests` table
   - [x] Add `.env.local` and `.env.example` with DATABASE_URL
-  - [ ] Run initial migration with `drizzle-kit generate` and `drizzle-kit migrate` — BLOCKED: requires DATABASE_URL
+  - [x] Run initial migration with `drizzle-kit generate` and `drizzle-kit migrate`
 
 - [x] Task 3: Seed Script (AC: #3)
   - [x] Create `src/lib/db/seed.ts` with sample data for all entity types
