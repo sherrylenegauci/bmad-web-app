@@ -1,12 +1,15 @@
 import { cache } from "react"
 import { db } from "@/lib/db"
-import { moods } from "@/lib/db/schema/moods"
-import { eq } from "drizzle-orm"
+import { moods, mood_pairings } from "@/lib/db/schema/moods"
+import { coffee_products, vinyl_records } from "@/lib/db/schema/products"
+import { eq, asc } from "drizzle-orm"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { darkenColour, contrastTextColour } from "@/lib/utils"
 import type { Metadata } from "next"
+import { MoodTabBar } from "@/components/shared/MoodTabBar"
+import { PairingCard } from "@/components/shared/PairingCard"
 
 export const dynamic = "force-dynamic"
 
@@ -16,6 +19,37 @@ const getMoodBySlug = cache(async (slug: string) => {
     .from(moods)
     .where(eq(moods.slug, slug))
   return mood ?? null
+})
+
+const getAllMoods = cache(async () => {
+  return db
+    .select({
+      name: moods.name,
+      slug: moods.slug,
+      colour: moods.colour,
+    })
+    .from(moods)
+    .orderBy(asc(moods.name))
+})
+
+const getPairingsForMood = cache(async (moodId: string) => {
+  return db
+    .select({
+      id: mood_pairings.id,
+      description: mood_pairings.description,
+      coffee_name: coffee_products.name,
+      coffee_slug: coffee_products.slug,
+      coffee_origin: coffee_products.origin,
+      coffee_price: coffee_products.price,
+      vinyl_title: vinyl_records.title,
+      vinyl_slug: vinyl_records.slug,
+      vinyl_artist: vinyl_records.artist,
+      vinyl_price: vinyl_records.price,
+    })
+    .from(mood_pairings)
+    .innerJoin(coffee_products, eq(mood_pairings.coffee_id, coffee_products.id))
+    .innerJoin(vinyl_records, eq(mood_pairings.vinyl_id, vinyl_records.id))
+    .where(eq(mood_pairings.mood_id, moodId))
 })
 
 interface MoodDetailPageProps {
@@ -42,11 +76,33 @@ export default async function MoodDetailPage({
   params,
 }: MoodDetailPageProps) {
   const { slug } = await params
-  const mood = await getMoodBySlug(slug)
+  const [mood, allMoods] = await Promise.all([
+    getMoodBySlug(slug),
+    getAllMoods(),
+  ])
 
   if (!mood) notFound()
 
   const bannerTextColour = contrastTextColour(mood.colour)
+
+  const pairingsRaw = await getPairingsForMood(mood.id)
+
+  const pairings = pairingsRaw.map((row) => ({
+    id: row.id,
+    description: row.description,
+    coffee: {
+      name: row.coffee_name,
+      slug: row.coffee_slug,
+      origin: row.coffee_origin,
+      price: row.coffee_price,
+    },
+    vinyl: {
+      title: row.vinyl_title,
+      slug: row.vinyl_slug,
+      artist: row.vinyl_artist,
+      price: row.vinyl_price,
+    },
+  }))
 
   return (
     <div className="min-h-screen bg-background">
@@ -61,7 +117,7 @@ export default async function MoodDetailPage({
         aria-label={`${mood.name} mood banner`}
       />
 
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/moods"
           className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -77,11 +133,28 @@ export default async function MoodDetailPage({
           {mood.description}
         </p>
 
-        <div className="mt-10 rounded-xl border border-border bg-card p-8 text-center">
-          <p className="text-muted-foreground">
-            Pairings coming soon
-          </p>
+        <div className="mt-6">
+          <MoodTabBar moods={allMoods} currentSlug={slug} />
         </div>
+
+        {pairings.length === 0 ? (
+          <div className="mt-10 rounded-xl border border-border bg-card p-8 text-center">
+            <p className="text-muted-foreground">
+              No pairings available for this mood yet.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pairings.map((pairing) => (
+              <PairingCard
+                key={pairing.id}
+                pairing={pairing}
+                moodSlug={slug}
+                moodColour={mood.colour}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
