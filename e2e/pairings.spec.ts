@@ -12,9 +12,9 @@ test.describe("View Pairings Within a Mood", () => {
 
   test("pairing cards show coffee name and vinyl name", async ({ page }) => {
     await page.goto("/moods/slow-morning")
-    // Slow Morning has Colombian Supremo + Blue pairing
+    // Slow Morning has Colombian Supremo + 21 (Adele) pairing
     await expect(page.getByText("Colombian Supremo", { exact: true })).toBeVisible()
-    await expect(page.getByText("Joni Mitchell", { exact: true })).toBeVisible()
+    await expect(page.getByText("Adele", { exact: true }).first()).toBeVisible()
   })
 
   test("pairing cards show prices", async ({ page }) => {

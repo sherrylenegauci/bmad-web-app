@@ -25,9 +25,9 @@ test.describe("Vinyl Catalogue", () => {
   })
 
   test("detail page displays full product information", async ({ page }) => {
-    await page.goto("/products/vinyl/ziggy-stardust")
-    await expect(page.locator("h1")).toContainText("Ziggy Stardust")
-    await expect(page.getByText("David Bowie", { exact: true })).toBeVisible()
+    await page.goto("/products/vinyl/abbey-road")
+    await expect(page.locator("h1")).toContainText("Abbey Road")
+    await expect(page.getByText("The Beatles", { exact: true })).toBeVisible()
     await expect(page.getByText("Rock", { exact: true })).toBeVisible()
     await expect(page.getByText("£27.99")).toBeVisible()
     // Verify description is rendered (AC #3: full product details)

@@ -20,8 +20,8 @@ test.describe("Stock Availability Display", () => {
   })
 
   test("low-stock vinyl shows 'Only X left'", async ({ page }) => {
-    // Blonde (Frank Ocean) has stock_level: 5
-    await page.goto("/products/vinyl/blonde")
+    // Back to Black (Amy Winehouse) has stock_level: 5
+    await page.goto("/products/vinyl/back-to-black")
     await expect(page.getByText("Only 5 left")).toBeVisible()
   })
 

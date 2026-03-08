@@ -163,7 +163,7 @@ async function seed() {
         description:
           "Timeless soul drenched in heartbreak. Amy's voice cuts through with the kind of honesty that leaves you breathless.",
         price: 2999,
-        stock_level: 14,
+        stock_level: 5,
         image_url:
           "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=400&fit=crop",
       },
