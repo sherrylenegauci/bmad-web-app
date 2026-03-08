@@ -8,22 +8,35 @@ import * as subscriptions from "./schema/subscriptions";
 import * as support from "./schema/support";
 import * as passwordResetTokens from "./schema/password-reset-tokens";
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL environment variable is required");
+function createDb() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL environment variable is required");
+  }
+
+  const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+  });
+
+  return drizzle(pool, {
+    schema: {
+      ...users,
+      ...products,
+      ...moods,
+      ...orders,
+      ...subscriptions,
+      ...support,
+      ...passwordResetTokens,
+    },
+  });
 }
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
+let _db: ReturnType<typeof createDb> | undefined;
 
-export const db = drizzle(pool, {
-  schema: {
-    ...users,
-    ...products,
-    ...moods,
-    ...orders,
-    ...subscriptions,
-    ...support,
-    ...passwordResetTokens,
+export const db = new Proxy({} as ReturnType<typeof createDb>, {
+  get(_target, prop, receiver) {
+    if (!_db) {
+      _db = createDb();
+    }
+    return Reflect.get(_db, prop, receiver);
   },
 });
