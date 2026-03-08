@@ -20,9 +20,9 @@ test.describe("Account Page - Form UI", () => {
 })
 
 test.describe("Homepage Account Link", () => {
-  test("shows sign in and sign up links when not authenticated", async ({ page }) => {
+  test("shows sign in link in header when not authenticated", async ({ page }) => {
     await page.goto("/")
+    // Sign in is in the header (desktop nav)
     await expect(page.getByRole("link", { name: /sign in/i })).toBeVisible()
-    await expect(page.getByRole("link", { name: /sign up/i })).toBeVisible()
   })
 })

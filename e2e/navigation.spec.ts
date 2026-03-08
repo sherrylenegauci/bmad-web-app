@@ -89,7 +89,8 @@ test.describe("Site Navigation Shell", () => {
 
     test("register page 'Sign in' link navigates to login page", async ({ page }) => {
       await page.goto("/register")
-      await page.getByRole("link", { name: /sign in/i }).click()
+      // Use the form-level sign in link (not the header one)
+      await page.locator("main").getByRole("link", { name: /sign in/i }).click()
       await expect(page).toHaveURL("/login")
     })
 

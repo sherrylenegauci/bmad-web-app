@@ -43,7 +43,8 @@ test.describe("Login Page", () => {
   });
 
   test("all form fields are keyboard accessible", async ({ page }) => {
-    await page.keyboard.press("Tab");
+    // Focus the email field first (header has its own focusable elements)
+    await page.getByLabel("Email").focus();
     await expect(page.getByLabel("Email")).toBeFocused();
 
     await page.keyboard.press("Tab");
@@ -63,9 +64,8 @@ test.describe("Login Page", () => {
 });
 
 test.describe("Homepage Auth State", () => {
-  test("shows sign in and sign up links when logged out", async ({ page }) => {
+  test("shows sign in link in header when logged out", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: /sign in/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /sign up/i })).toBeVisible();
   });
 });
