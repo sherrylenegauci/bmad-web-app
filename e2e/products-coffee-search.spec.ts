@@ -79,6 +79,7 @@ test.describe("Coffee Search & Filtering", () => {
     await page.goto("/products/coffee")
     const maxPriceInput = page.getByLabel("Maximum price in pounds")
     await maxPriceInput.fill("12")
+    await maxPriceInput.blur()
     await expect(page).toHaveURL(/maxPrice=12/)
     // Brazilian Santos at £11.99 should be visible
     await expect(page.getByText("Brazilian Santos")).toBeVisible()

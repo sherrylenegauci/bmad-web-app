@@ -8,6 +8,7 @@ let mockSearchParamsMap = new Map<string, string>()
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
+  usePathname: () => "/products/coffee",
   useSearchParams: () => ({
     get: (key: string) => mockSearchParamsMap.get(key) ?? null,
     getAll: (key: string) => {
@@ -65,7 +66,7 @@ describe("SearchBar", () => {
       vi.advanceTimersByTime(300)
     })
 
-    expect(mockPush).toHaveBeenCalledWith("?q=ethiopian")
+    expect(mockPush).toHaveBeenCalledWith("/products/coffee?q=ethiopian")
   })
 
   it("shows clear button when input has value", () => {
@@ -84,7 +85,7 @@ describe("SearchBar", () => {
     fireEvent.click(screen.getByLabelText("Clear search"))
 
     expect((input as HTMLInputElement).value).toBe("")
-    expect(mockPush).toHaveBeenCalledWith("?")
+    expect(mockPush).toHaveBeenCalledWith("/products/coffee?")
   })
 
   it("initializes from URL searchParams", () => {

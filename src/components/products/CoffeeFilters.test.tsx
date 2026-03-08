@@ -77,7 +77,7 @@ describe("CoffeeFilters", () => {
     expect(mockPush).toHaveBeenCalledWith("?origin=Ethiopia")
   })
 
-  it("updates URL when price is entered", () => {
+  it("updates URL when price input loses focus", () => {
     render(
       <CoffeeFilters
         availableOrigins={["Ethiopia"]}
@@ -86,6 +86,8 @@ describe("CoffeeFilters", () => {
     )
     const minInput = screen.getByLabelText("Minimum price in pounds")
     fireEvent.change(minInput, { target: { value: "10" } })
+    expect(mockPush).not.toHaveBeenCalled()
+    fireEvent.blur(minInput)
     expect(mockPush).toHaveBeenCalledWith("?minPrice=10")
   })
 })

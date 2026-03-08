@@ -76,7 +76,7 @@ describe("VinylFilters", () => {
     expect(mockPush).toHaveBeenCalledWith("?genre=Jazz")
   })
 
-  it("updates URL when price is entered", () => {
+  it("updates URL when price input loses focus", () => {
     render(
       <VinylFilters
         availableGenres={["Jazz"]}
@@ -85,6 +85,8 @@ describe("VinylFilters", () => {
     )
     const maxInput = screen.getByLabelText("Maximum price in pounds")
     fireEvent.change(maxInput, { target: { value: "30" } })
+    expect(mockPush).not.toHaveBeenCalled()
+    fireEvent.blur(maxInput)
     expect(mockPush).toHaveBeenCalledWith("?maxPrice=30")
   })
 })

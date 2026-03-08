@@ -76,6 +76,7 @@ test.describe("Vinyl Search & Filtering", () => {
     await page.goto("/products/vinyl")
     const maxPriceInput = page.getByLabel("Maximum price in pounds")
     await maxPriceInput.fill("25")
+    await maxPriceInput.blur()
     await expect(page).toHaveURL(/maxPrice=25/)
     // Blue by Joni Mitchell at £24.99 should be visible
     await expect(page.getByText("Blue", { exact: true })).toBeVisible()

@@ -4,6 +4,11 @@ import { ilike, inArray, gte, lte, and, or, count, asc } from "drizzle-orm"
 import type { SQL } from "drizzle-orm"
 
 const DEFAULT_PAGE_SIZE = 12
+const MAX_PAGE_SIZE = 48
+
+function escapeLikePattern(input: string): string {
+  return input.replace(/[%_\\]/g, (ch) => `\\${ch}`)
+}
 
 export interface CoffeeSearchParams {
   q?: string
@@ -43,13 +48,14 @@ export async function searchCoffee(
     minPrice,
     maxPrice,
     page = 1,
-    pageSize = DEFAULT_PAGE_SIZE,
+    pageSize: rawPageSize = DEFAULT_PAGE_SIZE,
   } = params
 
+  const pageSize = Math.min(Math.max(1, rawPageSize), MAX_PAGE_SIZE)
   const conditions: SQL[] = []
 
   if (q && q.trim()) {
-    const searchTerm = `%${q.trim()}%`
+    const searchTerm = `%${escapeLikePattern(q.trim())}%`
     conditions.push(
       or(
         ilike(coffee_products.name, searchTerm),
@@ -114,13 +120,14 @@ export async function searchVinyl(
     minPrice,
     maxPrice,
     page = 1,
-    pageSize = DEFAULT_PAGE_SIZE,
+    pageSize: rawPageSize = DEFAULT_PAGE_SIZE,
   } = params
 
+  const pageSize = Math.min(Math.max(1, rawPageSize), MAX_PAGE_SIZE)
   const conditions: SQL[] = []
 
   if (q && q.trim()) {
-    const searchTerm = `%${q.trim()}%`
+    const searchTerm = `%${escapeLikePattern(q.trim())}%`
     conditions.push(
       or(
         ilike(vinyl_records.title, searchTerm),

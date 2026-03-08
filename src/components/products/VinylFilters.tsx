@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter, useSearchParams } from "next/navigation"
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 
 interface VinylFiltersProps {
   availableGenres: string[]
@@ -17,8 +17,8 @@ export function VinylFilters({
 
   const selectedGenres = searchParams.getAll("genre")
   const selectedArtists = searchParams.getAll("artist")
-  const minPrice = searchParams.get("minPrice") ?? ""
-  const maxPrice = searchParams.get("maxPrice") ?? ""
+  const [minPrice, setMinPrice] = useState(searchParams.get("minPrice") ?? "")
+  const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") ?? "")
 
   const updateParams = useCallback(
     (key: string, values: string[]) => {
@@ -125,7 +125,8 @@ export function VinylFilters({
               placeholder="Min"
               aria-label="Minimum price in pounds"
               value={minPrice}
-              onChange={(e) => updatePriceParam("minPrice", e.target.value)}
+              onChange={(e) => setMinPrice(e.target.value)}
+              onBlur={(e) => updatePriceParam("minPrice", e.target.value)}
               className="w-20 rounded-md border border-input bg-background px-2 py-1 text-sm"
             />
           </div>
@@ -139,7 +140,8 @@ export function VinylFilters({
               placeholder="Max"
               aria-label="Maximum price in pounds"
               value={maxPrice}
-              onChange={(e) => updatePriceParam("maxPrice", e.target.value)}
+              onChange={(e) => setMaxPrice(e.target.value)}
+              onBlur={(e) => updatePriceParam("maxPrice", e.target.value)}
               className="w-20 rounded-md border border-input bg-background px-2 py-1 text-sm"
             />
           </div>

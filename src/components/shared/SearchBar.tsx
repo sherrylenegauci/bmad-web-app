@@ -1,18 +1,18 @@
 "use client"
 
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter, usePathname, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Search, X } from "lucide-react"
 
 interface SearchBarProps {
   placeholder?: string
-  defaultValue?: string
 }
 
-export function SearchBar({ placeholder = "Search products...", defaultValue = "" }: SearchBarProps) {
+function SearchBarInner({ placeholder = "Search products...", initialQuery }: SearchBarProps & { initialQuery: string }) {
   const router = useRouter()
+  const pathname = usePathname()
   const searchParams = useSearchParams()
-  const [value, setValue] = useState(defaultValue || searchParams.get("q") || "")
+  const [value, setValue] = useState(initialQuery)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const updateUrl = useCallback(
@@ -23,11 +23,10 @@ export function SearchBar({ placeholder = "Search products...", defaultValue = "
       } else {
         params.delete("q")
       }
-      // Reset to page 1 when search changes
       params.delete("page")
-      router.push(`?${params.toString()}`)
+      router.push(`${pathname}?${params.toString()}`)
     },
-    [router, searchParams]
+    [router, pathname, searchParams]
   )
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,7 +50,6 @@ export function SearchBar({ placeholder = "Search products...", defaultValue = "
     updateUrl("")
   }
 
-  // Cleanup timer on unmount
   useEffect(() => {
     return () => {
       if (timerRef.current) {
@@ -86,4 +84,12 @@ export function SearchBar({ placeholder = "Search products...", defaultValue = "
       )}
     </div>
   )
+}
+
+export function SearchBar({ placeholder }: SearchBarProps) {
+  const searchParams = useSearchParams()
+  const query = searchParams.get("q") || ""
+
+  // Key forces remount when URL query changes (e.g. back/forward navigation)
+  return <SearchBarInner key={query} placeholder={placeholder} initialQuery={query} />
 }

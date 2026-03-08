@@ -8,6 +8,32 @@ interface PaginationProps {
   totalPages: number
 }
 
+function getPageNumbers(current: number, total: number): (number | "ellipsis")[] {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1)
+  }
+
+  const pages: (number | "ellipsis")[] = [1]
+
+  if (current > 3) {
+    pages.push("ellipsis")
+  }
+
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+
+  for (let i = start; i <= end; i++) {
+    pages.push(i)
+  }
+
+  if (current < total - 2) {
+    pages.push("ellipsis")
+  }
+
+  pages.push(total)
+  return pages
+}
+
 export function Pagination({ currentPage, totalPages }: PaginationProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -27,11 +53,7 @@ export function Pagination({ currentPage, totalPages }: PaginationProps) {
 
   if (totalPages <= 1) return null
 
-  // Build page numbers to display
-  const pages: number[] = []
-  for (let i = 1; i <= totalPages; i++) {
-    pages.push(i)
-  }
+  const pages = getPageNumbers(currentPage, totalPages)
 
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-1">
@@ -44,21 +66,27 @@ export function Pagination({ currentPage, totalPages }: PaginationProps) {
         Previous
       </button>
 
-      {pages.map((page) => (
-        <button
-          key={page}
-          onClick={() => goToPage(page)}
-          aria-label={`Page ${page}`}
-          aria-current={page === currentPage ? "page" : undefined}
-          className={`rounded-md border px-3 py-2 text-sm font-medium ${
-            page === currentPage
-              ? "border-ring bg-ring text-ring-foreground"
-              : "border-input hover:bg-accent"
-          }`}
-        >
-          {page}
-        </button>
-      ))}
+      {pages.map((page, idx) =>
+        page === "ellipsis" ? (
+          <span key={`ellipsis-${idx}`} className="px-2 py-2 text-sm text-muted-foreground">
+            ...
+          </span>
+        ) : (
+          <button
+            key={page}
+            onClick={() => goToPage(page)}
+            aria-label={`Page ${page}`}
+            aria-current={page === currentPage ? "page" : undefined}
+            className={`rounded-md border px-3 py-2 text-sm font-medium ${
+              page === currentPage
+                ? "border-ring bg-ring text-ring-foreground"
+                : "border-input hover:bg-accent"
+            }`}
+          >
+            {page}
+          </button>
+        )
+      )}
 
       <button
         onClick={() => goToPage(currentPage + 1)}

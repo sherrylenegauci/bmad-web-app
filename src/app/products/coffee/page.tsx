@@ -37,32 +37,23 @@ export default async function CoffeeCataloguePage({ searchParams }: PageProps) {
       ? params.roast_profile
       : [params.roast_profile]
     : undefined
-  const minPrice =
-    typeof params.minPrice === "string" && params.minPrice
-      ? Math.round(parseFloat(params.minPrice) * 100)
-      : undefined
-  const maxPrice =
-    typeof params.maxPrice === "string" && params.maxPrice
-      ? Math.round(parseFloat(params.maxPrice) * 100)
-      : undefined
-  const page =
-    typeof params.page === "string" ? Math.max(1, parseInt(params.page, 10)) : 1
+  const parsedMinPrice = typeof params.minPrice === "string" ? parseFloat(params.minPrice) : NaN
+  const minPrice = !isNaN(parsedMinPrice) && parsedMinPrice > 0 ? Math.round(parsedMinPrice * 100) : undefined
+  const parsedMaxPrice = typeof params.maxPrice === "string" ? parseFloat(params.maxPrice) : NaN
+  const maxPrice = !isNaN(parsedMaxPrice) && parsedMaxPrice > 0 ? Math.round(parsedMaxPrice * 100) : undefined
+  const parsedPage = typeof params.page === "string" ? parseInt(params.page, 10) : NaN
+  const page = !isNaN(parsedPage) ? Math.max(1, parsedPage) : 1
 
   const hasFilters = !!(q || origin || roast_profile || minPrice || maxPrice)
 
   // Fetch distinct values for filters
-  const allProducts = await db
-    .select({
-      origin: coffee_products.origin,
-      roast_profile: coffee_products.roast_profile,
-    })
-    .from(coffee_products)
-    .orderBy(asc(coffee_products.origin))
+  const [distinctOrigins, distinctRoasts] = await Promise.all([
+    db.selectDistinct({ origin: coffee_products.origin }).from(coffee_products).orderBy(asc(coffee_products.origin)),
+    db.selectDistinct({ roast_profile: coffee_products.roast_profile }).from(coffee_products).orderBy(asc(coffee_products.roast_profile)),
+  ])
 
-  const availableOrigins = [...new Set(allProducts.map((p) => p.origin))].sort()
-  const availableRoastProfiles = [
-    ...new Set(allProducts.map((p) => p.roast_profile)),
-  ].sort()
+  const availableOrigins = distinctOrigins.map((r) => r.origin)
+  const availableRoastProfiles = distinctRoasts.map((r) => r.roast_profile)
 
   // Perform search
   const result = await searchCoffee({

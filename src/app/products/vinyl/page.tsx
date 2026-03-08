@@ -37,30 +37,23 @@ export default async function VinylCataloguePage({ searchParams }: PageProps) {
       ? params.artist
       : [params.artist]
     : undefined
-  const minPrice =
-    typeof params.minPrice === "string" && params.minPrice
-      ? Math.round(parseFloat(params.minPrice) * 100)
-      : undefined
-  const maxPrice =
-    typeof params.maxPrice === "string" && params.maxPrice
-      ? Math.round(parseFloat(params.maxPrice) * 100)
-      : undefined
-  const page =
-    typeof params.page === "string" ? Math.max(1, parseInt(params.page, 10)) : 1
+  const parsedMinPrice = typeof params.minPrice === "string" ? parseFloat(params.minPrice) : NaN
+  const minPrice = !isNaN(parsedMinPrice) && parsedMinPrice > 0 ? Math.round(parsedMinPrice * 100) : undefined
+  const parsedMaxPrice = typeof params.maxPrice === "string" ? parseFloat(params.maxPrice) : NaN
+  const maxPrice = !isNaN(parsedMaxPrice) && parsedMaxPrice > 0 ? Math.round(parsedMaxPrice * 100) : undefined
+  const parsedPage = typeof params.page === "string" ? parseInt(params.page, 10) : NaN
+  const page = !isNaN(parsedPage) ? Math.max(1, parsedPage) : 1
 
   const hasFilters = !!(q || genre || artist || minPrice || maxPrice)
 
   // Fetch distinct values for filters
-  const allProducts = await db
-    .select({
-      genre: vinyl_records.genre,
-      artist: vinyl_records.artist,
-    })
-    .from(vinyl_records)
-    .orderBy(asc(vinyl_records.genre))
+  const [distinctGenres, distinctArtists] = await Promise.all([
+    db.selectDistinct({ genre: vinyl_records.genre }).from(vinyl_records).orderBy(asc(vinyl_records.genre)),
+    db.selectDistinct({ artist: vinyl_records.artist }).from(vinyl_records).orderBy(asc(vinyl_records.artist)),
+  ])
 
-  const availableGenres = [...new Set(allProducts.map((p) => p.genre))].sort()
-  const availableArtists = [...new Set(allProducts.map((p) => p.artist))].sort()
+  const availableGenres = distinctGenres.map((r) => r.genre)
+  const availableArtists = distinctArtists.map((r) => r.artist)
 
   // Perform search
   const result = await searchVinyl({
