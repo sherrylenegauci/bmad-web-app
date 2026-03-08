@@ -3,6 +3,8 @@ import { coffee_products, vinyl_records } from "@/lib/db/schema/products";
 import { eq } from "drizzle-orm";
 
 const STOCK_CACHE_TTL = 30; // seconds
+const NOT_FOUND_CACHE_TTL = 60; // seconds
+const NOT_FOUND_SENTINEL = -1;
 
 type ProductType = "coffee" | "vinyl";
 
@@ -50,7 +52,10 @@ export async function getStockLevel(
     try {
       const cached = await redis.get<number>(key);
       if (cached !== null && cached !== undefined) {
-        return cached;
+        const parsed = Number(cached);
+        if (!isNaN(parsed)) {
+          return parsed === NOT_FOUND_SENTINEL ? null : parsed;
+        }
       }
     } catch {
       // Redis unavailable — fall through to DB
@@ -61,9 +66,14 @@ export async function getStockLevel(
   const stockLevel = await getStockFromDb(type, slug);
 
   // Write back to cache if Redis is available
-  if (stockLevel !== null && redis) {
+  if (redis) {
     try {
-      await redis.set(key, stockLevel, { ex: STOCK_CACHE_TTL });
+      if (stockLevel !== null) {
+        await redis.set(key, stockLevel, { ex: STOCK_CACHE_TTL });
+      } else {
+        // Cache negative lookups to prevent DB hammering on nonexistent slugs
+        await redis.set(key, NOT_FOUND_SENTINEL, { ex: NOT_FOUND_CACHE_TTL });
+      }
     } catch {
       // Redis unavailable — ignore
     }
