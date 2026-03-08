@@ -10,4 +10,11 @@ test.describe("Homepage", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Sherrylenegauci/);
   });
+
+  test("shows Browse Coffee link", async ({ page }) => {
+    await page.goto("/");
+    const browseLink = page.getByRole("link", { name: /browse coffee/i });
+    await expect(browseLink).toBeVisible();
+    await expect(browseLink).toHaveAttribute("href", "/products/coffee");
+  });
 });

@@ -10,17 +10,23 @@ export default async function Home() {
       {user ? (
         <>
           <div className="text-center">
-            <p className="font-body text-sm font-medium uppercase tracking-widest text-muted-foreground">
+            <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
               Welcome back
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
               {user.name}
             </h1>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/products/coffee"
+              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+            >
+              Browse Coffee
+            </Link>
             <Link
               href="/account"
-              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+              className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
             >
               My Account
             </Link>
@@ -33,14 +39,20 @@ export default async function Home() {
             <h1 className="font-editorial text-4xl tracking-tight">
               Coffee & Vinyl
             </h1>
-            <p className="mt-2 font-body text-base text-muted-foreground">
+            <p className="mt-2 text-base text-muted-foreground">
               Curated pairings for every mood
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/products/coffee"
+              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+            >
+              Browse Coffee
+            </Link>
             <Link
               href="/login"
-              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+              className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
             >
               Sign in
             </Link>
