@@ -7,6 +7,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
+import { darkenColour } from "@/lib/utils"
 import type { Metadata } from "next"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { StockIndicator } from "@/components/shared/StockIndicator"
@@ -220,16 +221,4 @@ export default async function PairingDetailPage({
       </div>
     </div>
   )
-}
-
-function darkenColour(hex: string, factor: number): string {
-  const r = parseInt(hex.slice(1, 3), 16)
-  const g = parseInt(hex.slice(3, 5), 16)
-  const b = parseInt(hex.slice(5, 7), 16)
-
-  const dr = Math.round(r * (1 - factor))
-  const dg = Math.round(g * (1 - factor))
-  const db = Math.round(b * (1 - factor))
-
-  return `#${dr.toString(16).padStart(2, "0")}${dg.toString(16).padStart(2, "0")}${db.toString(16).padStart(2, "0")}`
 }

@@ -1,17 +1,26 @@
+import { cache } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { db } from "@/lib/db"
 import { moods, mood_pairings } from "@/lib/db/schema/moods"
 import { coffee_products, vinyl_records } from "@/lib/db/schema/products"
-import { eq, sql } from "drizzle-orm"
+import { eq, sql, count } from "drizzle-orm"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { AddPairingToCartButton } from "@/components/shared/AddPairingToCartButton"
 
-export async function FeaturedPairingBlock() {
+const getFeaturedPairing = cache(async () => {
+  // Get total count first
+  const [{ total }] = await db
+    .select({ total: count() })
+    .from(mood_pairings)
+
+  if (total === 0) return null
+
   // Pick a deterministic "pairing of the week" based on the current week number
   const weekNumber = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000))
+  const offset = weekNumber % total
 
-  const allPairings = await db
+  const [pairing] = await db
     .select({
       id: mood_pairings.id,
       description: mood_pairings.description,
@@ -38,10 +47,16 @@ export async function FeaturedPairingBlock() {
     .innerJoin(coffee_products, eq(mood_pairings.coffee_id, coffee_products.id))
     .innerJoin(vinyl_records, eq(mood_pairings.vinyl_id, vinyl_records.id))
     .orderBy(sql`${mood_pairings.id}`)
+    .limit(1)
+    .offset(offset)
 
-  if (allPairings.length === 0) return null
+  return pairing ?? null
+})
 
-  const pairing = allPairings[weekNumber % allPairings.length]
+export async function FeaturedPairingBlock() {
+  const pairing = await getFeaturedPairing()
+
+  if (!pairing) return null
 
   return (
     <section aria-labelledby="featured-pairing-heading" className="w-full pb-16">

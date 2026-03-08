@@ -28,7 +28,7 @@ vi.mock("./AddPairingToCartButton", () => ({
 const mockPairing = {
   id: "pairing-123",
   description:
-    "The caramel warmth of Colombian Supremo and Joni Mitchell's tender poetry — a slow morning ritual that feeds the soul.",
+    "The caramel warmth of Colombian Supremo and Adele's soulful power — a slow morning ritual that wraps you in comfort.",
   coffee: {
     id: "coffee-1",
     name: "Colombian Supremo",
@@ -40,11 +40,11 @@ const mockPairing = {
   },
   vinyl: {
     id: "vinyl-1",
-    title: "Blue",
-    slug: "blue",
-    artist: "Joni Mitchell",
+    title: "21",
+    slug: "21",
+    artist: "Adele",
     price: 2499,
-    stockLevel: 5,
+    stockLevel: 30,
     imageUrl: "https://images.unsplash.com/photo-vinyl?w=600",
   },
 }
@@ -80,7 +80,7 @@ describe("PairingCard", () => {
         moodColour="#E8A849"
       />
     )
-    expect(screen.getByText("Blue")).toBeDefined()
+    expect(screen.getByText("21")).toBeDefined()
   })
 
   it("renders vinyl artist", () => {
@@ -91,7 +91,7 @@ describe("PairingCard", () => {
         moodColour="#E8A849"
       />
     )
-    expect(screen.getByText("Joni Mitchell")).toBeDefined()
+    expect(screen.getByText("Adele")).toBeDefined()
   })
 
   it("renders formatted prices", () => {
@@ -130,7 +130,7 @@ describe("PairingCard", () => {
     )
     const link = screen.getByRole("link")
     expect(link.getAttribute("aria-label")).toBe(
-      "Colombian Supremo paired with Blue"
+      "Colombian Supremo paired with 21"
     )
   })
 
@@ -169,7 +169,7 @@ describe("PairingCard", () => {
     const imgs = screen.getAllByRole("img")
     expect(imgs).toHaveLength(2)
     expect(imgs[0].getAttribute("alt")).toBe("Colombian Supremo coffee")
-    expect(imgs[1].getAttribute("alt")).toBe("Blue vinyl record")
+    expect(imgs[1].getAttribute("alt")).toBe("21 vinyl record")
   })
 
   it("renders gradient placeholders when imageUrl is null", () => {
@@ -188,7 +188,7 @@ describe("PairingCard", () => {
     const imgs = screen.getAllByRole("img")
     expect(imgs).toHaveLength(2)
     expect(imgs[0].getAttribute("aria-label")).toBe("Colombian Supremo coffee")
-    expect(imgs[1].getAttribute("aria-label")).toBe("Blue vinyl record")
+    expect(imgs[1].getAttribute("aria-label")).toBe("21 vinyl record")
   })
 
   it("renders add pairing to cart button", () => {

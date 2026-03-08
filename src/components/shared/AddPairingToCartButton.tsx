@@ -37,12 +37,14 @@ export function AddPairingToCartButton({ coffee, vinyl }: AddPairingToCartButton
     setTimeout(() => setState("default"), 1500)
   }, [addItem, showToast, coffee, vinyl])
 
-  const handleAddSingle = useCallback((item: PairingProduct) => {
-    addItem({ productId: item.productId, productType: item.productType, productName: item.productName, quantity: 1, unitPrice: item.unitPrice, slug: item.slug })
+  const availableItem = coffeeInStock ? coffee : vinyl
+
+  const handleAddSingle = useCallback(() => {
+    addItem({ productId: availableItem.productId, productType: availableItem.productType, productName: availableItem.productName, quantity: 1, unitPrice: availableItem.unitPrice, slug: availableItem.slug })
     setState("success")
-    showToast(`${item.productName} added to cart`)
+    showToast(`${availableItem.productName} added to cart`)
     setTimeout(() => setState("default"), 1500)
-  }, [addItem, showToast])
+  }, [addItem, showToast, availableItem])
 
   if (bothOutOfStock) {
     return (
@@ -76,15 +78,14 @@ export function AddPairingToCartButton({ coffee, vinyl }: AddPairingToCartButton
   }
 
   // One item out of stock
-  const available = coffeeInStock ? coffee : vinyl
   const unavailable = coffeeInStock ? vinyl : coffee
 
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm text-muted-foreground">{unavailable.productName} — <span className="font-medium text-destructive">Out of Stock</span></p>
       <button
-        onClick={() => handleAddSingle(available)}
-        aria-label={`Add ${available.productName} to cart`}
+        onClick={handleAddSingle}
+        aria-label={`Add ${availableItem.productName} to cart`}
         className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-foreground px-6 py-3 text-sm font-semibold text-background transition-all hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
       >
         {state === "success" ? (
@@ -95,7 +96,7 @@ export function AddPairingToCartButton({ coffee, vinyl }: AddPairingToCartButton
         ) : (
           <>
             <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-            Add {available.productName} to Cart
+            Add {availableItem.productName} to Cart
           </>
         )}
       </button>
