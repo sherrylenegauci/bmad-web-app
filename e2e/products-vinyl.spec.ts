@@ -63,7 +63,7 @@ test.describe("Vinyl Catalogue", () => {
   test("out of stock product shows stock indicator", async ({ page }) => {
     // Rumours has stock_level: 0 in seed data
     await page.goto("/products/vinyl/rumours")
-    await expect(page.getByText("Out of Stock")).toBeVisible()
+    await expect(page.getByText("Out of Stock").first()).toBeVisible()
   })
 
   test("has correct SEO metadata", async ({ page }) => {

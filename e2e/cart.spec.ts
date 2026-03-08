@@ -40,7 +40,7 @@ test.describe("Cart Management", () => {
     // Click cart link in header
     await page.getByRole("link", { name: /shopping cart/i }).click()
     await expect(page).toHaveURL(/\/cart/)
-    await expect(page.getByText("Your Cart")).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Your Cart" })).toBeVisible()
     await expect(page.getByText("Colombian Supremo")).toBeVisible()
   })
 
@@ -52,7 +52,7 @@ test.describe("Cart Management", () => {
 
     // Increase quantity
     await page.getByRole("button", { name: /increase quantity/i }).click()
-    await expect(page.getByText("2")).toBeVisible()
+    await expect(page.getByLabel("Quantity: 2")).toBeVisible()
   })
 
   test("remove item from cart", async ({ page }) => {
