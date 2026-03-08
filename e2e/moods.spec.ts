@@ -41,11 +41,13 @@ test.describe("Moods Catalogue", () => {
     ).toBeVisible()
   })
 
-  test("mood collection page shows pairings coming soon placeholder", async ({
+  test("mood collection page shows pairing cards when pairings exist", async ({
     page,
   }) => {
     await page.goto("/moods/slow-morning")
-    await expect(page.getByText("Pairings coming soon")).toBeVisible()
+    // Slow Morning has pairings, so cards should be visible
+    const pairingLinks = page.locator('a[href*="/pairings/"]')
+    await expect(pairingLinks.first()).toBeVisible()
   })
 
   test("mood collection page shows back link to moods", async ({ page }) => {
