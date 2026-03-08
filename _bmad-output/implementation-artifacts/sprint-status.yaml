@@ -55,11 +55,12 @@ development_status:
   2-4-stock-availability-display: done
   epic-2-retrospective: done
 
-  epic-3: backlog
-  3-1-browse-moods-mood-collections: backlog
-  3-2-view-pairings-within-a-mood: backlog
-  3-3-cross-referenced-pairing-suggestions-on-product-pages: backlog
-  epic-3-retrospective: optional
+  epic-3: done
+  3-0-site-navigation-shell: done
+  3-1-browse-moods-mood-collections: done
+  3-2-view-pairings-within-a-mood: done
+  3-3-cross-referenced-pairing-suggestions-on-product-pages: done
+  epic-3-retrospective: done
 
   epic-4: backlog
   4-1-add-to-cart-cart-management: backlog
