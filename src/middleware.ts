@@ -1,13 +1,12 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import NextAuth from "next-auth"
+import authConfig from "@/lib/auth/config"
 
-export function middleware(_request: NextRequest) {
-  // Placeholder for auth + RBAC middleware (Story 1.2)
-  return NextResponse.next();
-}
+const { auth } = NextAuth(authConfig)
+
+export default auth
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|public).*)",
+    "/((?!_next/static|_next/image|favicon.ico|public|api/auth).*)",
   ],
-};
+}
