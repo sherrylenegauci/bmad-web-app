@@ -25,6 +25,12 @@ export default async function Home() {
               Browse Coffee
             </Link>
             <Link
+              href="/products/vinyl"
+              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+            >
+              Browse Vinyl
+            </Link>
+            <Link
               href="/account"
               className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
             >
@@ -49,6 +55,12 @@ export default async function Home() {
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
             >
               Browse Coffee
+            </Link>
+            <Link
+              href="/products/vinyl"
+              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+            >
+              Browse Vinyl
             </Link>
             <Link
               href="/login"
