@@ -12,7 +12,15 @@ export default async function Home() {
           <h1 className="text-2xl font-semibold">
             Welcome back, {user.name}
           </h1>
-          <LogoutButton />
+          <div className="flex gap-3">
+            <Link
+              href="/account"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/80"
+            >
+              My Account
+            </Link>
+            <LogoutButton />
+          </div>
         </>
       ) : (
         <>

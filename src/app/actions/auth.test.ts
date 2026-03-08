@@ -44,12 +44,17 @@ vi.mock("@/lib/services/email", () => ({
   }),
 }))
 
-import { registerUser, loginUser, logoutUser, requestPasswordReset, resetPassword } from "./auth"
+vi.mock("@/lib/auth/session", () => ({
+  getCurrentUser: vi.fn().mockResolvedValue(null),
+}))
+
+import { registerUser, loginUser, logoutUser, requestPasswordReset, resetPassword, updateProfile } from "./auth"
 import { db } from "@/lib/db"
 import { signIn, signOut } from "@/lib/auth"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { AuthError } from "next-auth"
 import { getEmailService } from "@/lib/services/email"
+import { getCurrentUser } from "@/lib/auth/session"
 
 function mockSelectChain(results: unknown[]) {
   const chain = {
@@ -365,5 +370,57 @@ describe("resetPassword", () => {
     // Verify tokens and sessions were deleted
     expect(db.delete).toHaveBeenCalled()
     expect(deleteChain.where).toHaveBeenCalled()
+  })
+})
+
+describe("updateProfile", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it("returns VALIDATION_ERROR for invalid input", async () => {
+    const result = await updateProfile({ name: "" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("VALIDATION_ERROR")
+    }
+  })
+
+  it("returns UNAUTHORIZED when not logged in", async () => {
+    vi.mocked(getCurrentUser).mockResolvedValue(null)
+
+    const result = await updateProfile({ name: "New Name" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("UNAUTHORIZED")
+    }
+  })
+
+  it("updates name and returns success", async () => {
+    vi.mocked(getCurrentUser).mockResolvedValue({
+      id: "user-123",
+      email: "test@example.com",
+      name: "Old Name",
+      role: "customer",
+    } as never)
+    const updateChain = mockUpdateChain()
+
+    const result = await updateProfile({ name: "New Name" })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.name).toBe("New Name")
+    }
+    expect(db.update).toHaveBeenCalled()
+    expect(updateChain.set).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "New Name" })
+    )
+  })
+
+  it("returns VALIDATION_ERROR for name exceeding 255 characters", async () => {
+    const result = await updateProfile({ name: "a".repeat(256) })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("VALIDATION_ERROR")
+    }
   })
 })
