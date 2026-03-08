@@ -48,12 +48,12 @@ development_status:
   1-5-user-profile-management: done
   epic-1-retrospective: done
 
-  epic-2: in-progress
+  epic-2: done
   2-1-coffee-product-catalogue-detail-pages: done
   2-2-vinyl-record-catalogue-detail-pages: done
-  2-3-product-search-filtering: backlog
-  2-4-stock-availability-display: backlog
-  epic-2-retrospective: optional
+  2-3-product-search-filtering: done
+  2-4-stock-availability-display: done
+  epic-2-retrospective: done
 
   epic-3: backlog
   3-1-browse-moods-mood-collections: backlog
