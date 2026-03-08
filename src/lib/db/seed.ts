@@ -32,6 +32,8 @@ async function seed() {
           "A bright and floral single-origin from the birthplace of coffee. Delicate jasmine aromatics give way to a juicy blueberry sweetness.",
         price: 1499,
         stock_level: 25,
+        image_url:
+          "https://images.unsplash.com/photo-1447933601403-56dc2b5fe6b5?w=600&h=400&fit=crop",
       },
       {
         name: "Colombian Supremo",
@@ -43,6 +45,8 @@ async function seed() {
           "A classic crowd-pleaser with rich caramel sweetness and a clean, nutty finish. Perfect for your morning ritual.",
         price: 1299,
         stock_level: 40,
+        image_url:
+          "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&h=400&fit=crop",
       },
       {
         name: "Sumatra Mandheling",
@@ -54,6 +58,8 @@ async function seed() {
           "Full-bodied and deeply earthy with a velvety mouthfeel. Notes of dark chocolate linger long after each sip.",
         price: 1399,
         stock_level: 18,
+        image_url:
+          "https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=600&h=400&fit=crop",
       },
       {
         name: "Kenyan AA",
@@ -65,6 +71,8 @@ async function seed() {
           "Bold and wine-like with vibrant acidity. A complex cup that rewards slow, thoughtful sipping.",
         price: 1699,
         stock_level: 12,
+        image_url:
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop",
       },
       {
         name: "Guatemala Antigua",
@@ -76,6 +84,8 @@ async function seed() {
           "Grown in volcanic soil, this coffee brings a warm spiciness balanced by sweet cocoa and citrus brightness.",
         price: 1349,
         stock_level: 30,
+        image_url:
+          "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&h=400&fit=crop",
       },
       {
         name: "Brazilian Santos",
@@ -87,6 +97,8 @@ async function seed() {
           "Smooth and approachable with low acidity. A comforting cup that pairs beautifully with quiet afternoons.",
         price: 1199,
         stock_level: 50,
+        image_url:
+          "https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&h=400&fit=crop",
       },
       {
         name: "Costa Rica Tarrazu",
@@ -98,6 +110,8 @@ async function seed() {
           "Silky smooth with a honeyed sweetness that unfolds gently. Bright peach notes and a delicate vanilla finish.",
         price: 1549,
         stock_level: 0,
+        image_url:
+          "https://images.unsplash.com/photo-1501747315-124a0eaca060?w=600&h=400&fit=crop",
       },
       {
         name: "Rwanda Bourbon",
@@ -109,6 +123,8 @@ async function seed() {
           "Elegant and tea-like with a delicate floral perfume. Red grape sweetness makes this a truly special single-origin.",
         price: 1799,
         stock_level: 8,
+        image_url:
+          "https://images.unsplash.com/photo-1498804103079-a6351b050096?w=600&h=400&fit=crop",
       },
     ];
     await tx.insert(coffee_products).values(coffeeData);
@@ -124,6 +140,8 @@ async function seed() {
           "The definitive jazz album. Cool, modal improvisations that float like smoke in a dimly lit room.",
         price: 2999,
         stock_level: 15,
+        image_url:
+          "https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?w=600&h=400&fit=crop",
       },
       {
         title: "In Rainbows",
@@ -134,6 +152,8 @@ async function seed() {
           "Warmth and melancholy intertwined. Every track feels like watching rain trace patterns on glass.",
         price: 3499,
         stock_level: 10,
+        image_url:
+          "https://images.unsplash.com/photo-1458560871784-56d23406c091?w=600&h=400&fit=crop",
       },
       {
         title: "Blonde",
@@ -144,6 +164,8 @@ async function seed() {
           "Intimate and ethereal. A sonic diary that drifts between dream states and sharp emotional clarity.",
         price: 4499,
         stock_level: 5,
+        image_url:
+          "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=600&h=400&fit=crop",
       },
       {
         title: "The Rise and Fall of Ziggy Stardust",
@@ -154,6 +176,8 @@ async function seed() {
           "Glam rock at its most theatrical and cosmic. Every needle drop is a journey to another dimension.",
         price: 2799,
         stock_level: 20,
+        image_url:
+          "https://images.unsplash.com/photo-1619983081563-430f63602796?w=600&h=400&fit=crop",
       },
       {
         title: "Blue",
@@ -164,6 +188,8 @@ async function seed() {
           "Raw vulnerability set to acoustic beauty. Each song is a window into the deepest corners of the heart.",
         price: 2499,
         stock_level: 18,
+        image_url:
+          "https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=600&h=400&fit=crop",
       },
       {
         title: "Vespertine",
@@ -174,6 +200,8 @@ async function seed() {
           "A crystalline winter world of music boxes and choir voices. Delicate, strange, and utterly captivating.",
         price: 3299,
         stock_level: 7,
+        image_url:
+          "https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?w=600&h=400&fit=crop",
       },
       {
         title: "Rumours",
@@ -184,6 +212,8 @@ async function seed() {
           "Heartbreak never sounded so good. Silky harmonies and razor-sharp songwriting from a band on the edge.",
         price: 2699,
         stock_level: 0,
+        image_url:
+          "https://images.unsplash.com/photo-1539375665275-f9de415ef9ac?w=600&h=400&fit=crop",
       },
       {
         title: "A Love Supreme",
@@ -194,6 +224,8 @@ async function seed() {
           "A spiritual odyssey in four parts. Coltrane's saxophone speaks directly to something beyond words.",
         price: 3199,
         stock_level: 12,
+        image_url:
+          "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=600&h=400&fit=crop",
       },
     ];
     await tx.insert(vinyl_records).values(vinylData);
