@@ -30,6 +30,7 @@ const mockSelect = vi.fn()
 const mockFrom = vi.fn()
 const mockWhere = vi.fn()
 const mockOrderBy = vi.fn()
+let mockOrderByResult: unknown[] = []
 
 vi.mock("@/lib/db", () => ({
   db: {
@@ -44,7 +45,7 @@ vi.mock("@/lib/db", () => ({
               return {
                 orderBy: (...oArgs: unknown[]) => {
                   mockOrderBy(...oArgs)
-                  return mockOrderBy._result ?? []
+                  return mockOrderByResult
                 },
               }
             },
@@ -75,7 +76,7 @@ describe("OrderHistoryPage", () => {
 
   it("renders empty state when user has no orders", async () => {
     mockGetCurrentUser.mockResolvedValue({ id: "user-1" })
-    mockOrderBy._result = []
+    mockOrderByResult =[]
 
     const result = await OrderHistoryPage()
     const { container } = render(result)
@@ -89,7 +90,7 @@ describe("OrderHistoryPage", () => {
 
   it("renders order list when user has orders", async () => {
     mockGetCurrentUser.mockResolvedValue({ id: "user-1" })
-    mockOrderBy._result = [
+    mockOrderByResult =[
       {
         id: "abcdef12-3456-7890-abcd-ef1234567890",
         status: "delivered",
@@ -122,7 +123,7 @@ describe("OrderHistoryPage", () => {
 
   it("renders breadcrumb navigation", async () => {
     mockGetCurrentUser.mockResolvedValue({ id: "user-1" })
-    mockOrderBy._result = []
+    mockOrderByResult =[]
 
     const result = await OrderHistoryPage()
     const { container } = render(result)
