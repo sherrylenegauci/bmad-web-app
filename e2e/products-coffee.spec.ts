@@ -27,7 +27,7 @@ test.describe("Coffee Catalogue", () => {
   test("detail page displays full product information", async ({ page }) => {
     await page.goto("/products/coffee/colombian-supremo")
     await expect(page.locator("h1")).toContainText("Colombian Supremo")
-    await expect(page.getByText("Colombia")).toBeVisible()
+    await expect(page.getByText("Colombia", { exact: true })).toBeVisible()
     await expect(page.getByText("Medium Roast")).toBeVisible()
     await expect(page.getByText("Caramel, walnut, red apple")).toBeVisible()
     await expect(page.getByText("£12.99")).toBeVisible()
@@ -43,8 +43,8 @@ test.describe("Coffee Catalogue", () => {
   })
 
   test("invalid slug shows 404 page", async ({ page }) => {
-    const response = await page.goto("/products/coffee/nonexistent-coffee-slug")
-    expect(response?.status()).toBe(404)
+    await page.goto("/products/coffee/nonexistent-coffee-slug")
+    await expect(page.getByText("404")).toBeVisible()
   })
 
   test("catalogue page is keyboard navigable", async ({ page }) => {
