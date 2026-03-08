@@ -55,6 +55,23 @@ export default async function AccountPage() {
         </CardContent>
       </Card>
 
+      <Card className="shadow-[var(--shadow-elevated)]">
+        <CardHeader className="space-y-1.5">
+          <CardTitle className="text-xl tracking-tight">Order History</CardTitle>
+          <CardDescription className="font-body text-sm">
+            View and track your past orders
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link
+            href="/account/orders"
+            className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            View Order History
+          </Link>
+        </CardContent>
+      </Card>
+
       <p className="font-body text-xs text-muted-foreground">
         Member since {createdAt}
       </p>
