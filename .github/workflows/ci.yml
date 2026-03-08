@@ -43,6 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       AUTH_SECRET: ci-test-secret-not-for-production
+      AUTH_TRUST_HOST: "true"
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test
     services:
       postgres:
