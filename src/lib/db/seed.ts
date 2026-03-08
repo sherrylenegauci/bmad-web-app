@@ -33,7 +33,7 @@ async function seed() {
         price: 1499,
         stock_level: 25,
         image_url:
-          "https://images.unsplash.com/photo-1447933601403-56dc2b5fe6b5?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop",
       },
       {
         name: "Colombian Supremo",
@@ -59,7 +59,7 @@ async function seed() {
         price: 1399,
         stock_level: 18,
         image_url:
-          "https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&h=400&fit=crop",
       },
       {
         name: "Kenyan AA",
@@ -144,64 +144,64 @@ async function seed() {
           "https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?w=600&h=400&fit=crop",
       },
       {
-        title: "In Rainbows",
-        slug: "in-rainbows",
-        artist: "Radiohead",
-        genre: "Alternative",
+        title: "Thriller",
+        slug: "thriller",
+        artist: "Michael Jackson",
+        genre: "Pop",
         description:
-          "Warmth and melancholy intertwined. Every track feels like watching rain trace patterns on glass.",
+          "The best-selling album of all time. Unstoppable grooves, cinematic production, and pure pop perfection.",
         price: 3499,
-        stock_level: 10,
+        stock_level: 22,
         image_url:
-          "https://images.unsplash.com/photo-1458560871784-56d23406c091?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop",
       },
       {
-        title: "Blonde",
-        slug: "blonde",
-        artist: "Frank Ocean",
-        genre: "R&B",
+        title: "Back to Black",
+        slug: "back-to-black",
+        artist: "Amy Winehouse",
+        genre: "Soul",
         description:
-          "Intimate and ethereal. A sonic diary that drifts between dream states and sharp emotional clarity.",
-        price: 4499,
-        stock_level: 5,
+          "Timeless soul drenched in heartbreak. Amy's voice cuts through with the kind of honesty that leaves you breathless.",
+        price: 2999,
+        stock_level: 14,
         image_url:
-          "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=400&fit=crop",
       },
       {
-        title: "The Rise and Fall of Ziggy Stardust",
-        slug: "ziggy-stardust",
-        artist: "David Bowie",
+        title: "Abbey Road",
+        slug: "abbey-road",
+        artist: "The Beatles",
         genre: "Rock",
         description:
-          "Glam rock at its most theatrical and cosmic. Every needle drop is a journey to another dimension.",
+          "The final masterpiece. From the opening riff of Come Together to the medley's triumphant close — pure magic.",
         price: 2799,
-        stock_level: 20,
+        stock_level: 25,
         image_url:
-          "https://images.unsplash.com/photo-1619983081563-430f63602796?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=400&fit=crop",
       },
       {
-        title: "Blue",
-        slug: "blue",
-        artist: "Joni Mitchell",
-        genre: "Folk",
+        title: "21",
+        slug: "21",
+        artist: "Adele",
+        genre: "Pop",
         description:
-          "Raw vulnerability set to acoustic beauty. Each song is a window into the deepest corners of the heart.",
+          "Heartbreak anthems that conquered the world. Adele's voice is a force of nature — raw, powerful, unforgettable.",
         price: 2499,
-        stock_level: 18,
+        stock_level: 30,
         image_url:
-          "https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=600&h=400&fit=crop",
       },
       {
-        title: "Vespertine",
-        slug: "vespertine",
-        artist: "Bjork",
+        title: "Random Access Memories",
+        slug: "random-access-memories",
+        artist: "Daft Punk",
         genre: "Electronic",
         description:
-          "A crystalline winter world of music boxes and choir voices. Delicate, strange, and utterly captivating.",
+          "A love letter to analogue music-making. Lush, groovy, and utterly transportive — the robots' masterpiece.",
         price: 3299,
-        stock_level: 7,
+        stock_level: 11,
         image_url:
-          "https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?w=600&h=400&fit=crop",
+          "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=600&h=400&fit=crop",
       },
       {
         title: "Rumours",
@@ -307,9 +307,9 @@ async function seed() {
       {
         mood_id: await moodId("slow-morning"),
         coffee_id: await coffeeId("colombian-supremo"),
-        vinyl_id: await vinylId("blue"),
+        vinyl_id: await vinylId("21"),
         description:
-          "The caramel warmth of Colombian Supremo and Joni Mitchell's tender poetry — a slow morning ritual that feeds the soul.",
+          "The caramel warmth of Colombian Supremo and Adele's soulful power — a slow morning ritual that wraps you in comfort.",
       },
       {
         mood_id: await moodId("slow-morning"),
@@ -321,37 +321,37 @@ async function seed() {
       {
         mood_id: await moodId("creative-focus"),
         coffee_id: await coffeeId("ethiopian-yirgacheffe"),
-        vinyl_id: await vinylId("in-rainbows"),
+        vinyl_id: await vinylId("thriller"),
         description:
-          "The bright blueberry spark of Yirgacheffe meets Radiohead's layered textures. Every sip unlocks a new idea.",
+          "The bright blueberry spark of Yirgacheffe meets Michael Jackson's electrifying grooves. Every sip unlocks a new idea.",
       },
       {
         mood_id: await moodId("creative-focus"),
         coffee_id: await coffeeId("kenyan-aa"),
-        vinyl_id: await vinylId("ziggy-stardust"),
+        vinyl_id: await vinylId("abbey-road"),
         description:
-          "Bold Kenyan acidity and Bowie's theatrical energy — a pairing that demands you create something extraordinary.",
+          "Bold Kenyan acidity and The Beatles' inventive genius — a pairing that demands you create something extraordinary.",
       },
       {
         mood_id: await moodId("evening-wind-down"),
         coffee_id: await coffeeId("sumatra-mandheling"),
-        vinyl_id: await vinylId("blonde"),
+        vinyl_id: await vinylId("back-to-black"),
         description:
-          "Dark, earthy Sumatra and Frank Ocean's dreamlike intimacy. The evening dissolves into velvet.",
+          "Dark, earthy Sumatra and Amy Winehouse's smoky soul. The evening dissolves into velvet.",
       },
       {
         mood_id: await moodId("evening-wind-down"),
         coffee_id: await coffeeId("guatemala-antigua"),
-        vinyl_id: await vinylId("vespertine"),
+        vinyl_id: await vinylId("random-access-memories"),
         description:
-          "Warm spice of Antigua alongside Bjork's crystalline world. A twilight pairing that glitters and soothes.",
+          "Warm spice of Antigua alongside Daft Punk's lush analogue grooves. A twilight pairing that glows and soothes.",
       },
       {
         mood_id: await moodId("rainy-sunday"),
         coffee_id: await coffeeId("sumatra-mandheling"),
-        vinyl_id: await vinylId("blue"),
+        vinyl_id: await vinylId("21"),
         description:
-          "Earthy Sumatra depth and Joni's raw vulnerability. The rain on the window becomes the percussion.",
+          "Earthy Sumatra depth and Adele's raw heartbreak. The rain on the window becomes the percussion.",
       },
       {
         mood_id: await moodId("rainy-sunday"),
@@ -363,9 +363,9 @@ async function seed() {
       {
         mood_id: await moodId("weekend-energy"),
         coffee_id: await coffeeId("kenyan-aa"),
-        vinyl_id: await vinylId("ziggy-stardust"),
+        vinyl_id: await vinylId("abbey-road"),
         description:
-          "Vibrant Kenyan brightness meets Bowie's electric showmanship. The weekend starts NOW.",
+          "Vibrant Kenyan brightness meets The Beatles' iconic energy. The weekend starts NOW.",
       },
       {
         mood_id: await moodId("weekend-energy"),
@@ -377,9 +377,9 @@ async function seed() {
       {
         mood_id: await moodId("creative-focus"),
         coffee_id: await coffeeId("costa-rica-tarrazu"),
-        vinyl_id: await vinylId("vespertine"),
+        vinyl_id: await vinylId("random-access-memories"),
         description:
-          "Honeyed Tarrazu sweetness and Bjork's delicate soundscapes. Creativity flows like warm light through a window.",
+          "Honeyed Tarrazu sweetness and Daft Punk's shimmering grooves. Creativity flows like warm light through a window.",
       },
       {
         mood_id: await moodId("slow-morning"),
