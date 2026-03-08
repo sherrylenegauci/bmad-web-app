@@ -1,7 +1,14 @@
 import { db } from "@/lib/db"
 import { coffee_products } from "@/lib/db/schema/products"
+import { searchCoffee } from "@/lib/queries/products"
 import { ProductCard } from "@/components/shared/ProductCard"
+import { SearchBar } from "@/components/shared/SearchBar"
+import { CoffeeFilters } from "@/components/products/CoffeeFilters"
+import { Pagination } from "@/components/shared/Pagination"
+import { EmptyFilterState } from "@/components/shared/EmptyFilterState"
+import { asc } from "drizzle-orm"
 import type { Metadata } from "next"
+import { Suspense } from "react"
 
 export const dynamic = "force-dynamic"
 
@@ -11,11 +18,61 @@ export const metadata: Metadata = {
     "Browse our curated selection of specialty coffees from around the world.",
 }
 
-export default async function CoffeeCataloguePage() {
-  const products = await db
-    .select()
+interface PageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+export default async function CoffeeCataloguePage({ searchParams }: PageProps) {
+  const params = await searchParams
+
+  // Parse search params
+  const q = typeof params.q === "string" ? params.q : undefined
+  const origin = params.origin
+    ? Array.isArray(params.origin)
+      ? params.origin
+      : [params.origin]
+    : undefined
+  const roast_profile = params.roast_profile
+    ? Array.isArray(params.roast_profile)
+      ? params.roast_profile
+      : [params.roast_profile]
+    : undefined
+  const minPrice =
+    typeof params.minPrice === "string" && params.minPrice
+      ? Math.round(parseFloat(params.minPrice) * 100)
+      : undefined
+  const maxPrice =
+    typeof params.maxPrice === "string" && params.maxPrice
+      ? Math.round(parseFloat(params.maxPrice) * 100)
+      : undefined
+  const page =
+    typeof params.page === "string" ? Math.max(1, parseInt(params.page, 10)) : 1
+
+  const hasFilters = !!(q || origin || roast_profile || minPrice || maxPrice)
+
+  // Fetch distinct values for filters
+  const allProducts = await db
+    .select({
+      origin: coffee_products.origin,
+      roast_profile: coffee_products.roast_profile,
+    })
     .from(coffee_products)
-    .orderBy(coffee_products.name)
+    .orderBy(asc(coffee_products.origin))
+
+  const availableOrigins = [...new Set(allProducts.map((p) => p.origin))].sort()
+  const availableRoastProfiles = [
+    ...new Set(allProducts.map((p) => p.roast_profile)),
+  ].sort()
+
+  // Perform search
+  const result = await searchCoffee({
+    q,
+    origin,
+    roast_profile,
+    minPrice,
+    maxPrice,
+    page,
+  })
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,27 +87,63 @@ export default async function CoffeeCataloguePage() {
           </p>
         </div>
 
-        {products.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <p className="text-lg text-muted-foreground">
-              No coffees available at the moment.
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Check back soon for our latest selection.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                type="coffee"
-                attributes={`${product.origin} · ${product.roast_profile}`}
+        <div className="mb-6">
+          <Suspense fallback={null}>
+            <SearchBar placeholder="Search coffees..." />
+          </Suspense>
+        </div>
+
+        <div className="flex flex-col gap-8 lg:flex-row">
+          <aside className="w-full shrink-0 lg:w-64">
+            <Suspense fallback={null}>
+              <CoffeeFilters
+                availableOrigins={availableOrigins}
+                availableRoastProfiles={availableRoastProfiles}
               />
-            ))}
+            </Suspense>
+          </aside>
+
+          <div className="flex-1">
+            {result.items.length === 0 ? (
+              hasFilters ? (
+                <Suspense fallback={null}>
+                  <EmptyFilterState basePath="/products/coffee" />
+                </Suspense>
+              ) : (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <p className="text-lg text-muted-foreground">
+                    No coffees available at the moment.
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Check back soon for our latest selection.
+                  </p>
+                </div>
+              )
+            ) : (
+              <>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                  {result.items.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      type="coffee"
+                      attributes={`${product.origin} · ${product.roast_profile}`}
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-8">
+                  <Suspense fallback={null}>
+                    <Pagination
+                      currentPage={result.page}
+                      totalPages={result.totalPages}
+                    />
+                  </Suspense>
+                </div>
+              </>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   )

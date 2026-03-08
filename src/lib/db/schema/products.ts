@@ -28,7 +28,11 @@ export const coffee_products = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => [index("idx_coffee_products_slug").on(table.slug)]
+  (table) => [
+    index("idx_coffee_products_slug").on(table.slug),
+    index("idx_coffee_products_origin").on(table.origin),
+    index("idx_coffee_products_roast_profile").on(table.roast_profile),
+  ]
 );
 
 export const vinyl_records = pgTable(
@@ -50,5 +54,9 @@ export const vinyl_records = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => [index("idx_vinyl_records_slug").on(table.slug)]
+  (table) => [
+    index("idx_vinyl_records_slug").on(table.slug),
+    index("idx_vinyl_records_genre").on(table.genre),
+    index("idx_vinyl_records_artist").on(table.artist),
+  ]
 );
