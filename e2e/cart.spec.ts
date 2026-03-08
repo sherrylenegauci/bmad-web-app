@@ -41,7 +41,7 @@ test.describe("Cart Management", () => {
     await page.getByRole("link", { name: /shopping cart/i }).click()
     await expect(page).toHaveURL(/\/cart/)
     await expect(page.getByRole("heading", { name: "Your Cart" })).toBeVisible()
-    await expect(page.getByText("Colombian Supremo")).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Colombian Supremo" })).toBeVisible()
   })
 
   test("update quantity in cart updates totals", async ({ page }) => {
