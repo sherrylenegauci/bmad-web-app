@@ -61,7 +61,8 @@ test.describe("Site Navigation Shell", () => {
 
     test("displays tagline", async ({ page }) => {
       await page.goto("/")
-      await expect(page.getByText(/curated pairings for every mood/i)).toBeVisible()
+      // Scope to main content to avoid matching the footer tagline
+      await expect(page.locator("main").getByText(/curated pairings for every mood/i)).toBeVisible()
     })
 
     test("has Explore Coffee CTA", async ({ page }) => {
