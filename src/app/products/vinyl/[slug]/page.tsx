@@ -8,6 +8,7 @@ import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { LiveStockIndicator } from "@/components/shared/LiveStockIndicator"
+import { PairingSuggestionsSection } from "@/components/shared/PairingSuggestionsSection"
 import type { Metadata } from "next"
 
 export const dynamic = "force-dynamic"
@@ -105,6 +106,8 @@ export default async function VinylDetailPage({
             </div>
           </div>
         </div>
+
+        <PairingSuggestionsSection productId={product.id} productType="vinyl" />
       </div>
     </div>
   )
