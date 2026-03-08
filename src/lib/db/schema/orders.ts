@@ -25,9 +25,11 @@ export const orders = pgTable(
   "orders",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    user_id: uuid("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    order_number: varchar("order_number", { length: 20 }).notNull().unique(),
+    user_id: uuid("user_id").references(() => users.id, {
+      onDelete: "cascade",
+    }),
+    guest_email: varchar("guest_email", { length: 255 }),
     status: order_status("status").notNull().default("pending"),
     total: integer("total").notNull(),
     shipping_address: text("shipping_address"),
@@ -41,6 +43,7 @@ export const orders = pgTable(
   (table) => [
     index("idx_orders_user_id").on(table.user_id),
     index("idx_orders_status").on(table.status),
+    index("idx_orders_order_number").on(table.order_number),
   ]
 );
 

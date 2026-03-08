@@ -67,7 +67,7 @@ export const useCartStore = create<CartStore>()(
         ),
     }),
     {
-      name: "brew-bass-cart",
+      name: "cart-storage",
     }
   )
 );

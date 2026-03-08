@@ -10,8 +10,7 @@ export default {
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isProtected =
-        nextUrl.pathname.startsWith("/account") ||
-        nextUrl.pathname.startsWith("/checkout")
+        nextUrl.pathname.startsWith("/account")
       const isLoggedIn = !!auth?.user
 
       if (isProtected && !isLoggedIn) {

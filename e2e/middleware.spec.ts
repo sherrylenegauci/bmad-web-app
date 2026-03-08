@@ -6,9 +6,10 @@ test.describe("Middleware - Protected Route Redirects", () => {
     await expect(page).toHaveURL(/\/login/)
   })
 
-  test("redirects /checkout to login when unauthenticated", async ({ page }) => {
+  test("does not redirect /checkout (guest checkout allowed)", async ({ page }) => {
     await page.goto("/checkout")
-    await expect(page).toHaveURL(/\/login/)
+    const url = page.url()
+    expect(url).not.toContain("/login")
   })
 
   test("redirects /account/settings to login when unauthenticated", async ({ page }) => {
