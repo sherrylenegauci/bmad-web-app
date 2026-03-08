@@ -45,10 +45,20 @@ describe("MoodCollectionCard", () => {
     expect(link.getAttribute("href")).toBe("/moods/slow-morning")
   })
 
-  it("has accessible aria-label", () => {
+  it("has descriptive aria-label with pairing count", () => {
     render(<MoodCollectionCard mood={mockMood} />)
     const link = screen.getByRole("link")
-    expect(link.getAttribute("aria-label")).toBe("Slow Morning")
+    expect(link.getAttribute("aria-label")).toBe(
+      "Slow Morning — 3 pairings"
+    )
+  })
+
+  it("has singular pairing in aria-label for count of 1", () => {
+    render(<MoodCollectionCard mood={{ ...mockMood, pairingCount: 1 }} />)
+    const link = screen.getByRole("link")
+    expect(link.getAttribute("aria-label")).toBe(
+      "Slow Morning — 1 pairing"
+    )
   })
 
   it("applies gradient background with mood colour", () => {
@@ -56,5 +66,28 @@ describe("MoodCollectionCard", () => {
     const link = screen.getByRole("link")
     const style = link.getAttribute("style")
     expect(style).toContain("linear-gradient")
+  })
+
+  it("uses dark text on light backgrounds for contrast", () => {
+    // #F5F5DC is a very light beige — should get dark text
+    render(
+      <MoodCollectionCard
+        mood={{ ...mockMood, colour: "#F5F5DC" }}
+      />
+    )
+    const link = screen.getByRole("link")
+    // jsdom converts hex to rgb, so check for rgb(26, 26, 26) which is #1a1a1a
+    expect(link.style.color).toBe("rgb(26, 26, 26)")
+  })
+
+  it("uses white text on dark backgrounds for contrast", () => {
+    // #1a1a2e is very dark — should get white text
+    render(
+      <MoodCollectionCard
+        mood={{ ...mockMood, colour: "#1a1a2e" }}
+      />
+    )
+    const link = screen.getByRole("link")
+    expect(link.style.color).toBe("rgb(255, 255, 255)")
   })
 })

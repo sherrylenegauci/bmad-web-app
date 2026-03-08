@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { cn } from "@/lib/utils"
+import { cn, darkenColour, contrastTextColour } from "@/lib/utils"
 
 interface MoodCollectionCardProps {
   mood: {
@@ -13,46 +13,43 @@ interface MoodCollectionCardProps {
 }
 
 export function MoodCollectionCard({ mood, className }: MoodCollectionCardProps) {
+  const textColour = contrastTextColour(mood.colour)
+  const isLightText = textColour === "#ffffff"
+
   return (
     <Link
       href={`/moods/${mood.slug}`}
-      aria-label={mood.name}
+      aria-label={`${mood.name} — ${mood.pairingCount} ${mood.pairingCount === 1 ? "pairing" : "pairings"}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-xl text-white transition-shadow hover:shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "group flex flex-col overflow-hidden rounded-xl transition-shadow hover:shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
       style={{
         background: `linear-gradient(135deg, ${mood.colour}, ${darkenColour(mood.colour, 0.2)})`,
+        color: textColour,
       }}
     >
       <div className="flex flex-1 flex-col gap-2 p-5">
         <h3 className="font-editorial text-xl font-semibold leading-snug group-hover:opacity-90">
           {mood.name}
         </h3>
-        <p className="font-body text-sm leading-relaxed opacity-90">
+        <p
+          className="font-body text-sm leading-relaxed"
+          style={{ opacity: isLightText ? 0.9 : 0.8 }}
+        >
           {mood.description}
         </p>
         <div className="mt-auto pt-3">
-          <span className="inline-flex items-center rounded-full bg-white/20 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+          <span
+            className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium backdrop-blur-sm"
+            style={{
+              backgroundColor: isLightText ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0.1)",
+            }}
+          >
             {mood.pairingCount} {mood.pairingCount === 1 ? "pairing" : "pairings"}
           </span>
         </div>
       </div>
     </Link>
   )
-}
-
-/**
- * Darken a hex colour by a given factor (0–1).
- */
-function darkenColour(hex: string, factor: number): string {
-  const r = parseInt(hex.slice(1, 3), 16)
-  const g = parseInt(hex.slice(3, 5), 16)
-  const b = parseInt(hex.slice(5, 7), 16)
-
-  const dr = Math.round(r * (1 - factor))
-  const dg = Math.round(g * (1 - factor))
-  const db = Math.round(b * (1 - factor))
-
-  return `#${dr.toString(16).padStart(2, "0")}${dg.toString(16).padStart(2, "0")}${db.toString(16).padStart(2, "0")}`
 }

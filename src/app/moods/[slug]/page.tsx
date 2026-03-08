@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { darkenColour, contrastTextColour } from "@/lib/utils"
 import type { Metadata } from "next"
 
 export const dynamic = "force-dynamic"
@@ -45,14 +46,19 @@ export default async function MoodDetailPage({
 
   if (!mood) notFound()
 
+  const bannerTextColour = contrastTextColour(mood.colour)
+
   return (
     <div className="min-h-screen bg-background">
       {/* Mood accent banner */}
       <div
-        className="h-32 sm:h-40"
+        className="flex h-32 items-end sm:h-40"
         style={{
           background: `linear-gradient(135deg, ${mood.colour}, ${darkenColour(mood.colour, 0.25)})`,
+          color: bannerTextColour,
         }}
+        role="banner"
+        aria-label={`${mood.name} mood banner`}
       />
 
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
@@ -60,7 +66,7 @@ export default async function MoodDetailPage({
           href="/moods"
           className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Moods
         </Link>
 
@@ -79,16 +85,4 @@ export default async function MoodDetailPage({
       </div>
     </div>
   )
-}
-
-function darkenColour(hex: string, factor: number): string {
-  const r = parseInt(hex.slice(1, 3), 16)
-  const g = parseInt(hex.slice(3, 5), 16)
-  const b = parseInt(hex.slice(5, 7), 16)
-
-  const dr = Math.round(r * (1 - factor))
-  const dg = Math.round(g * (1 - factor))
-  const db = Math.round(b * (1 - factor))
-
-  return `#${dr.toString(16).padStart(2, "0")}${dg.toString(16).padStart(2, "0")}${db.toString(16).padStart(2, "0")}`
 }

@@ -65,8 +65,27 @@ test.describe("Moods Catalogue", () => {
     await page.goto("/moods")
     const firstMoodLink = page.locator('a[href^="/moods/"]').first()
     await expect(firstMoodLink).toBeVisible()
-    await firstMoodLink.click()
+
+    // Tab to the first mood link and activate via Enter
+    await page.keyboard.press("Tab")
+    // Keep tabbing until we reach a mood link
+    for (let i = 0; i < 10; i++) {
+      const focused = page.locator(":focus")
+      const href = await focused.getAttribute("href")
+      if (href?.startsWith("/moods/")) break
+      await page.keyboard.press("Tab")
+    }
+    await page.keyboard.press("Enter")
     await expect(page).toHaveURL(/\/moods\//)
+  })
+
+  test("mood cards have accessible aria-labels", async ({ page }) => {
+    await page.goto("/moods")
+    const firstMoodLink = page.locator('a[href^="/moods/"]').first()
+    const ariaLabel = await firstMoodLink.getAttribute("aria-label")
+    expect(ariaLabel).toBeTruthy()
+    // Aria-label should contain the mood name and pairing info
+    expect(ariaLabel).toMatch(/\w+.*\d+\s+pairing/)
   })
 
   test("has correct SEO metadata", async ({ page }) => {
@@ -98,5 +117,14 @@ test.describe("Homepage Featured Moods", () => {
     await expect(viewAllLink).toBeVisible()
     await viewAllLink.click()
     await expect(page).toHaveURL(/\/moods$/)
+  })
+
+  test("featured moods section has proper heading structure", async ({
+    page,
+  }) => {
+    await page.goto("/")
+    const section = page.locator('section[aria-labelledby="featured-moods-heading"]')
+    await expect(section).toBeVisible()
+    await expect(section.locator("h2")).toContainText("Discover by Mood")
   })
 })
