@@ -1,0 +1,116 @@
+import { cache } from "react"
+import { db } from "@/lib/db"
+import { coffee_products } from "@/lib/db/schema/products"
+import { eq } from "drizzle-orm"
+import { notFound } from "next/navigation"
+import Link from "next/link"
+import Image from "next/image"
+import { ArrowLeft } from "lucide-react"
+import { PriceDisplay } from "@/components/shared/PriceDisplay"
+import { StockIndicator } from "@/components/shared/StockIndicator"
+import type { Metadata } from "next"
+
+const getCoffeeBySlug = cache(async (slug: string) => {
+  const [product] = await db
+    .select()
+    .from(coffee_products)
+    .where(eq(coffee_products.slug, slug))
+  return product ?? null
+})
+
+interface CoffeeDetailPageProps {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({
+  params,
+}: CoffeeDetailPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const product = await getCoffeeBySlug(slug)
+
+  if (!product) {
+    return { title: "Coffee Not Found" }
+  }
+
+  return {
+    title: `${product.name} | Coffee | Brew & Bass`,
+    description: `${product.origin} ${product.roast_profile} roast. ${product.tasting_notes}.`,
+  }
+}
+
+export default async function CoffeeDetailPage({
+  params,
+}: CoffeeDetailPageProps) {
+  const { slug } = await params
+  const product = await getCoffeeBySlug(slug)
+
+  if (!product) notFound()
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+        <Link
+          href="/products/coffee"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Coffee Collection
+        </Link>
+
+        <div className="grid gap-8 md:grid-cols-2">
+          {/* Product Image */}
+          {product.image_url ? (
+            <div className="relative aspect-square overflow-hidden rounded-xl">
+              <Image
+                src={product.image_url}
+                alt={`${product.name} coffee`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
+            </div>
+          ) : (
+            <div
+              className="aspect-square rounded-xl bg-gradient-to-br from-[var(--color-brand-accent-light)] to-[var(--color-brand-accent)]"
+              role="img"
+              aria-label={`${product.name} coffee`}
+            />
+          )}
+
+          {/* Product Details */}
+          <div className="flex flex-col">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              {product.name}
+            </h1>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground">
+                {product.origin}
+              </span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground">
+                {product.roast_profile} Roast
+              </span>
+            </div>
+
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              {product.description}
+            </p>
+
+            <div className="mt-4">
+              <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
+                Tasting Notes
+              </h2>
+              <p className="mt-1">{product.tasting_notes}</p>
+            </div>
+
+            <div className="mt-auto flex items-center justify-between border-t border-border pt-4 mt-6">
+              <PriceDisplay pence={product.price} className="text-2xl" />
+              <StockIndicator stockLevel={product.stock_level} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
