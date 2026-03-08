@@ -10,7 +10,7 @@ export default defineConfig({
   timeout: process.env.CI ? 60_000 : 30_000,
   expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: `http://localhost:${process.env.TEST_PORT || "3000"}`,
     trace: "on-first-retry",
   },
   projects: [
@@ -20,8 +20,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: process.env.CI ? "npm run start" : "npm run dev",
-    url: "http://localhost:3000",
+    command: process.env.CI
+      ? "npm run start"
+      : `PORT=${process.env.TEST_PORT || "3000"} npm run dev`,
+    url: `http://localhost:${process.env.TEST_PORT || "3000"}`,
     reuseExistingServer: !process.env.CI,
   },
 });

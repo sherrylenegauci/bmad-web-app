@@ -7,7 +7,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
-import { StockIndicator } from "@/components/shared/StockIndicator"
+import { LiveStockIndicator } from "@/components/shared/LiveStockIndicator"
 import type { Metadata } from "next"
 
 export const dynamic = "force-dynamic"
@@ -101,7 +101,7 @@ export default async function VinylDetailPage({
 
             <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
               <PriceDisplay pence={product.price} className="text-2xl" />
-              <StockIndicator stockLevel={product.stock_level} />
+              <LiveStockIndicator initialStockLevel={product.stock_level} type="vinyl" slug={product.slug} />
             </div>
           </div>
         </div>
