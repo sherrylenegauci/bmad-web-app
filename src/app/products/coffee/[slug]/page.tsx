@@ -8,6 +8,7 @@ import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { LiveStockIndicator } from "@/components/shared/LiveStockIndicator"
+import { CartButton } from "@/components/shared/CartButton"
 import { PairingSuggestionsSection } from "@/components/shared/PairingSuggestionsSection"
 import type { Metadata } from "next"
 
@@ -110,6 +111,17 @@ export default async function CoffeeDetailPage({
             <div className="mt-auto flex items-center justify-between border-t border-border pt-4 mt-6">
               <PriceDisplay pence={product.price} className="text-2xl" />
               <LiveStockIndicator initialStockLevel={product.stock_level} type="coffee" slug={product.slug} />
+            </div>
+
+            <div className="mt-4">
+              <CartButton
+                productId={product.id}
+                productType="coffee"
+                productName={product.name}
+                unitPrice={product.price}
+                slug={product.slug}
+                stockLevel={product.stock_level}
+              />
             </div>
           </div>
         </div>

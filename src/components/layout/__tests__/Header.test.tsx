@@ -29,6 +29,15 @@ vi.mock("../MobileNav", () => ({
   ),
 }))
 
+// Mock CartBadge
+vi.mock("../CartBadge", () => ({
+  CartBadge: () => (
+    <a href="/cart" aria-label="Shopping cart" data-testid="cart-badge">
+      <svg data-testid="cart-icon" />
+    </a>
+  ),
+}))
+
 // Mock lucide-react
 vi.mock("lucide-react", () => ({
   ShoppingCart: () => <svg data-testid="cart-icon" />,

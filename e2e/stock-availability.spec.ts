@@ -10,13 +10,13 @@ test.describe("Stock Availability Display", () => {
   test("out-of-stock coffee shows 'Out of Stock'", async ({ page }) => {
     // Costa Rica Tarrazu has stock_level: 0
     await page.goto("/products/coffee/costa-rica-tarrazu")
-    await expect(page.getByText("Out of Stock")).toBeVisible()
+    await expect(page.getByText("Out of Stock").first()).toBeVisible()
   })
 
   test("out-of-stock vinyl shows 'Out of Stock'", async ({ page }) => {
     // Rumours has stock_level: 0
     await page.goto("/products/vinyl/rumours")
-    await expect(page.getByText("Out of Stock")).toBeVisible()
+    await expect(page.getByText("Out of Stock").first()).toBeVisible()
   })
 
   test("low-stock vinyl shows 'Only X left'", async ({ page }) => {
