@@ -23,3 +23,16 @@ export function formatDateTime(date: Date): string {
     minute: "2-digit",
   });
 }
+
+/**
+ * Format a date for order display: "7 March 2026"
+ * Accepts a Date object or ISO string.
+ */
+export function formatOrderDate(dateOrIso: Date | string): string {
+  const date = typeof dateOrIso === "string" ? new Date(dateOrIso) : dateOrIso;
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}

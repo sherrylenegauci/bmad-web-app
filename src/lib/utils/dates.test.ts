@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toISOString, fromISOString, formatDate, formatDateTime } from "./dates";
+import { toISOString, fromISOString, formatDate, formatDateTime, formatOrderDate } from "./dates";
 
 describe("dates", () => {
   describe("toISOString", () => {
@@ -35,6 +35,28 @@ describe("dates", () => {
       expect(result).toContain("March");
       expect(result).toContain("2026");
       expect(result).toMatch(/\d{2}:\d{2}/);
+    });
+  });
+
+  describe("formatOrderDate", () => {
+    it("formats a Date object to day month year", () => {
+      const date = new Date("2026-03-07T10:30:00.000Z");
+      const result = formatOrderDate(date);
+      expect(result).toContain("March");
+      expect(result).toContain("2026");
+      expect(result).toContain("7");
+    });
+
+    it("accepts an ISO string", () => {
+      const result = formatOrderDate("2026-12-25T00:00:00.000Z");
+      expect(result).toContain("December");
+      expect(result).toContain("2026");
+      expect(result).toContain("25");
+    });
+
+    it("returns same format as formatDate", () => {
+      const date = new Date("2026-06-15T12:00:00.000Z");
+      expect(formatOrderDate(date)).toBe(formatDate(date));
     });
   });
 });
