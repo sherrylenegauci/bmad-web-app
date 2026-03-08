@@ -3,7 +3,7 @@
 import { useState, useRef } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { loginSchema, type LoginInput } from "@/lib/validators/auth"
 import { loginUser } from "@/app/actions/auth"
@@ -15,6 +15,8 @@ import { Spinner } from "@/components/ui/spinner"
 
 export default function LoginPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const resetSuccess = searchParams.get("reset") === "success"
   const [serverError, setServerError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const emailRef = useRef<HTMLInputElement>(null)
@@ -71,6 +73,12 @@ export default function LoginPage() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-4">
+          {resetSuccess && (
+            <div role="status" className="rounded-md bg-green-50 p-3 text-sm text-green-800">
+              Your password has been reset successfully. Please sign in with your new password.
+            </div>
+          )}
+
           {serverError && (
             <div role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
               {serverError}

@@ -4,6 +4,8 @@ vi.mock("@/lib/db", () => ({
   db: {
     select: vi.fn(),
     insert: vi.fn(),
+    delete: vi.fn(),
+    update: vi.fn(),
   },
 }))
 
@@ -36,11 +38,18 @@ vi.mock("next-auth", () => {
   return { AuthError }
 })
 
-import { registerUser, loginUser, logoutUser } from "./auth"
+vi.mock("@/lib/services/email", () => ({
+  getEmailService: vi.fn().mockReturnValue({
+    sendPasswordResetEmail: vi.fn().mockResolvedValue(undefined),
+  }),
+}))
+
+import { registerUser, loginUser, logoutUser, requestPasswordReset, resetPassword } from "./auth"
 import { db } from "@/lib/db"
 import { signIn, signOut } from "@/lib/auth"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { AuthError } from "next-auth"
+import { getEmailService } from "@/lib/services/email"
 
 function mockSelectChain(results: unknown[]) {
   const chain = {
@@ -56,6 +65,23 @@ function mockInsertChain() {
     values: vi.fn().mockResolvedValue(undefined),
   }
   vi.mocked(db.insert).mockReturnValue(chain as never)
+  return chain
+}
+
+function mockDeleteChain() {
+  const chain = {
+    where: vi.fn().mockResolvedValue(undefined),
+  }
+  vi.mocked(db.delete).mockReturnValue(chain as never)
+  return chain
+}
+
+function mockUpdateChain() {
+  const chain = {
+    set: vi.fn().mockReturnThis(),
+    where: vi.fn().mockResolvedValue(undefined),
+  }
+  vi.mocked(db.update).mockReturnValue(chain as never)
   return chain
 }
 
@@ -214,5 +240,130 @@ describe("logoutUser", () => {
     const result = await logoutUser()
     expect(result.success).toBe(true)
     expect(signOut).toHaveBeenCalledWith({ redirect: false })
+  })
+})
+
+describe("requestPasswordReset", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.mocked(checkRateLimit).mockResolvedValue({ success: true })
+  })
+
+  it("returns VALIDATION_ERROR for invalid email", async () => {
+    const result = await requestPasswordReset({ email: "bad" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("VALIDATION_ERROR")
+    }
+  })
+
+  it("returns RATE_LIMITED when rate limit exceeded", async () => {
+    vi.mocked(checkRateLimit).mockResolvedValue({ success: false })
+
+    const result = await requestPasswordReset({ email: "test@example.com" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("RATE_LIMITED")
+    }
+    expect(checkRateLimit).toHaveBeenCalledWith("127.0.0.1", "password_reset")
+  })
+
+  it("returns success even when email not found (no enumeration)", async () => {
+    mockSelectChain([])
+
+    const result = await requestPasswordReset({ email: "unknown@example.com" })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.message).toContain("If an account")
+    }
+  })
+
+  it("sends reset email when user exists", async () => {
+    mockSelectChain([{ id: "user-123" }])
+    mockDeleteChain()
+    mockInsertChain()
+
+    const result = await requestPasswordReset({ email: "test@example.com" })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.message).toContain("If an account")
+    }
+    const emailService = getEmailService()
+    expect(emailService.sendPasswordResetEmail).toHaveBeenCalled()
+  })
+
+  it("returns same response for existing and non-existing email", async () => {
+    // Non-existing email
+    mockSelectChain([])
+    const result1 = await requestPasswordReset({ email: "unknown@example.com" })
+
+    // Existing email
+    vi.clearAllMocks()
+    vi.mocked(checkRateLimit).mockResolvedValue({ success: true })
+    mockSelectChain([{ id: "user-123" }])
+    mockDeleteChain()
+    mockInsertChain()
+    const result2 = await requestPasswordReset({ email: "test@example.com" })
+
+    expect(result1.success).toBe(true)
+    expect(result2.success).toBe(true)
+    if (result1.success && result2.success) {
+      expect(result1.data.message).toBe(result2.data.message)
+    }
+  })
+})
+
+describe("resetPassword", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it("returns VALIDATION_ERROR for invalid input", async () => {
+    const result = await resetPassword({ token: "", password: "short" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("VALIDATION_ERROR")
+    }
+  })
+
+  it("returns INVALID_TOKEN when token not found", async () => {
+    mockSelectChain([])
+
+    const result = await resetPassword({ token: "invalid-token", password: "Password1" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("INVALID_TOKEN")
+    }
+  })
+
+  it("returns EXPIRED_TOKEN when token is expired", async () => {
+    const expiredDate = new Date(Date.now() - 1000)
+    mockSelectChain([{ id: "token-id", user_id: "user-123", expires_at: expiredDate }])
+    mockDeleteChain()
+
+    const result = await resetPassword({ token: "expired-token", password: "Password1" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.code).toBe("EXPIRED_TOKEN")
+    }
+  })
+
+  it("resets password and invalidates sessions on valid token", async () => {
+    const futureDate = new Date(Date.now() + 60 * 60 * 1000)
+    mockSelectChain([{ id: "token-id", user_id: "user-123", expires_at: futureDate }])
+    mockUpdateChain()
+    // delete is called multiple times (tokens + sessions), mock it to be reusable
+    const deleteChain = mockDeleteChain()
+
+    const result = await resetPassword({ token: "valid-token", password: "NewPassword1" })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.message).toContain("reset successfully")
+    }
+    // Verify password was hashed and update was called
+    expect(db.update).toHaveBeenCalled()
+    // Verify tokens and sessions were deleted
+    expect(db.delete).toHaveBeenCalled()
+    expect(deleteChain.where).toHaveBeenCalled()
   })
 })

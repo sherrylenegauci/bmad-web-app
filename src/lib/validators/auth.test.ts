@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { registerSchema, loginSchema } from "./auth"
+import { registerSchema, loginSchema, resetPasswordRequestSchema, resetPasswordSchema } from "./auth"
 
 describe("registerSchema", () => {
   const validInput = {
@@ -169,5 +169,93 @@ describe("loginSchema", () => {
     if (result.success) {
       expect(result.data.email).toBe("myemail@test.com")
     }
+  })
+})
+
+describe("resetPasswordRequestSchema", () => {
+  it("accepts valid email", () => {
+    const result = resetPasswordRequestSchema.safeParse({ email: "test@example.com" })
+    expect(result.success).toBe(true)
+  })
+
+  it("rejects invalid email format", () => {
+    const result = resetPasswordRequestSchema.safeParse({ email: "not-an-email" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues[0].message).toBe("Please enter a valid email address")
+    }
+  })
+
+  it("rejects empty email", () => {
+    const result = resetPasswordRequestSchema.safeParse({ email: "" })
+    expect(result.success).toBe(false)
+  })
+
+  it("normalizes email to lowercase", () => {
+    const result = resetPasswordRequestSchema.safeParse({ email: "TEST@Example.COM" })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.email).toBe("test@example.com")
+    }
+  })
+
+  it("rejects email longer than 255 characters", () => {
+    const result = resetPasswordRequestSchema.safeParse({ email: "a".repeat(247) + "@test.com" })
+    expect(result.success).toBe(false)
+  })
+})
+
+describe("resetPasswordSchema", () => {
+  const validInput = { token: "some-token", password: "Password1" }
+
+  it("accepts valid input", () => {
+    const result = resetPasswordSchema.safeParse(validInput)
+    expect(result.success).toBe(true)
+  })
+
+  it("rejects empty token", () => {
+    const result = resetPasswordSchema.safeParse({ ...validInput, token: "" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues[0].message).toBe("Reset token is required")
+    }
+  })
+
+  it("rejects short password", () => {
+    const result = resetPasswordSchema.safeParse({ ...validInput, password: "Pass1" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues[0].message).toBe("Password must be at least 8 characters")
+    }
+  })
+
+  it("rejects password without uppercase", () => {
+    const result = resetPasswordSchema.safeParse({ ...validInput, password: "password1" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues.some((i) => i.message.includes("uppercase"))).toBe(true)
+    }
+  })
+
+  it("rejects password without lowercase", () => {
+    const result = resetPasswordSchema.safeParse({ ...validInput, password: "PASSWORD1" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues.some((i) => i.message.includes("lowercase"))).toBe(true)
+    }
+  })
+
+  it("rejects password without number", () => {
+    const result = resetPasswordSchema.safeParse({ ...validInput, password: "Passwordd" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues.some((i) => i.message.includes("number"))).toBe(true)
+    }
+  })
+
+  it("rejects password longer than 128 characters", () => {
+    const tooLong = "A" + "a".repeat(127) + "1"
+    const result = resetPasswordSchema.safeParse({ ...validInput, password: tooLong })
+    expect(result.success).toBe(false)
   })
 })

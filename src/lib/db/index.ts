@@ -6,6 +6,7 @@ import * as moods from "./schema/moods";
 import * as orders from "./schema/orders";
 import * as subscriptions from "./schema/subscriptions";
 import * as support from "./schema/support";
+import * as passwordResetTokens from "./schema/password-reset-tokens";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL environment variable is required");
@@ -23,5 +24,6 @@ export const db = drizzle(pool, {
     ...orders,
     ...subscriptions,
     ...support,
+    ...passwordResetTokens,
   },
 });
