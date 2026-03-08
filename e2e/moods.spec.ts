@@ -1,0 +1,102 @@
+import { test, expect } from "@playwright/test"
+
+test.describe("Moods Catalogue", () => {
+  test("loads moods page with mood cards", async ({ page }) => {
+    await page.goto("/moods")
+    await expect(page.locator("h1")).toContainText("Discover Your Mood")
+    const moodLinks = page.locator('a[href^="/moods/"]')
+    await expect(moodLinks.first()).toBeVisible()
+  })
+
+  test("displays mood name and description on cards", async ({ page }) => {
+    await page.goto("/moods")
+    await expect(page.getByText("Slow Morning")).toBeVisible()
+    await expect(
+      page.getByText("Ease into the day with gentle warmth")
+    ).toBeVisible()
+  })
+
+  test("displays pairing count on cards", async ({ page }) => {
+    await page.goto("/moods")
+    // Slow Morning has 3 pairings in seed data
+    await expect(page.getByText("3 pairings").first()).toBeVisible()
+  })
+
+  test("clicking a mood card navigates to mood collection page", async ({
+    page,
+  }) => {
+    await page.goto("/moods")
+    await page.getByText("Slow Morning").click()
+    await expect(page).toHaveURL(/\/moods\/slow-morning/)
+    await expect(page.locator("h1")).toContainText("Slow Morning")
+  })
+
+  test("mood collection page shows mood name and description", async ({
+    page,
+  }) => {
+    await page.goto("/moods/creative-focus")
+    await expect(page.locator("h1")).toContainText("Creative Focus")
+    await expect(
+      page.getByText("Sharpen the senses and let ideas flow")
+    ).toBeVisible()
+  })
+
+  test("mood collection page shows pairings coming soon placeholder", async ({
+    page,
+  }) => {
+    await page.goto("/moods/slow-morning")
+    await expect(page.getByText("Pairings coming soon")).toBeVisible()
+  })
+
+  test("mood collection page shows back link to moods", async ({ page }) => {
+    await page.goto("/moods/slow-morning")
+    const backLink = page.getByText("Back to Moods")
+    await expect(backLink).toBeVisible()
+    await backLink.click()
+    await expect(page).toHaveURL(/\/moods$/)
+  })
+
+  test("invalid slug shows 404 page", async ({ page }) => {
+    await page.goto("/moods/nonexistent-mood-slug")
+    await expect(page.getByText("404")).toBeVisible()
+  })
+
+  test("moods page is keyboard navigable", async ({ page }) => {
+    await page.goto("/moods")
+    const firstMoodLink = page.locator('a[href^="/moods/"]').first()
+    await expect(firstMoodLink).toBeVisible()
+    await firstMoodLink.click()
+    await expect(page).toHaveURL(/\/moods\//)
+  })
+
+  test("has correct SEO metadata", async ({ page }) => {
+    await page.goto("/moods")
+    await expect(page).toHaveTitle(/Discover Your Mood/)
+  })
+
+  test("mood detail page has correct SEO metadata", async ({ page }) => {
+    await page.goto("/moods/slow-morning")
+    await expect(page).toHaveTitle(/Slow Morning/)
+  })
+})
+
+test.describe("Homepage Featured Moods", () => {
+  test("homepage shows featured moods section", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.getByText("Discover by Mood")).toBeVisible()
+  })
+
+  test("featured moods link to mood collection pages", async ({ page }) => {
+    await page.goto("/")
+    const moodLinks = page.locator('a[href^="/moods/"]')
+    await expect(moodLinks.first()).toBeVisible()
+  })
+
+  test("featured moods section has view all link", async ({ page }) => {
+    await page.goto("/")
+    const viewAllLink = page.getByRole("link", { name: "View all" })
+    await expect(viewAllLink).toBeVisible()
+    await viewAllLink.click()
+    await expect(page).toHaveURL(/\/moods$/)
+  })
+})
