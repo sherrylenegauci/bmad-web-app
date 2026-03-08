@@ -62,12 +62,12 @@ development_status:
   3-3-cross-referenced-pairing-suggestions-on-product-pages: done
   epic-3-retrospective: done
 
-  epic-4: in-progress
-  4-1-add-to-cart-cart-management: ready-for-dev
-  4-2-checkout-mocked-payment: ready-for-dev
-  4-3-order-confirmation: ready-for-dev
-  4-4-order-history: ready-for-dev
-  epic-4-retrospective: optional
+  epic-4: done
+  4-1-add-to-cart-cart-management: done
+  4-2-checkout-mocked-payment: done
+  4-3-order-confirmation: done
+  4-4-order-history: done
+  epic-4-retrospective: done
 
   epic-5: backlog
   5-1-view-subscription-plans-subscribe: backlog
