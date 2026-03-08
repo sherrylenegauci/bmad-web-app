@@ -20,7 +20,7 @@ export const detailsSchema = z.object({
   country: z.string().default("GB"),
 })
 
-export type DetailsInput = z.infer<typeof detailsSchema>
+export type DetailsInput = z.input<typeof detailsSchema>
 
 export const paymentSchema = z.object({
   cardNumber: z
