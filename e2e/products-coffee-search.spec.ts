@@ -3,13 +3,13 @@ import { test, expect } from "@playwright/test"
 test.describe("Coffee Search & Filtering", () => {
   test("search bar is visible on coffee catalogue page", async ({ page }) => {
     await page.goto("/products/coffee")
-    const searchInput = page.getByLabel("Search")
+    const searchInput = page.getByRole("searchbox", { name: "Search" })
     await expect(searchInput).toBeVisible()
   })
 
   test("searching by name filters products", async ({ page }) => {
     await page.goto("/products/coffee")
-    const searchInput = page.getByLabel("Search")
+    const searchInput = page.getByRole("searchbox", { name: "Search" })
     await searchInput.fill("Ethiopian")
     // Wait for debounced URL update
     await expect(page).toHaveURL(/q=Ethiopian/)
@@ -20,7 +20,7 @@ test.describe("Coffee Search & Filtering", () => {
 
   test("searching updates URL with q param", async ({ page }) => {
     await page.goto("/products/coffee")
-    const searchInput = page.getByLabel("Search")
+    const searchInput = page.getByRole("searchbox", { name: "Search" })
     await searchInput.fill("Kenya")
     await expect(page).toHaveURL(/q=Kenya/)
   })
@@ -28,7 +28,7 @@ test.describe("Coffee Search & Filtering", () => {
   test("clearing search shows all products", async ({ page }) => {
     await page.goto("/products/coffee?q=Ethiopian")
     await expect(page.getByText("Ethiopian Yirgacheffe")).toBeVisible()
-    const clearBtn = page.getByLabel("Clear search")
+    const clearBtn = page.getByRole("button", { name: "Clear search" })
     await clearBtn.click()
     await expect(page).not.toHaveURL(/q=/)
     // Should now show all products
@@ -37,13 +37,16 @@ test.describe("Coffee Search & Filtering", () => {
 
   test("origin filter checkboxes are visible", async ({ page }) => {
     await page.goto("/products/coffee")
-    await expect(page.getByText("Origin")).toBeVisible()
-    await expect(page.getByLabel("Ethiopia")).toBeVisible()
+    await expect(page.getByText("Origin", { exact: true })).toBeVisible()
+    // Use the checkbox within the filter panel
+    const ethiopiaCheckbox = page.locator('label').filter({ hasText: /^Ethiopia$/ }).locator("input[type='checkbox']")
+    await expect(ethiopiaCheckbox).toBeVisible()
   })
 
   test("filtering by origin updates results", async ({ page }) => {
     await page.goto("/products/coffee")
-    await page.getByLabel("Ethiopia").check()
+    const ethiopiaLabel = page.locator('label').filter({ hasText: /^Ethiopia$/ })
+    await ethiopiaLabel.click()
     await expect(page).toHaveURL(/origin=Ethiopia/)
     await expect(page.getByText("Ethiopian Yirgacheffe")).toBeVisible()
     // Colombian product should not be visible
@@ -52,7 +55,8 @@ test.describe("Coffee Search & Filtering", () => {
 
   test("filtering by roast profile updates results", async ({ page }) => {
     await page.goto("/products/coffee")
-    await page.getByLabel("Dark").check()
+    const darkLabel = page.locator('label').filter({ hasText: /^Dark$/ })
+    await darkLabel.click()
     await expect(page).toHaveURL(/roast_profile=Dark/)
     await expect(page.getByText("Sumatra Mandheling")).toBeVisible()
   })
@@ -65,7 +69,7 @@ test.describe("Coffee Search & Filtering", () => {
   test("clear all filters button resets filters", async ({ page }) => {
     await page.goto("/products/coffee?q=xyznonexistent")
     await expect(page.getByText("No products match your filters")).toBeVisible()
-    await page.getByText("Clear all filters").click()
+    await page.getByRole("button", { name: "Clear all filters" }).click()
     await expect(page).toHaveURL(/\/products\/coffee$/)
     // Products should be visible again
     await expect(page.getByText("Ethiopian Yirgacheffe")).toBeVisible()
@@ -85,7 +89,7 @@ test.describe("Coffee Search & Filtering", () => {
   test("filter state persists in URL", async ({ page }) => {
     await page.goto("/products/coffee?origin=Ethiopia&q=Yirgacheffe")
     await expect(page.getByText("Ethiopian Yirgacheffe")).toBeVisible()
-    const searchInput = page.getByLabel("Search") as ReturnType<typeof page.getByLabel>
+    const searchInput = page.getByRole("searchbox", { name: "Search" })
     await expect(searchInput).toHaveValue("Yirgacheffe")
   })
 
