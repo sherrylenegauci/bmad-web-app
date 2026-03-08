@@ -49,9 +49,14 @@ test.describe("Coffee Catalogue", () => {
 
   test("catalogue page is keyboard navigable", async ({ page }) => {
     await page.goto("/products/coffee")
-    // Focus the first product card link directly and verify it's focusable
+    // Tab into the page and verify a product link eventually receives focus
     const firstProductLink = page.locator('a[href^="/products/coffee/"]').first()
-    await firstProductLink.focus()
+    await expect(firstProductLink).toBeVisible()
+    // Use keyboard Tab to navigate — more reliable in headless CI than .focus()
+    for (let i = 0; i < 20; i++) {
+      await page.keyboard.press("Tab")
+      if (await firstProductLink.evaluate(el => el === document.activeElement)) break
+    }
     await expect(firstProductLink).toBeFocused()
   })
 
