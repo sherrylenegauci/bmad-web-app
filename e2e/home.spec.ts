@@ -11,9 +11,9 @@ test.describe("Homepage", () => {
     await expect(page).toHaveTitle(/Sherrylenegauci/);
   });
 
-  test("shows Browse Coffee link", async ({ page }) => {
+  test("shows Explore Coffee link", async ({ page }) => {
     await page.goto("/");
-    const browseLink = page.getByRole("link", { name: /browse coffee/i });
+    const browseLink = page.getByRole("link", { name: /explore coffee/i });
     await expect(browseLink).toBeVisible();
     await expect(browseLink).toHaveAttribute("href", "/products/coffee");
   });

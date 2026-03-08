@@ -42,13 +42,15 @@ test.describe("Registration Page", () => {
   });
 
   test("has link to login page", async ({ page }) => {
-    const signInLink = page.getByRole("link", { name: /sign in/i });
+    // Scope to main content to avoid matching the header Sign in link
+    const signInLink = page.locator("main").getByRole("link", { name: /sign in/i });
     await expect(signInLink).toBeVisible();
     await expect(signInLink).toHaveAttribute("href", "/login");
   });
 
   test("all form fields are keyboard accessible", async ({ page }) => {
-    await page.keyboard.press("Tab");
+    // Focus the first form field directly (header has its own focusable elements)
+    await page.getByLabel("Name").focus();
     await expect(page.getByLabel("Name")).toBeFocused();
 
     await page.keyboard.press("Tab");

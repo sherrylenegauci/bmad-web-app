@@ -71,9 +71,9 @@ test.describe("Vinyl Catalogue", () => {
     await expect(page).toHaveTitle(/Vinyl Collection/)
   })
 
-  test("homepage has Browse Vinyl link", async ({ page }) => {
+  test("homepage has Discover Vinyl link", async ({ page }) => {
     await page.goto("/")
-    const vinylLink = page.getByRole("link", { name: "Browse Vinyl" })
+    const vinylLink = page.getByRole("link", { name: "Discover Vinyl" })
     await expect(vinylLink).toBeVisible()
     await vinylLink.click()
     await expect(page).toHaveURL(/\/products\/vinyl/)

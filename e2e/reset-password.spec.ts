@@ -30,7 +30,8 @@ test.describe("Password Reset Request Page", () => {
   })
 
   test("email field is keyboard accessible", async ({ page }) => {
-    await page.keyboard.press("Tab")
+    // Focus the email field directly (header has its own focusable elements)
+    await page.getByLabel("Email").focus()
     await expect(page.getByLabel("Email")).toBeFocused()
 
     await page.keyboard.press("Tab")
