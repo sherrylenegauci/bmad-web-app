@@ -3,6 +3,8 @@ import { coffee_products } from "@/lib/db/schema/products"
 import { ProductCard } from "@/components/shared/ProductCard"
 import type { Metadata } from "next"
 
+export const dynamic = "force-dynamic"
+
 export const metadata: Metadata = {
   title: "Coffee Collection | Brew & Bass",
   description:

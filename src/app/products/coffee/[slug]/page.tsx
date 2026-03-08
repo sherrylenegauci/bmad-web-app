@@ -10,6 +10,8 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { StockIndicator } from "@/components/shared/StockIndicator"
 import type { Metadata } from "next"
 
+export const dynamic = "force-dynamic"
+
 const getCoffeeBySlug = cache(async (slug: string) => {
   const [product] = await db
     .select()
