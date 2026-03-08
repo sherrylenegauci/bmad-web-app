@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { ShoppingCart } from "lucide-react"
 import { getCurrentUser } from "@/lib/auth/session"
 import { LogoutButton } from "@/components/auth/logout-button"
 import { MobileNav } from "./MobileNav"
+import { CartBadge } from "./CartBadge"
 
 const navLinks = [
   { href: "/products/coffee", label: "Coffee" },
@@ -68,13 +68,8 @@ export async function Header() {
             )}
           </div>
 
-          {/* Cart icon placeholder */}
-          <button
-            className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            aria-label="Shopping cart"
-          >
-            <ShoppingCart className="h-5 w-5" />
-          </button>
+          {/* Cart icon with badge */}
+          <CartBadge />
         </div>
       </div>
     </header>

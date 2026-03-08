@@ -7,6 +7,7 @@ const mockCoffee = {
   productName: "Ethiopian Yirgacheffe",
   quantity: 1,
   unitPrice: 1499,
+  slug: "ethiopian-yirgacheffe",
 };
 
 const mockVinyl = {
@@ -15,6 +16,7 @@ const mockVinyl = {
   productName: "Kind of Blue",
   quantity: 1,
   unitPrice: 2999,
+  slug: "kind-of-blue",
 };
 
 describe("cart-store", () => {
@@ -70,6 +72,28 @@ describe("cart-store", () => {
     });
   });
 
+  describe("updateQuantity", () => {
+    it("updates quantity to a specific value", () => {
+      useCartStore.getState().addItem(mockCoffee);
+      useCartStore.getState().updateQuantity("coffee-1", 5);
+      expect(useCartStore.getState().items[0].quantity).toBe(5);
+    });
+
+    it("removes item when quantity is less than 1", () => {
+      useCartStore.getState().addItem(mockCoffee);
+      useCartStore.getState().updateQuantity("coffee-1", 0);
+      expect(useCartStore.getState().items).toHaveLength(0);
+    });
+
+    it("does not affect other items", () => {
+      useCartStore.getState().addItem(mockCoffee);
+      useCartStore.getState().addItem(mockVinyl);
+      useCartStore.getState().updateQuantity("coffee-1", 3);
+      expect(useCartStore.getState().items[0].quantity).toBe(3);
+      expect(useCartStore.getState().items[1].quantity).toBe(1);
+    });
+  });
+
   describe("clearCart", () => {
     it("removes all items", () => {
       useCartStore.getState().addItem(mockCoffee);
@@ -81,6 +105,30 @@ describe("cart-store", () => {
     it("works on already empty cart", () => {
       useCartStore.getState().clearCart();
       expect(useCartStore.getState().items).toHaveLength(0);
+    });
+  });
+
+  describe("getItemCount", () => {
+    it("returns 0 for empty cart", () => {
+      expect(useCartStore.getState().getItemCount()).toBe(0);
+    });
+
+    it("returns total quantity of all items", () => {
+      useCartStore.getState().addItem(mockCoffee);
+      useCartStore.getState().addItem({ ...mockVinyl, quantity: 3 });
+      expect(useCartStore.getState().getItemCount()).toBe(4);
+    });
+  });
+
+  describe("getTotalPrice", () => {
+    it("returns 0 for empty cart", () => {
+      expect(useCartStore.getState().getTotalPrice()).toBe(0);
+    });
+
+    it("returns total price of all items", () => {
+      useCartStore.getState().addItem(mockCoffee); // 1499
+      useCartStore.getState().addItem({ ...mockVinyl, quantity: 2 }); // 2999 * 2
+      expect(useCartStore.getState().getTotalPrice()).toBe(1499 + 2999 * 2);
     });
   });
 });
