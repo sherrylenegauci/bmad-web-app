@@ -1,6 +1,6 @@
 "use server"
 
-import { registerSchema, loginSchema, resetPasswordRequestSchema, resetPasswordSchema } from "@/lib/validators/auth"
+import { registerSchema, loginSchema, resetPasswordRequestSchema, resetPasswordSchema, updateProfileSchema } from "@/lib/validators/auth"
 import { db } from "@/lib/db"
 import { users, sessions } from "@/lib/db/schema/users"
 import { passwordResetTokens } from "@/lib/db/schema/password-reset-tokens"
@@ -9,6 +9,7 @@ import { hash } from "@node-rs/argon2"
 import { signIn, signOut } from "@/lib/auth"
 import { AuthError } from "next-auth"
 import { checkRateLimit } from "@/lib/rate-limit"
+import { getCurrentUser } from "@/lib/auth/session"
 import { headers } from "next/headers"
 import crypto from "crypto"
 import { getEmailService } from "@/lib/services/email"
@@ -207,4 +208,26 @@ export async function resetPassword(input: unknown) {
     success: true as const,
     data: { message: "Your password has been reset successfully." },
   }
+}
+
+export async function updateProfile(input: unknown) {
+  const parsed = updateProfileSchema.safeParse(input)
+  if (!parsed.success) {
+    return {
+      success: false as const,
+      error: { code: "VALIDATION_ERROR", message: parsed.error.issues[0].message },
+    }
+  }
+
+  const user = await getCurrentUser()
+  if (!user?.id) {
+    return {
+      success: false as const,
+      error: { code: "UNAUTHORIZED", message: "You must be logged in" },
+    }
+  }
+
+  await db.update(users).set({ name: parsed.data.name, updated_at: new Date() }).where(eq(users.id, user.id))
+
+  return { success: true as const, data: { name: parsed.data.name } }
 }

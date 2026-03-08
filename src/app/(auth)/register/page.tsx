@@ -67,10 +67,10 @@ export default function RegisterPage() {
   const { ref: passwordFormRef, ...passwordRest } = register("password")
 
   return (
-    <Card className="w-full max-w-[400px]">
-      <CardHeader>
-        <CardTitle className="text-2xl">Create an account</CardTitle>
-        <CardDescription>Enter your details to get started</CardDescription>
+    <Card className="w-full max-w-[400px] shadow-[var(--shadow-elevated)]">
+      <CardHeader className="space-y-1.5">
+        <CardTitle className="text-2xl tracking-tight">Create an account</CardTitle>
+        <CardDescription className="font-body text-sm">Enter your details to get started</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-4">
@@ -154,9 +154,9 @@ export default function RegisterPage() {
             )}
           </Button>
 
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="text-center font-body text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link href="/login" className="text-primary underline-offset-4 hover:underline">
+            <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
               Sign in
             </Link>
           </p>

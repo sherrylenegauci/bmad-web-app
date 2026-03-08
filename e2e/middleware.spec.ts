@@ -19,7 +19,7 @@ test.describe("Middleware - Protected Route Redirects", () => {
   test("does not redirect public pages", async ({ page }) => {
     await page.goto("/")
     await expect(page).toHaveURL("/")
-    await expect(page.locator("h1")).toContainText("Welcome")
+    await expect(page.locator("h1")).toContainText("Coffee & Vinyl")
   })
 
   test("does not redirect login page", async ({ page }) => {

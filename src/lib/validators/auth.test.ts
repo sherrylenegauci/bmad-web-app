@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { registerSchema, loginSchema, resetPasswordRequestSchema, resetPasswordSchema } from "./auth"
+import { registerSchema, loginSchema, resetPasswordRequestSchema, resetPasswordSchema, updateProfileSchema } from "./auth"
 
 describe("registerSchema", () => {
   const validInput = {
@@ -257,5 +257,35 @@ describe("resetPasswordSchema", () => {
     const tooLong = "A" + "a".repeat(127) + "1"
     const result = resetPasswordSchema.safeParse({ ...validInput, password: tooLong })
     expect(result.success).toBe(false)
+  })
+})
+
+describe("updateProfileSchema", () => {
+  it("accepts valid name", () => {
+    const result = updateProfileSchema.safeParse({ name: "Test User" })
+    expect(result.success).toBe(true)
+  })
+
+  it("rejects empty name", () => {
+    const result = updateProfileSchema.safeParse({ name: "" })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.error.issues[0].message).toBe("Name is required")
+    }
+  })
+
+  it("rejects name longer than 255 characters", () => {
+    const result = updateProfileSchema.safeParse({ name: "a".repeat(256) })
+    expect(result.success).toBe(false)
+  })
+
+  it("rejects missing name field", () => {
+    const result = updateProfileSchema.safeParse({})
+    expect(result.success).toBe(false)
+  })
+
+  it("accepts name at max length (255)", () => {
+    const result = updateProfileSchema.safeParse({ name: "a".repeat(255) })
+    expect(result.success).toBe(true)
   })
 })
