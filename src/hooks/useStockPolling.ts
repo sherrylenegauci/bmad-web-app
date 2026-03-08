@@ -28,6 +28,7 @@ export function useStockPolling({
   const [error, setError] = useState<string | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isMountedRef = useRef(true);
+  const hasInitialValue = useRef(initialStockLevel !== undefined);
 
   const fetchStock = useCallback(async () => {
     setIsLoading(true);
@@ -57,8 +58,10 @@ export function useStockPolling({
   useEffect(() => {
     isMountedRef.current = true;
 
-    // Initial fetch
-    fetchStock();
+    // Skip immediate fetch if server already provided a fresh value
+    if (!hasInitialValue.current) {
+      fetchStock();
+    }
 
     function startPolling() {
       if (intervalRef.current) return;
