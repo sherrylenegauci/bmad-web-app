@@ -60,17 +60,17 @@ export default function ResetPasswordPage() {
 
   if (isSuccess) {
     return (
-      <Card className="w-full max-w-[400px]">
-        <CardHeader>
-          <CardTitle className="text-2xl">Check your email</CardTitle>
-          <CardDescription>
+      <Card className="w-full max-w-[400px] shadow-[var(--shadow-elevated)]">
+        <CardHeader className="space-y-1.5">
+          <CardTitle className="text-2xl tracking-tight">Check your email</CardTitle>
+          <CardDescription className="font-body text-sm">
             If an account with that email exists, we&apos;ve sent a reset link. The link will expire in 1 hour.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Link
             href="/login"
-            className="inline-flex w-full justify-center text-sm text-primary underline-offset-4 hover:underline"
+            className="inline-flex w-full justify-center font-body text-sm font-medium text-primary underline-offset-4 hover:underline"
           >
             Back to sign in
           </Link>
@@ -80,10 +80,10 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <Card className="w-full max-w-[400px]">
-      <CardHeader>
-        <CardTitle className="text-2xl">Reset your password</CardTitle>
-        <CardDescription>Enter your email and we&apos;ll send you a reset link</CardDescription>
+    <Card className="w-full max-w-[400px] shadow-[var(--shadow-elevated)]">
+      <CardHeader className="space-y-1.5">
+        <CardTitle className="text-2xl tracking-tight">Reset your password</CardTitle>
+        <CardDescription className="font-body text-sm">Enter your email and we&apos;ll send you a reset link</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-4">
@@ -125,8 +125,8 @@ export default function ResetPasswordPage() {
             )}
           </Button>
 
-          <p className="text-center text-sm text-muted-foreground">
-            <Link href="/login" className="text-primary underline-offset-4 hover:underline">
+          <p className="text-center font-body text-sm text-muted-foreground">
+            <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
               Back to sign in
             </Link>
           </p>

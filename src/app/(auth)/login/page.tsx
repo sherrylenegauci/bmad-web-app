@@ -66,10 +66,10 @@ export default function LoginPage() {
   const { ref: passwordFormRef, ...passwordRest } = register("password")
 
   return (
-    <Card className="w-full max-w-[400px]">
-      <CardHeader>
-        <CardTitle className="text-2xl">Sign in</CardTitle>
-        <CardDescription>Enter your credentials to access your account</CardDescription>
+    <Card className="w-full max-w-[400px] shadow-[var(--shadow-elevated)]">
+      <CardHeader className="space-y-1.5">
+        <CardTitle className="text-2xl tracking-tight">Sign in</CardTitle>
+        <CardDescription className="font-body text-sm">Enter your credentials to access your account</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-4">
@@ -138,13 +138,13 @@ export default function LoginPage() {
             )}
           </Button>
 
-          <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/reset-password" className="text-primary underline-offset-4 hover:underline">
+          <div className="flex flex-col items-center gap-2 font-body text-sm text-muted-foreground">
+            <Link href="/reset-password" className="font-medium text-primary underline-offset-4 hover:underline">
               Forgot your password?
             </Link>
             <p>
               Don&apos;t have an account?{" "}
-              <Link href="/register" className="text-primary underline-offset-4 hover:underline">
+              <Link href="/register" className="font-medium text-primary underline-offset-4 hover:underline">
                 Sign up
               </Link>
             </p>

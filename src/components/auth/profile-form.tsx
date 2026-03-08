@@ -66,21 +66,21 @@ export function ProfileForm({ user }: ProfileFormProps) {
   const { ref: nameFormRef, ...nameRest } = register("name")
 
   return (
-    <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-5">
       {successMessage && (
-        <div role="status" className="rounded-md bg-green-50 p-3 text-sm text-green-800">
+        <div role="status" className="rounded-lg bg-[var(--color-success)]/10 p-3 font-body text-sm text-[var(--color-success)]">
           {successMessage}
         </div>
       )}
 
       {serverError && (
-        <div role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+        <div role="alert" className="rounded-lg bg-destructive/10 p-3 font-body text-sm text-destructive">
           {serverError}
         </div>
       )}
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="name">Name</Label>
+        <Label htmlFor="name" className="font-body text-sm font-medium">Name</Label>
         <Input
           id="name"
           type="text"
@@ -101,7 +101,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email" className="font-body text-sm font-medium">Email</Label>
         <Input
           id="email"
           type="email"
@@ -109,7 +109,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
           disabled
           className="bg-muted"
         />
-        <p className="text-xs text-muted-foreground">Email cannot be changed</p>
+        <p className="font-body text-xs text-muted-foreground">Email cannot be changed</p>
       </div>
 
       <Button type="submit" disabled={isSubmitting} size="lg" className="mt-2">

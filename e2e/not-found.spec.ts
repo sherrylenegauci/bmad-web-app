@@ -12,6 +12,6 @@ test.describe("404 Page", () => {
     const homeLink = page.getByRole("link", { name: "Go home" });
     await expect(homeLink).toBeVisible();
     await homeLink.click();
-    await expect(page.locator("h1")).toContainText("Welcome");
+    await expect(page.locator("h1")).toContainText("Coffee & Vinyl");
   });
 });

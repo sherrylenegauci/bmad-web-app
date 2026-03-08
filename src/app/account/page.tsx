@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema/users"
 import { eq } from "drizzle-orm"
+import Link from "next/link"
 import { ProfileForm } from "@/components/auth/profile-form"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 
@@ -28,20 +29,33 @@ export default async function AccountPage() {
   })
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">My Account</h1>
+    <div className="flex flex-col gap-8">
+      <div>
+        <Link
+          href="/"
+          className="font-body text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          &larr; Back to home
+        </Link>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">My Account</h1>
+        <p className="mt-1 font-body text-sm text-muted-foreground">
+          Manage your personal details
+        </p>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Profile</CardTitle>
-          <CardDescription>Manage your personal details</CardDescription>
+      <Card className="shadow-[var(--shadow-elevated)]">
+        <CardHeader className="space-y-1.5">
+          <CardTitle className="text-xl tracking-tight">Profile</CardTitle>
+          <CardDescription className="font-body text-sm">
+            Update your name and view your account information
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <ProfileForm user={{ name: user.name, email: user.email }} />
         </CardContent>
       </Card>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="font-body text-xs text-muted-foreground">
         Member since {createdAt}
       </p>
     </div>

@@ -44,7 +44,7 @@ development_status:
   1-1-project-scaffold-infrastructure-setup: done
   1-2-user-registration: done
   1-3-user-login-logout: done
-  1-4-password-reset: review
+  1-4-password-reset: done
   1-5-user-profile-management: review
   epic-1-retrospective: optional
 

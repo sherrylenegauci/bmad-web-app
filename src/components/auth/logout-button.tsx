@@ -21,8 +21,12 @@ export function LogoutButton() {
   }
 
   return (
-    <Button variant="outline" size="sm" onClick={handleLogout} disabled={isLoading}>
+    <button
+      onClick={handleLogout}
+      disabled={isLoading}
+      className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
+    >
       {isLoading ? "Signing out..." : "Sign out"}
-    </Button>
+    </button>
   )
 }
