@@ -35,16 +35,17 @@ test.describe("View Pairings Within a Mood", () => {
     await page.goto("/moods/slow-morning")
     const pairingLink = page.locator('a[href*="/pairings/"]').first()
     await pairingLink.click()
-    // Should show the full description text
-    await expect(page.locator(".font-editorial")).toBeVisible()
+    // Should show the full description text (scope to main to avoid header/footer)
+    await expect(page.locator("main .font-editorial")).toBeVisible()
   })
 
   test("detail page shows coffee and vinyl sections", async ({ page }) => {
     await page.goto("/moods/slow-morning")
     const pairingLink = page.locator('a[href*="/pairings/"]').first()
     await pairingLink.click()
-    await expect(page.getByText("Coffee")).toBeVisible()
-    await expect(page.getByText("Vinyl")).toBeVisible()
+    // Scope to main content to avoid matching header nav and footer
+    await expect(page.locator("main").getByText("Coffee", { exact: true })).toBeVisible()
+    await expect(page.locator("main").getByText("Vinyl", { exact: true })).toBeVisible()
   })
 
   test("detail page shows View Product links", async ({ page }) => {
