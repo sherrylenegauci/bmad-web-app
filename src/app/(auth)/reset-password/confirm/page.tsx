@@ -87,7 +87,7 @@ export default function ResetPasswordConfirmPage() {
       <Card className="w-full max-w-[400px] shadow-[var(--shadow-elevated)]">
         <CardHeader className="space-y-1.5">
           <CardTitle className="text-2xl tracking-tight">Invalid reset link</CardTitle>
-          <CardDescription className="font-body text-sm">
+          <CardDescription className="text-sm">
             {serverError || "This reset link is invalid or has expired."}
           </CardDescription>
         </CardHeader>
@@ -97,7 +97,7 @@ export default function ResetPasswordConfirmPage() {
               Request a new reset link
             </Button>
           </Link>
-          <p className="text-center font-body text-sm text-muted-foreground">
+          <p className="text-center text-sm text-muted-foreground">
             <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
               Back to sign in
             </Link>
@@ -111,7 +111,7 @@ export default function ResetPasswordConfirmPage() {
     <Card className="w-full max-w-[400px] shadow-[var(--shadow-elevated)]">
       <CardHeader className="space-y-1.5">
         <CardTitle className="text-2xl tracking-tight">Set new password</CardTitle>
-        <CardDescription className="font-body text-sm">Enter your new password below</CardDescription>
+        <CardDescription className="text-sm">Enter your new password below</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit, onError)} noValidate className="flex flex-col gap-4">
@@ -153,7 +153,7 @@ export default function ResetPasswordConfirmPage() {
             )}
           </Button>
 
-          <p className="text-center font-body text-sm text-muted-foreground">
+          <p className="text-center text-sm text-muted-foreground">
             <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
               Back to sign in
             </Link>

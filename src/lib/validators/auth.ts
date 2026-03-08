@@ -41,7 +41,7 @@ export const resetPasswordSchema = z.object({
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>
 
 export const updateProfileSchema = z.object({
-  name: z.string().min(1, "Name is required").max(255),
+  name: z.string().trim().min(1, "Name is required").max(255),
 })
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>

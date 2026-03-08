@@ -288,4 +288,17 @@ describe("updateProfileSchema", () => {
     const result = updateProfileSchema.safeParse({ name: "a".repeat(255) })
     expect(result.success).toBe(true)
   })
+
+  it("trims whitespace from name", () => {
+    const result = updateProfileSchema.safeParse({ name: "  Test User  " })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.name).toBe("Test User")
+    }
+  })
+
+  it("rejects whitespace-only name after trim", () => {
+    const result = updateProfileSchema.safeParse({ name: "   " })
+    expect(result.success).toBe(false)
+  })
 })

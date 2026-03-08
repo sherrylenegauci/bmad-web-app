@@ -10,7 +10,7 @@ export default async function Home() {
       {user ? (
         <>
           <div className="text-center">
-            <p className="font-body text-sm font-medium uppercase tracking-widest text-muted-foreground">
+            <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
               Welcome back
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
@@ -33,7 +33,7 @@ export default async function Home() {
             <h1 className="font-editorial text-4xl tracking-tight">
               Coffee & Vinyl
             </h1>
-            <p className="mt-2 font-body text-base text-muted-foreground">
+            <p className="mt-2 text-base text-muted-foreground">
               Curated pairings for every mood
             </p>
           </div>
