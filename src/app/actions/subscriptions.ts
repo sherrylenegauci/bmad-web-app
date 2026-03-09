@@ -5,7 +5,7 @@ import { subscriptions } from "@/lib/db/schema/subscriptions"
 import { getCurrentUser } from "@/lib/auth/session"
 import { subscribeSchema, changePlanSchema } from "@/lib/validators/subscriptions"
 import { getPlanById } from "@/lib/subscriptions/plans"
-import { eq, and } from "drizzle-orm"
+import { eq, and, inArray, desc } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 
 export async function subscribe(input: unknown) {
@@ -19,16 +19,6 @@ export async function subscribe(input: unknown) {
     return { success: false as const, error: { code: "VALIDATION_ERROR", message: parsed.error.issues[0].message } }
   }
 
-  // Check for existing active/paused subscription
-  const [existing] = await db
-    .select({ id: subscriptions.id, status: subscriptions.status })
-    .from(subscriptions)
-    .where(and(eq(subscriptions.user_id, user.id), eq(subscriptions.status, "active")))
-
-  if (existing) {
-    return { success: false as const, error: { code: "ALREADY_SUBSCRIBED", message: "You already have an active subscription. Manage it from your account." } }
-  }
-
   const plan = getPlanById(parsed.data.plan)
   if (!plan) {
     return { success: false as const, error: { code: "VALIDATION_ERROR", message: "Invalid plan selected." } }
@@ -37,28 +27,45 @@ export async function subscribe(input: unknown) {
   const nextDelivery = new Date()
   nextDelivery.setDate(nextDelivery.getDate() + 14)
 
-  const [newSub] = await db
-    .insert(subscriptions)
-    .values({
-      user_id: user.id,
-      plan: parsed.data.plan,
-      status: "active",
-      price: plan.price,
-      next_delivery_at: nextDelivery,
-    })
-    .returning({ id: subscriptions.id })
+  // Use transaction to prevent race condition (TOCTOU)
+  const result = await db.transaction(async (tx) => {
+    // Check for existing active or paused subscription
+    const [existing] = await tx
+      .select({ id: subscriptions.id })
+      .from(subscriptions)
+      .where(and(
+        eq(subscriptions.user_id, user.id!),
+        inArray(subscriptions.status, ["active", "paused"])
+      ))
 
-  revalidatePath("/account/subscriptions")
+    if (existing) {
+      return { success: false as const, error: { code: "ALREADY_SUBSCRIBED", message: "You already have an active subscription. Manage it from your account." } }
+    }
 
-  return {
-    success: true as const,
-    data: {
-      subscriptionId: newSub.id,
-      plan: plan.name,
-      price: plan.price,
-      nextDelivery: nextDelivery.toISOString(),
-    },
-  }
+    const [newSub] = await tx
+      .insert(subscriptions)
+      .values({
+        user_id: user.id!,
+        plan: parsed.data.plan,
+        status: "active",
+        price: plan.price,
+        next_delivery_at: nextDelivery,
+      })
+      .returning({ id: subscriptions.id })
+
+    return {
+      success: true as const,
+      data: {
+        subscriptionId: newSub.id,
+        plan: plan.name,
+        price: plan.price,
+        nextDelivery: nextDelivery.toISOString(),
+      },
+    }
+  })
+
+  if (result.success) revalidatePath("/account/subscriptions")
+  return result
 }
 
 export async function pauseSubscription() {
@@ -67,22 +74,26 @@ export async function pauseSubscription() {
     return { success: false as const, error: { code: "UNAUTHENTICATED", message: "Please log in." } }
   }
 
-  const [sub] = await db
-    .select({ id: subscriptions.id, status: subscriptions.status })
-    .from(subscriptions)
-    .where(and(eq(subscriptions.user_id, user.id), eq(subscriptions.status, "active")))
+  const result = await db.transaction(async (tx) => {
+    const [sub] = await tx
+      .select({ id: subscriptions.id })
+      .from(subscriptions)
+      .where(and(eq(subscriptions.user_id, user.id!), eq(subscriptions.status, "active")))
 
-  if (!sub) {
-    return { success: false as const, error: { code: "NOT_FOUND", message: "No active subscription found." } }
-  }
+    if (!sub) {
+      return { success: false as const, error: { code: "NOT_FOUND", message: "No active subscription found." } }
+    }
 
-  await db
-    .update(subscriptions)
-    .set({ status: "paused", next_delivery_at: null, updated_at: new Date() })
-    .where(eq(subscriptions.id, sub.id))
+    await tx
+      .update(subscriptions)
+      .set({ status: "paused", next_delivery_at: null, updated_at: new Date() })
+      .where(eq(subscriptions.id, sub.id))
 
-  revalidatePath("/account/subscriptions")
-  return { success: true as const }
+    return { success: true as const }
+  })
+
+  if (result.success) revalidatePath("/account/subscriptions")
+  return result
 }
 
 export async function resumeSubscription() {
@@ -91,25 +102,29 @@ export async function resumeSubscription() {
     return { success: false as const, error: { code: "UNAUTHENTICATED", message: "Please log in." } }
   }
 
-  const [sub] = await db
-    .select({ id: subscriptions.id, status: subscriptions.status })
-    .from(subscriptions)
-    .where(and(eq(subscriptions.user_id, user.id), eq(subscriptions.status, "paused")))
-
-  if (!sub) {
-    return { success: false as const, error: { code: "NOT_FOUND", message: "No paused subscription found." } }
-  }
-
   const nextDelivery = new Date()
   nextDelivery.setDate(nextDelivery.getDate() + 14)
 
-  await db
-    .update(subscriptions)
-    .set({ status: "active", next_delivery_at: nextDelivery, updated_at: new Date() })
-    .where(eq(subscriptions.id, sub.id))
+  const result = await db.transaction(async (tx) => {
+    const [sub] = await tx
+      .select({ id: subscriptions.id })
+      .from(subscriptions)
+      .where(and(eq(subscriptions.user_id, user.id!), eq(subscriptions.status, "paused")))
 
-  revalidatePath("/account/subscriptions")
-  return { success: true as const }
+    if (!sub) {
+      return { success: false as const, error: { code: "NOT_FOUND", message: "No paused subscription found." } }
+    }
+
+    await tx
+      .update(subscriptions)
+      .set({ status: "active", next_delivery_at: nextDelivery, updated_at: new Date() })
+      .where(eq(subscriptions.id, sub.id))
+
+    return { success: true as const }
+  })
+
+  if (result.success) revalidatePath("/account/subscriptions")
+  return result
 }
 
 export async function cancelSubscription() {
@@ -118,22 +133,31 @@ export async function cancelSubscription() {
     return { success: false as const, error: { code: "UNAUTHENTICATED", message: "Please log in." } }
   }
 
-  const [sub] = await db
-    .select({ id: subscriptions.id, status: subscriptions.status })
-    .from(subscriptions)
-    .where(eq(subscriptions.user_id, user.id))
+  const result = await db.transaction(async (tx) => {
+    const [sub] = await tx
+      .select({ id: subscriptions.id, status: subscriptions.status })
+      .from(subscriptions)
+      .where(and(
+        eq(subscriptions.user_id, user.id!),
+        inArray(subscriptions.status, ["active", "paused"])
+      ))
+      .orderBy(desc(subscriptions.created_at))
+      .limit(1)
 
-  if (!sub || sub.status === "cancelled") {
-    return { success: false as const, error: { code: "NOT_FOUND", message: "No active or paused subscription found." } }
-  }
+    if (!sub) {
+      return { success: false as const, error: { code: "NOT_FOUND", message: "No active or paused subscription found." } }
+    }
 
-  await db
-    .update(subscriptions)
-    .set({ status: "cancelled", next_delivery_at: null, updated_at: new Date() })
-    .where(eq(subscriptions.id, sub.id))
+    await tx
+      .update(subscriptions)
+      .set({ status: "cancelled", next_delivery_at: null, updated_at: new Date() })
+      .where(eq(subscriptions.id, sub.id))
 
-  revalidatePath("/account/subscriptions")
-  return { success: true as const }
+    return { success: true as const }
+  })
+
+  if (result.success) revalidatePath("/account/subscriptions")
+  return result
 }
 
 export async function changePlan(input: unknown) {
@@ -152,24 +176,28 @@ export async function changePlan(input: unknown) {
     return { success: false as const, error: { code: "VALIDATION_ERROR", message: "Invalid plan selected." } }
   }
 
-  const [sub] = await db
-    .select({ id: subscriptions.id, status: subscriptions.status, plan: subscriptions.plan })
-    .from(subscriptions)
-    .where(and(eq(subscriptions.user_id, user.id), eq(subscriptions.status, "active")))
+  const result = await db.transaction(async (tx) => {
+    const [sub] = await tx
+      .select({ id: subscriptions.id, plan: subscriptions.plan })
+      .from(subscriptions)
+      .where(and(eq(subscriptions.user_id, user.id!), eq(subscriptions.status, "active")))
 
-  if (!sub) {
-    return { success: false as const, error: { code: "NOT_FOUND", message: "No active subscription found." } }
-  }
+    if (!sub) {
+      return { success: false as const, error: { code: "NOT_FOUND", message: "No active subscription found." } }
+    }
 
-  if (sub.plan === parsed.data.plan) {
-    return { success: false as const, error: { code: "SAME_PLAN", message: "You are already on this plan." } }
-  }
+    if (sub.plan === parsed.data.plan) {
+      return { success: false as const, error: { code: "SAME_PLAN", message: "You are already on this plan." } }
+    }
 
-  await db
-    .update(subscriptions)
-    .set({ plan: parsed.data.plan, price: plan.price, updated_at: new Date() })
-    .where(eq(subscriptions.id, sub.id))
+    await tx
+      .update(subscriptions)
+      .set({ plan: parsed.data.plan, price: plan.price, updated_at: new Date() })
+      .where(eq(subscriptions.id, sub.id))
 
-  revalidatePath("/account/subscriptions")
-  return { success: true as const, data: { plan: plan.name, price: plan.price } }
+    return { success: true as const, data: { plan: plan.name, price: plan.price } }
+  })
+
+  if (result.success) revalidatePath("/account/subscriptions")
+  return result
 }

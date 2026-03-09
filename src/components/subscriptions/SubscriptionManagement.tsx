@@ -178,7 +178,7 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
 
       {/* Cancel Confirmation */}
       {showCancelConfirm && (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-5" role="alertdialog" aria-label="Confirm cancellation">
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-5" role="alert">
           <h4 className="font-semibold text-destructive">Are you sure?</h4>
           <p className="mt-1 text-sm text-muted-foreground">
             You will lose access to your subscription immediately. You can always resubscribe later.
