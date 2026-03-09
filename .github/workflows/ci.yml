@@ -113,5 +113,6 @@ jobs:
         with:
           name: lighthouse-report
           path: .lighthouseci/
-          if-no-files-found: warn
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 14
