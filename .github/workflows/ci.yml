@@ -103,10 +103,11 @@ jobs:
       - run: npm run seed
       - run: npm run build
       - run: sudo apt-get install -y libgbm1 || true
-      - run: npx lhci autorun
-      - name: List Lighthouse output
-        if: always()
-        run: ls -la .lighthouseci/ 2>/dev/null || echo "No .lighthouseci directory found"
+      - name: Run Lighthouse CI
+        run: |
+          npx lhci collect
+          npx lhci upload
+          npx lhci assert
       - uses: actions/upload-artifact@v4
         if: always()
         with:
