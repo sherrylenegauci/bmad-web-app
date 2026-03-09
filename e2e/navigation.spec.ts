@@ -20,6 +20,7 @@ test.describe("Site Navigation Shell", () => {
       await expect(nav.getByText("Coffee")).toHaveAttribute("href", "/products/coffee")
       await expect(nav.getByText("Vinyl")).toHaveAttribute("href", "/products/vinyl")
       await expect(nav.getByText("Moods")).toHaveAttribute("href", "/moods")
+      await expect(nav.getByText("Subscribe")).toHaveAttribute("href", "/account/subscriptions")
     })
 
     test("cart icon placeholder is visible", async ({ page }) => {
