@@ -43,14 +43,11 @@ export function CookieConsent() {
     >
       <div className="mx-auto flex max-w-4xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex-1">
-          <p className="text-sm font-medium">We use cookies</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            We use essential cookies to make the site work. We&apos;d also like to set optional
-            analytics cookies to help us improve it.{" "}
+          <p className="text-sm text-muted-foreground">
+            We use essential cookies to run the site, and optional analytics cookies to improve it.{" "}
             <Link href="/privacy" className="underline hover:text-foreground">
-              Read our privacy policy
+              Privacy policy
             </Link>
-            .
           </p>
         </div>
         <div className="flex shrink-0 gap-3">

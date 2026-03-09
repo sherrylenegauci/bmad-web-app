@@ -11,7 +11,7 @@ test.describe("Cookie Consent Banner", () => {
     await page.goto("/")
     const banner = page.getByRole("dialog", { name: /cookie consent/i })
     await expect(banner).toBeVisible()
-    await expect(banner.getByText(/we use cookies/i)).toBeVisible()
+    await expect(banner.getByText(/essential cookies/i)).toBeVisible()
   })
 
   test("hides banner after accepting", async ({ page }) => {

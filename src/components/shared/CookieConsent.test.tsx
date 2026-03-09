@@ -34,7 +34,7 @@ describe("CookieConsent", () => {
   it("renders banner when no consent stored", () => {
     render(<CookieConsent />)
     expect(screen.getByRole("dialog", { name: /cookie consent/i })).toBeDefined()
-    expect(screen.getByText(/we use cookies/i)).toBeDefined()
+    expect(screen.getByText(/essential cookies/i)).toBeDefined()
   })
 
   it("does not render when consent already accepted", () => {
@@ -65,7 +65,7 @@ describe("CookieConsent", () => {
 
   it("links to privacy policy", () => {
     render(<CookieConsent />)
-    const link = screen.getByText(/read our privacy policy/i)
+    const link = screen.getByText(/privacy policy/i)
     expect(link.getAttribute("href")).toBe("/privacy")
   })
 
