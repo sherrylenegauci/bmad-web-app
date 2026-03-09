@@ -89,12 +89,12 @@ test.describe("Accessibility - Auth Pages", () => {
 
 test.describe("Accessibility - Authenticated Pages", () => {
   test.beforeEach(async ({ page }) => {
-    // Log in as the seeded test user
+    // Log in as the seeded test user (login redirects to /)
     await page.goto("/login");
     await page.getByLabel("Email").fill("customer@example.com");
     await page.getByLabel("Password").fill("Password1!");
     await page.getByRole("button", { name: /sign in/i }).click();
-    await page.waitForURL("**/account**");
+    await page.waitForURL("/");
   });
 
   test("account page has no critical accessibility violations", async ({
