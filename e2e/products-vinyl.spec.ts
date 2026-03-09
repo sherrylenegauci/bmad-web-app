@@ -14,7 +14,7 @@ test.describe("Vinyl Catalogue", () => {
     // Check for known seeded product
     await expect(page.getByText("Kind of Blue")).toBeVisible()
     await expect(page.getByText("Miles Davis · Jazz")).toBeVisible()
-    await expect(page.getByText("£29.99")).toBeVisible()
+    await expect(page.getByText("£29.99").first()).toBeVisible()
   })
 
   test("clicking a product card navigates to detail page", async ({ page }) => {
