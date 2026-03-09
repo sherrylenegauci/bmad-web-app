@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { FeaturedPairingBlock } from "@/components/shared/FeaturedPairingBlock";
+import { AccountDeletedToast } from "@/components/shared/AccountDeletedToast";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
     <>
+      <Suspense fallback={null}>
+        <AccountDeletedToast />
+      </Suspense>
       <div className="flex flex-col items-center justify-center px-4 py-24 sm:py-32">
         {/* Hero */}
         <div className="text-center">
