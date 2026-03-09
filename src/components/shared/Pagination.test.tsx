@@ -77,4 +77,58 @@ describe("Pagination", () => {
     fireEvent.click(screen.getByLabelText("Page 3"))
     expect(mockPush).toHaveBeenCalledWith("?page=3")
   })
+
+  it("renders nothing when totalPages is 0", () => {
+    const { container } = render(<Pagination currentPage={1} totalPages={0} />)
+    expect(container.innerHTML).toBe("")
+  })
+
+  it("renders all pages when totalPages <= 7", () => {
+    render(<Pagination currentPage={1} totalPages={5} />)
+    for (let i = 1; i <= 5; i++) {
+      expect(screen.getByLabelText(`Page ${i}`)).toBeDefined()
+    }
+  })
+
+  it("shows ellipsis for many pages when on page 1", () => {
+    render(<Pagination currentPage={1} totalPages={10} />)
+    expect(screen.getByLabelText("Page 1")).toBeDefined()
+    expect(screen.getByLabelText("Page 2")).toBeDefined()
+    expect(screen.getByLabelText("Page 10")).toBeDefined()
+    expect(screen.getByText("...")).toBeDefined()
+  })
+
+  it("shows ellipsis on both sides for middle page with many pages", () => {
+    render(<Pagination currentPage={5} totalPages={10} />)
+    expect(screen.getByLabelText("Page 1")).toBeDefined()
+    expect(screen.getByLabelText("Page 4")).toBeDefined()
+    expect(screen.getByLabelText("Page 5")).toBeDefined()
+    expect(screen.getByLabelText("Page 6")).toBeDefined()
+    expect(screen.getByLabelText("Page 10")).toBeDefined()
+    const ellipses = screen.getAllByText("...")
+    expect(ellipses).toHaveLength(2)
+  })
+
+  it("shows ellipsis only before when on last page with many pages", () => {
+    render(<Pagination currentPage={10} totalPages={10} />)
+    expect(screen.getByLabelText("Page 1")).toBeDefined()
+    expect(screen.getByLabelText("Page 9")).toBeDefined()
+    expect(screen.getByLabelText("Page 10")).toBeDefined()
+    const ellipses = screen.getAllByText("...")
+    expect(ellipses).toHaveLength(1)
+  })
+
+  it("enables both Previous and Next on middle page", () => {
+    render(<Pagination currentPage={2} totalPages={3} />)
+    const prevBtn = screen.getByLabelText("Previous page")
+    const nextBtn = screen.getByLabelText("Next page")
+    expect(prevBtn).toHaveProperty("disabled", false)
+    expect(nextBtn).toHaveProperty("disabled", false)
+  })
+
+  it("removes page param when navigating to page 1", () => {
+    render(<Pagination currentPage={2} totalPages={5} />)
+    fireEvent.click(screen.getByLabelText("Page 1"))
+    expect(mockPush).toHaveBeenCalledWith("?")
+  })
 })

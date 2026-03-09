@@ -13,12 +13,23 @@ async function seed() {
 
   await db.transaction(async (tx) => {
     // Seed users
-    await tx.insert(users).values({
-      email: "demo@example.com",
-      name: "Demo User",
-      password_hash: "placeholder_hash",
-      role: "customer",
-    });
+    // Password hash for "Password1!" generated with @node-rs/argon2
+    const testPasswordHash =
+      "$argon2id$v=19$m=19456,t=2,p=1$au7MQQeCJ21ywJhPrwuwlw$HPqTZ7e7I7yoieBWPLlZwOtSW32QiN79cvM96u0g4mE";
+    await tx.insert(users).values([
+      {
+        email: "demo@example.com",
+        name: "Demo User",
+        password_hash: testPasswordHash,
+        role: "customer",
+      },
+      {
+        email: "customer@example.com",
+        name: "Test Customer",
+        password_hash: testPasswordHash,
+        role: "customer",
+      },
+    ]);
 
     // Seed coffee products
     const coffeeData = [
@@ -237,14 +248,14 @@ async function seed() {
         slug: "slow-morning",
         description:
           "Ease into the day with gentle warmth. No rush, just the quiet pleasure of flavour and sound.",
-        colour: "#E8A849",
+        colour: "#9D6D26",
       },
       {
         name: "Creative Focus",
         slug: "creative-focus",
         description:
           "Sharpen the senses and let ideas flow. Bold flavours and inspiring sounds to fuel the creative process.",
-        colour: "#C75D3A",
+        colour: "#C5512B",
       },
       {
         name: "Evening Wind Down",
@@ -258,14 +269,14 @@ async function seed() {
         slug: "rainy-sunday",
         description:
           "Wrap yourself in comfort. Earthy flavours and soulful music for days spent watching rain and dreaming.",
-        colour: "#A68B6B",
+        colour: "#8B7254",
       },
       {
         name: "Weekend Energy",
         slug: "weekend-energy",
         description:
           "Bright, vibrant, alive. Bold coffees and upbeat records for weekends that refuse to sit still.",
-        colour: "#E07452",
+        colour: "#BC5838",
       },
     ];
     await tx.insert(moods).values(moodValues);
@@ -392,7 +403,7 @@ async function seed() {
   });
 
   console.log("Seeding complete!");
-  console.log("  Users: 1");
+  console.log("  Users: 2");
   console.log("  Coffee products: 8");
   console.log("  Vinyl records: 8");
   console.log("  Moods: 5");

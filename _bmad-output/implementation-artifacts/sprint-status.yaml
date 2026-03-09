@@ -82,3 +82,11 @@ development_status:
 
   # Infrastructure / DevOps tasks
   infra-environment-config: done
+
+  epic-7: in-progress
+  7-1-test-coverage-infrastructure-ci-gate: done
+  7-2-test-coverage-gap-remediation: done
+  7-3-performance-testing-lighthouse-ci: done
+  7-4-security-testing-vulnerability-scanning: backlog
+  7-5-accessibility-testing-compliance: done
+  epic-7-retrospective: optional
