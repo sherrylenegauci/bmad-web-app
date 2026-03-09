@@ -1,0 +1,162 @@
+# AI Agent Audit
+
+**Project:** Brew Mood & Discs (BMAD) Web App
+**Date:** 2026-03-09
+**Agent:** Claude Code (Claude Opus 4.6)
+**Methodology:** BMAD (Business Method for AI Development) workflow system
+
+---
+
+## 1. Agent Usage
+
+### Scope of AI Assistance
+
+The entire project was built with Claude Code (Claude Opus 4.6). No human-written code was committed independently. The agent handled:
+
+- **All 7 epics implemented end-to-end:**
+  - Epic 1: Authentication (registration, login/logout, password reset, profile management) -- 5 stories
+  - Epic 2: Product Catalogue (coffee products, vinyl records, search/filtering, stock display) -- 4 stories
+  - Epic 3: Mood Pairings (navigation shell, mood collections, pairings view, cross-referenced suggestions) -- 4 stories
+  - Epic 4: Cart & Checkout (cart management, checkout with mocked payment, order confirmation, order history) -- 4 stories
+  - Epic 5: Subscriptions (plans, management, status/delivery details) -- 3 stories
+  - Epic 6: Privacy & GDPR (cookie consent/privacy policy, account deletion) -- 2 stories
+  - Epic 7: QA Enhancements (coverage infrastructure, gap remediation, Lighthouse CI, security scanning, accessibility testing) -- 5 stories
+
+- **27 story specifications** created and implemented across `_bmad-output/implementation-artifacts/`
+- **7 retrospectives** completed (Epics 2-7 have explicit retrospective files; Epic 1 tracked in sprint status)
+- **CI/CD pipeline** setup and iterative debugging (`.github/workflows/ci.yml` -- 6 jobs: security, lint, type-check, test, e2e, lighthouse)
+- **Database schema design** with Drizzle ORM, migrations, and seed data
+- **React/Next.js component development** across `src/components/`, `src/app/`, `src/stores/`, `src/lib/`
+- **66 unit/integration test files** in `src/` and **24 E2E spec files** in `e2e/`
+
+### Prompts and Workflows That Worked Best
+
+1. **BMAD story specifications with `/bmad-bmm-create-story`** -- Structured story files containing acceptance criteria, task lists, and dev notes gave the agent clear, verifiable objectives. Each story file lives at `_bmad-output/implementation-artifacts/{story-id}.md`.
+
+2. **`/bmad-bmm-dev-story` for implementation** -- Feeding the agent a complete story spec with acceptance criteria and tasks produced focused, scoped implementations. The agent could self-verify against the AC before pushing.
+
+3. **Specific file paths and error messages when debugging** -- Rather than vague "fix the CI," providing the exact failing log output and file paths (e.g., "Lighthouse CI upload fails in `.github/workflows/ci.yml` line 123, error: no artifacts found") led to faster resolution.
+
+4. **Retrospective-driven iteration** -- Each epic's retrospective surfaced action items that informed the next epic. For example, Epic 5's retro flagged the missing Playwright auth fixture, which was tracked across Epics 6 and 7.
+
+---
+
+## 2. MCP Server Usage
+
+No MCP (Model Context Protocol) servers were used in this project. All work was performed through Claude Code's built-in tools:
+
+- **File read/write/edit** -- Reading source files, writing new components, editing existing code
+- **Bash** -- Running build commands, git operations, npm scripts
+- **Glob** -- Finding files by pattern (e.g., `src/**/*.test.*`)
+- **Grep** -- Searching code for patterns, finding usages, tracing imports
+
+No external tool integrations, database connectors, or third-party MCP servers were configured.
+
+---
+
+## 3. Test Generation
+
+### How AI Assisted
+
+- **66 unit/integration test files** generated across `src/` covering:
+  - Server actions: `src/app/actions/auth.test.ts`, `src/app/actions/checkout.test.ts`, `src/app/actions/orders.test.ts`, `src/app/actions/account.test.ts`, `src/app/actions/subscriptions.test.ts`
+  - Components: `src/components/checkout/PaymentStep.test.tsx`, `src/components/checkout/DetailsStep.test.tsx`, `src/components/auth/profile-form.test.tsx`, `src/components/subscriptions/SubscriptionManagement.test.tsx`, and 50+ more
+  - Stores: `src/stores/cart-store.test.ts`, `src/stores/ui-store.test.ts`
+  - Libraries: `src/lib/auth/config.test.ts`, `src/lib/rate-limit.test.ts`, `src/lib/services/payment.test.ts`, `src/lib/validators/auth.test.ts`
+  - Queries: `src/lib/queries/pairings.test.ts`, `src/lib/queries/products.test.ts`
+
+- **24 E2E spec files** generated in `e2e/` covering:
+  - Auth flows: `e2e/login.spec.ts`, `e2e/register.spec.ts`, `e2e/reset-password.spec.ts`
+  - Product browsing: `e2e/products-coffee.spec.ts`, `e2e/products-vinyl.spec.ts`, `e2e/products-coffee-search.spec.ts`, `e2e/products-vinyl-search.spec.ts`
+  - Cart/checkout: `e2e/cart.spec.ts`, `e2e/checkout.spec.ts`, `e2e/checkout-confirmation.spec.ts`
+  - Features: `e2e/moods.spec.ts`, `e2e/pairings.spec.ts`, `e2e/subscriptions.spec.ts`, `e2e/navigation.spec.ts`
+  - QA: `e2e/accessibility.spec.ts` (axe-core on 13 pages), `e2e/security.spec.ts` (8 security tests)
+
+- **Coverage improvement:** 48.8% to 94% statements (Epic 7, Story 7.2)
+- **~220 unit tests and 21 E2E tests** added in Epic 7 alone (607 total unit tests at completion)
+
+### What the Agent Missed Initially
+
+| Issue | What Happened | Fix |
+|-------|---------------|-----|
+| Zustand persist middleware requires jsdom | Tests failed because `localStorage` is unavailable in default Node environment | Added `@vitest-environment jsdom` directive to `cart-store.test.ts` |
+| NextAuth v5 mock timing | `NextAuth()` is called at module import time, before `vi.mock()` factories run | Used `vi.hoisted()` pattern to capture mock config ref before module loads |
+| Login redirect destination | Agent assumed login redirects to `/account` | Actual redirect is `/` -- traced by running the app and following the redirect chain |
+| Registration form field names | Agent assumed a "Confirm password" field existed | The registration form does not have a confirm password field |
+| Zod validation error messages | Agent guessed incorrect wording for validation errors | Had to inspect actual Zod schema output to match exact message text |
+
+---
+
+## 4. Debugging with AI
+
+### Key Debugging Cases
+
+**1. Lighthouse CI Artifact Upload (Story 7.3)**
+- **Problem:** `upload-artifact@v4` silently skipped the `.lighthouseci/` directory, producing no error but uploading zero files.
+- **Root cause:** `upload-artifact@v4` defaults `include-hidden-files` to `false`, and directories prefixed with `.` are considered hidden.
+- **Fix:** Added `include-hidden-files: true` to the upload step at `.github/workflows/ci.yml` line 128.
+- **CI iterations:** 4-5 push-and-check cycles to isolate this.
+
+**2. LHCI Phase Ordering (Story 7.3)**
+- **Problem:** `lhci autorun` runs phases in order: collect, assert, upload. If assertion failed, upload never ran, so no reports were available for debugging.
+- **Fix:** Split into three separate commands (`npx lhci collect`, `npx lhci upload`, `npx lhci assert`) so reports are always uploaded regardless of assertion outcome.
+
+**3. WCAG Colour Contrast (Story 7.5)**
+- **Problem:** 6 mood badge colours failed WCAG AA 4.5:1 contrast ratio requirements.
+- **Approach:** Programmatically calculated contrast ratios for each badge colour against its background. Determined minimum darkening percentages.
+- **Fix:** Applied `color-mix(in srgb, colour 70%, black)` CSS function for badge text colours. Semi-transparent background blending required accounting for the actual rendered background, not just the badge colour.
+
+**4. E2E Login Flow (Story 7.2)**
+- **Problem:** E2E tests expected login to redirect to `/account`, but the test kept failing.
+- **Fix:** Traced the actual redirect chain and discovered login redirects to `/`. Updated test assertions accordingly.
+
+**5. Vitest Mock Timing for NextAuth v5 (Story 7.2)**
+- **Problem:** NextAuth v5 calls `NextAuth()` at module import time. Standard `vi.mock()` factories run after imports, so the mock wasn't ready.
+- **Fix:** Used `vi.hoisted()` to define mock return values before any module imports execute. This pattern is now documented in `CLAUDE.md` (memory note) for reuse.
+
+**6. CI Iteration Cycles (Stories 7.3, 7.5)**
+- **Problem:** Could not fully predict CI behaviour locally. Headless Chrome on Ubuntu runners produces different Lighthouse scores and CLS values than local macOS.
+- **Outcome:** Required 4-5 CI iterations per story. CLS threshold relaxed from 0.1 to 0.25. Performance threshold set to "warn" not "error" because external Unsplash images cause score variance (0.72 vs 0.9 target).
+
+---
+
+## 5. Limitations Encountered
+
+### What the AI Could Not Do Well
+
+| Limitation | Detail |
+|------------|--------|
+| **CI environment prediction** | Could not accurately predict Lighthouse scores in CI. External Unsplash images, headless Chrome variance, and Ubuntu runner differences from macOS meant multiple push-and-check cycles were required for Stories 7.3 and 7.5. |
+| **Visual verification** | Could not visually verify colour contrast changes without running the app. Had to calculate contrast ratios programmatically and trust the math. Brand consistency required human review. |
+| **Rate limiting E2E testing** | No Redis service container in the E2E CI job meant rate limiting gracefully degrades (allows all requests). The agent could only test graceful degradation, not actual rate limit enforcement. |
+| **Font/layout shift prediction** | CLS threshold had to be relaxed to 0.25 because headless Chrome in CI has variance that cannot be predicted or controlled from code alone. The PRD target of 0.1 is achievable locally but not reliably in CI. |
+| **Recurring action items** | The Playwright auth fixture was flagged as a needed improvement in Epic 5, Epic 6, and Epic 7 retrospectives but was never implemented due to scope creep concerns. The agent deferred to the human each time rather than proactively building it. |
+
+### Where Human Expertise Was Critical
+
+1. **Reviewing colour changes for brand consistency** -- The agent could calculate that `color-mix(in srgb, #F59E0B 70%, black)` meets 4.5:1 contrast, but only a human could confirm the darkened amber still fits the brand aesthetic.
+
+2. **Deciding on threshold trade-offs** -- Setting Lighthouse performance to "warn" vs "error," relaxing CLS to 0.25, and choosing `--omit=dev` for `npm audit` were all judgment calls the agent presented options for but the human decided.
+
+3. **Approving CI configuration changes** -- Each change to `.github/workflows/ci.yml` (adding jobs, changing thresholds, split-phase Lighthouse) was reviewed before merge.
+
+4. **Making scope decisions** -- What to include/exclude from coverage (server component pages, loading screens, layouts, middleware were excluded). Whether to batch stories into one PR (Epic 5) or split them.
+
+5. **Final review of security header values** -- The 5 security headers (X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, Referrer-Policy, Permissions-Policy) had values the agent proposed, but the human verified they matched the security policy requirements.
+
+---
+
+## Summary Statistics
+
+| Metric | Value |
+|--------|-------|
+| Epics completed | 7 |
+| Stories delivered | 27 |
+| Retrospectives completed | 7 (Epics 1-7) |
+| Unit test files | 66 |
+| E2E spec files | 24 |
+| Final statement coverage | 94% |
+| CI jobs | 6 (security, lint, type-check, test, e2e, lighthouse) |
+| PRs merged | 37+ |
+| MCP servers used | 0 |
+| Agent model | Claude Opus 4.6 via Claude Code |
