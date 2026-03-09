@@ -81,8 +81,9 @@ function setupTransaction(opts: {
   }
   tx.update.mockReturnValue(updateChain)
 
+  type MockTx = typeof tx
   vi.mocked(db.transaction).mockImplementation(async (cb: unknown) => {
-    return (cb as (tx: unknown) => Promise<unknown>)(tx)
+    return (cb as (t: MockTx) => Promise<unknown>)(tx)
   })
 
   return tx

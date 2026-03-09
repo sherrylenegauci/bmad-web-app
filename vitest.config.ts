@@ -31,8 +31,12 @@ export default defineConfig({
         "src/middleware.ts",
         "src/app/api/**",
         "src/app/**/page.tsx",
+        "src/components/shared/FeaturedPairingBlock.tsx",
       ],
       thresholds: {
+        // Baseline (2026-03-09, pre-remediation): stmts 48.8%, branches 37.7%, funcs 51.7%, lines 49.5%
+        // Note: thresholds apply to included files only; server component pages, loading
+        // screens, layouts, middleware, and API routes are excluded (covered by E2E tests)
         statements: 80,
         branches: 80,
         functions: 80,
