@@ -146,6 +146,52 @@ No external tool integrations, database connectors, or third-party MCP servers w
 
 ---
 
+## 6. Performance Testing
+
+### Methodology
+
+Performance audit conducted using Claude Code's built-in tools (no Chrome DevTools MCP was available). Analysis combined:
+- `next build` output analysis for bundle sizes and route types
+- Code-level review of 10 performance categories across the full codebase
+- Lighthouse CI historical results from CI pipeline
+
+### Build Profile
+
+- **Framework:** Next.js 16.1.6 with Turbopack
+- **Build time:** ~10 seconds
+- **All routes:** Dynamic (server-rendered on demand)
+- **Output mode:** Standalone (Docker-optimised)
+
+### Findings
+
+| Category | Status | Detail |
+|----------|--------|--------|
+| Client Components | Good | 1-2 unnecessary `"use client"` directives (OrderSummary.tsx, ErrorFallback.tsx are pure presentational) |
+| Imports | Excellent | No barrel imports, no heavy libraries |
+| Image Optimization | Excellent | All use `next/image` with proper `sizes`, `priority`, `loading` attributes |
+| Dynamic Imports | Opportunity | CookieConsent and modal components could be lazy-loaded to reduce initial bundle |
+| Fonts | Excellent | `next/font/google` with specific weights, zero layout shift |
+| Third-Party Scripts | Good | Sentry properly configured with 0.1 production sample rate |
+| Database Queries | Excellent | No N+1 patterns, parallel queries with `Promise.all()`, proper pagination |
+| Caching | Room for improvement | Product detail pages use `force-dynamic` — could use ISR with `revalidate = 60` |
+| Middleware | Excellent | Minimal matcher, efficient exclusion of static files |
+| Dependencies | Excellent | No heavy libs (no moment.js, no lodash), lean package set |
+
+### Recommendations
+
+1. **Quick wins:** Remove `"use client"` from `src/components/shared/OrderSummary.tsx` (pure presentational component)
+2. **Medium priority:** Dynamic import `CookieConsent` component (not needed on initial load)
+3. **Medium priority:** Switch product detail pages from `force-dynamic` to `revalidate = 60` for ISR
+4. **Low priority:** Add database indexes on slug columns for faster lookups
+
+### Limitations
+
+- No Chrome DevTools MCP was available for runtime profiling (Core Web Vitals, network waterfall, main thread analysis)
+- Lighthouse CI scores in CI runners are unreliable for performance (external Unsplash images, headless Chrome variance)
+- Could not measure actual Time to Interactive or First Input Delay without browser instrumentation
+
+---
+
 ## Summary Statistics
 
 | Metric | Value |
