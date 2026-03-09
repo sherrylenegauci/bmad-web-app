@@ -1,5 +1,5 @@
 ---
-stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories']
+stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'epic-7-step-01-requirements', 'epic-7-step-02-design-epics', 'epic-7-step-03-create-stories', 'epic-7-step-04-final-validation']
 inputDocuments: ['prd.md', 'architecture.md', 'ux-design-specification.md']
 ---
 
@@ -886,3 +886,220 @@ So that I can exercise my right to be forgotten under GDPR.
 **Given** the deletion process encounters an error
 **When** the error is caught
 **Then** I see a friendly error message and my account remains intact (NFR25)
+
+## QA Enhancement Requirements
+
+### QA Functional Requirements
+
+QA-FR1: Automated test coverage reaches a defined threshold across unit, integration, and E2E layers, with coverage enforcement in CI
+QA-FR2: Performance benchmarks are measured via Lighthouse CI and validated against PRD NFRs (NFR1-6)
+QA-FR3: Security posture is assessed against PRD NFRs (NFR7-13) with automated scanning and dependency vulnerability checks in CI
+QA-FR4: Accessibility compliance is verified against WCAG 2.1 AA (NFR17-21) with automated axe-core testing and Lighthouse accessibility audits
+
+### Relevant NFRs
+
+**Performance (NFR1-6):**
+- NFR1: Initial page load within 2s on 50Mbps+
+- NFR2: SPA navigation within 500ms
+- NFR3: Search results within 1s
+- NFR4: Cart operations within 500ms
+- NFR5: Images lazy-loaded, under 200KB
+- NFR6: Stock checks within 1s
+
+**Security (NFR7-13):**
+- NFR7: HTTPS/TLS 1.2+
+- NFR8: Argon2id password hashing
+- NFR9: 30-min session expiry
+- NFR10: RBAC for admin routes
+- NFR11: Input validation/sanitisation (XSS, injection)
+- NFR12: GDPR compliance (consent, privacy, deletion)
+- NFR13: PII encrypted at rest
+
+**Accessibility (NFR17-21):**
+- NFR17: WCAG 2.1 AA across all pages
+- NFR18: Full keyboard navigation
+- NFR19: Screen reader compatible (semantic HTML + ARIA)
+- NFR20: Colour contrast AA minimum (4.5:1 / 3:1)
+- NFR21: Descriptive alt text on all product images
+
+**Reliability (NFR22-25):**
+- NFR23: Automated health checks and alerting
+- NFR25: Graceful error handling, no stack traces
+
+### Additional QA Requirements
+
+**From Architecture:**
+- Testing stack: Vitest + Playwright (already in place)
+- CI pipeline: GitHub Actions with lint, type-check, test gates
+- Sentry for error tracking (client + server)
+- Co-located unit tests, E2E in `e2e/` directory
+- Test utilities in `src/test/`
+
+**New QA Infrastructure:**
+- Code coverage thresholds enforced in CI (fail build if below threshold)
+- Lighthouse CI integrated into GitHub Actions for performance budgets
+- `npm audit` run in CI pipeline to catch known vulnerabilities
+- GitHub Dependabot enabled for automated dependency security alerts
+- axe-core integration for automated accessibility testing in E2E suite
+
+### Epic 7: QA Enhancements
+The development team can verify test coverage meets 80% minimum thresholds, validate performance against PRD benchmarks, detect security vulnerabilities automatically, and confirm accessibility compliance across all user-facing pages — all enforced through CI.
+**QA-FRs covered:** QA-FR1, QA-FR2, QA-FR3, QA-FR4
+**NFRs validated:** NFR1-6 (Performance), NFR7-13 (Security), NFR17-21 (Accessibility)
+
+### QA-FR Coverage Map
+
+QA-FR1: Epic 7 / Story 7.1 - Test coverage infrastructure and CI gate (80% minimum)
+QA-FR1: Epic 7 / Story 7.2 - Test coverage gap remediation to reach 80%
+QA-FR2: Epic 7 / Story 7.3 - Performance benchmarks via Lighthouse CI
+QA-FR3: Epic 7 / Story 7.4 - Security scanning and vulnerability checks in CI
+QA-FR4: Epic 7 / Story 7.5 - Accessibility compliance via axe-core and Lighthouse
+
+## Epic 7: QA Enhancements
+
+The development team can verify test coverage meets 80% minimum thresholds, validate performance against PRD benchmarks, detect security vulnerabilities automatically, and confirm accessibility compliance across all user-facing pages — all enforced through CI.
+
+### Story 7.1: Test Coverage Infrastructure & CI Gate
+
+As a developer,
+I want code coverage measured and enforced at 80% minimum in CI,
+So that regressions in test coverage are caught before code is merged.
+
+**Acceptance Criteria:**
+
+**Given** the project uses Vitest for unit/integration tests
+**When** Vitest coverage is configured with `@vitest/coverage-v8`
+**Then** running `npm test -- --coverage` produces a coverage report showing statements, branches, functions, and lines
+
+**Given** coverage reporting is configured
+**When** the CI pipeline runs on push/PR
+**Then** the build fails if any coverage metric (statements, branches, functions, lines) falls below 80%
+
+**Given** a PR is opened
+**When** CI completes
+**Then** a coverage summary is visible in the GitHub Actions output
+
+**Given** the coverage configuration exists
+**When** a developer runs tests locally with `--coverage`
+**Then** they see a local coverage report they can inspect before pushing
+
+**Given** existing tests already exist in the codebase
+**When** the coverage gate is first enabled
+**Then** the current coverage baseline is documented so Story 7.2 knows the gap to fill
+
+### Story 7.2: Test Coverage Gap Remediation
+
+As a developer,
+I want all code coverage metrics at or above 80%,
+So that the codebase has comprehensive test protection against regressions.
+
+**Acceptance Criteria:**
+
+**Given** the coverage baseline from Story 7.1 shows gaps below 80%
+**When** the coverage report is analysed
+**Then** the files and modules with the lowest coverage are identified and prioritised
+
+**Given** untested or under-tested source files are identified
+**When** unit and integration tests are written for those files
+**Then** each new test file is co-located with its source file (e.g. `foo.test.ts` next to `foo.ts`)
+
+**Given** new tests are written for server actions, services, and utilities
+**When** tests follow project patterns (Zod validation, standard error shape, Vitest mocks)
+**Then** tests verify both success paths and error/edge-case paths
+
+**Given** all new tests are written
+**When** the full test suite runs with coverage
+**Then** statements, branches, functions, and lines are all at or above 80%
+
+**Given** the CI pipeline runs after all tests are added
+**When** the coverage gate evaluates
+**Then** the build passes with all metrics at or above 80%
+
+### Story 7.3: Performance Testing with Lighthouse CI
+
+As a developer,
+I want automated performance testing against PRD benchmarks in CI,
+So that performance regressions are caught before deployment.
+
+**Acceptance Criteria:**
+
+**Given** Lighthouse CI is installed and configured
+**When** the CI pipeline runs on push/PR
+**Then** Lighthouse audits run against key pages: homepage, coffee catalogue, vinyl catalogue, moods page, and a product detail page
+
+**Given** Lighthouse CI is configured with performance budgets
+**When** audits complete
+**Then** the following thresholds are enforced:
+**And** Performance score >= 90
+**And** Largest Contentful Paint (LCP) <= 2s (NFR1)
+**And** Time to Interactive (TTI) <= 2s (NFR1)
+**And** Cumulative Layout Shift (CLS) <= 0.1
+
+**Given** a Lighthouse audit fails a budget threshold
+**When** CI reports the result
+**Then** the build fails with a clear message identifying which metric exceeded its budget
+
+**Given** Lighthouse CI runs successfully
+**When** the audit completes
+**Then** a Lighthouse report is uploaded as a CI artifact for review
+
+**Given** images are present on audited pages
+**When** Lighthouse evaluates image optimisation
+**Then** images are confirmed lazy-loaded and under 200KB (NFR5)
+
+### Story 7.4: Security Testing & Vulnerability Scanning
+
+As a developer,
+I want automated security checks in CI and dependency vulnerability monitoring,
+So that known vulnerabilities are detected before they reach production.
+
+**Acceptance Criteria:**
+
+**Given** the CI pipeline runs on push/PR
+**When** `npm audit --audit-level=high` executes
+**Then** the build fails if any high or critical severity vulnerabilities are found in dependencies
+
+**Given** the GitHub repository is configured
+**When** a Dependabot configuration file is added (`.github/dependabot.yml`)
+**Then** Dependabot automatically creates PRs for vulnerable dependencies (npm ecosystem, weekly schedule)
+
+**Given** the E2E test suite exists
+**When** security-focused E2E tests are added
+**Then** tests verify:
+**And** authenticated routes redirect unauthenticated users to login (NFR10)
+**And** rate limiting blocks excessive login attempts (NFR11)
+**And** form inputs reject XSS payloads (NFR11)
+**And** direct access to other users' data is denied
+
+**Given** the security tests and audit run in CI
+**When** all checks pass
+**Then** the pipeline succeeds and no known high/critical vulnerabilities exist
+
+### Story 7.5: Accessibility Testing & Compliance
+
+As a developer,
+I want automated accessibility testing across all user-facing pages,
+So that WCAG 2.1 AA compliance is verified and regressions are caught.
+
+**Acceptance Criteria:**
+
+**Given** `@axe-core/playwright` is installed
+**When** E2E tests run key user-facing pages (homepage, catalogues, moods, cart, checkout, account pages, privacy page)
+**Then** each page is scanned with axe-core for WCAG 2.1 AA violations
+**And** the test fails if any critical or serious violations are found
+
+**Given** axe-core is integrated into the E2E suite
+**When** a new accessibility test file is created (`e2e/accessibility.spec.ts`)
+**Then** it covers all major page routes with axe scans
+
+**Given** Lighthouse CI is configured (Story 7.3)
+**When** Lighthouse audits run
+**Then** the accessibility score threshold is >= 90
+
+**Given** accessibility tests run
+**When** violations are found
+**Then** the test output clearly identifies the violation, affected element, and WCAG success criterion
+
+**Given** all accessibility tests pass
+**When** the CI pipeline completes
+**Then** keyboard navigation (NFR18), screen reader compatibility (NFR19), colour contrast (NFR20), and alt text (NFR21) are all verified automatically where possible
