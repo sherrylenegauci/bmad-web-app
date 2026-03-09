@@ -1,4 +1,4 @@
-# generated: 2026-03-07
+# generated: 2026-03-09
 # project: sherrylenegauci
 # project_key: NOKEY
 # tracking_system: file-system
@@ -33,7 +33,7 @@
 # - SM typically creates next story after previous one is 'done' to incorporate learnings
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 
-generated: 2026-03-07
+generated: 2026-03-09
 project: sherrylenegauci
 project_key: NOKEY
 tracking_system: file-system
@@ -90,3 +90,21 @@ development_status:
   7-4-security-testing-vulnerability-scanning: done
   7-5-accessibility-testing-compliance: done
   epic-7-retrospective: done
+
+  epic-8: backlog
+  8-1-toast-notification-system-with-variants: backlog
+  8-2-site-branding-metadata: backlog
+  8-3-skip-to-content-accessibility-link: backlog
+  8-4-breadcrumbs-on-product-mood-detail-pages: backlog
+  8-5-custom-404-500-error-pages: backlog
+  8-6-image-blur-placeholders: backlog
+  8-7-search-loading-indicator: backlog
+  8-8-product-card-hover-animations: backlog
+  epic-8-retrospective: optional
+
+  epic-9: backlog
+  9-1-integration-test-infrastructure-setup: backlog
+  9-2-checkout-flow-integration-tests: backlog
+  9-3-stock-concurrency-subscription-atomicity-tests: backlog
+  9-4-auth-flow-query-filter-integration-tests: backlog
+  epic-9-retrospective: optional
