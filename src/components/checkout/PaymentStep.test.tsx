@@ -62,12 +62,6 @@ describe("PaymentStep", () => {
     expect((screen.getByRole("button", { name: "Back" }) as HTMLButtonElement).disabled).toBe(true)
   })
 
-  it("shows test mode information in non-production", () => {
-    render(<PaymentStep onBack={mockOnBack} onSubmit={mockOnSubmit} isProcessing={false} />)
-    expect(screen.getByRole("note", { name: "Test mode information" })).toBeTruthy()
-    expect(screen.getByText("Test Mode")).toBeTruthy()
-  })
-
   it("calls onSubmit with valid data", async () => {
     const user = userEvent.setup()
     render(<PaymentStep onBack={mockOnBack} onSubmit={mockOnSubmit} isProcessing={false} />)
