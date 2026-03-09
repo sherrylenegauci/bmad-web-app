@@ -13,12 +13,23 @@ async function seed() {
 
   await db.transaction(async (tx) => {
     // Seed users
-    await tx.insert(users).values({
-      email: "demo@example.com",
-      name: "Demo User",
-      password_hash: "placeholder_hash",
-      role: "customer",
-    });
+    // Password hash for "Password1!" generated with @node-rs/argon2
+    const testPasswordHash =
+      "$argon2id$v=19$m=19456,t=2,p=1$au7MQQeCJ21ywJhPrwuwlw$HPqTZ7e7I7yoieBWPLlZwOtSW32QiN79cvM96u0g4mE";
+    await tx.insert(users).values([
+      {
+        email: "demo@example.com",
+        name: "Demo User",
+        password_hash: testPasswordHash,
+        role: "customer",
+      },
+      {
+        email: "customer@example.com",
+        name: "Test Customer",
+        password_hash: testPasswordHash,
+        role: "customer",
+      },
+    ]);
 
     // Seed coffee products
     const coffeeData = [
@@ -392,7 +403,7 @@ async function seed() {
   });
 
   console.log("Seeding complete!");
-  console.log("  Users: 1");
+  console.log("  Users: 2");
   console.log("  Coffee products: 8");
   console.log("  Vinyl records: 8");
   console.log("  Moods: 5");

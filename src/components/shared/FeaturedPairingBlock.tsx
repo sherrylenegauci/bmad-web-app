@@ -126,7 +126,7 @@ export async function FeaturedPairingBlock() {
             <div className="flex flex-col justify-center gap-6 bg-card p-6 sm:p-8">
               <span
                 className="inline-flex w-fit rounded-full px-3 py-1 text-xs font-medium"
-                style={{ backgroundColor: `${pairing.mood_colour}22`, color: pairing.mood_colour }}
+                style={{ backgroundColor: `${pairing.mood_colour}18`, color: `color-mix(in srgb, ${pairing.mood_colour} 70%, black)` }}
               >
                 {pairing.mood_name}
               </span>
