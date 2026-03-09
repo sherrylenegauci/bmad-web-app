@@ -16,13 +16,35 @@ services:
       timeout: 5s
       retries: 5
 
+  db-test:
+    image: postgres:16-alpine
+    profiles: [test]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bmad_test
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata-test:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
+    profiles: [prod]
     restart: unless-stopped
     ports:
       - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/bmad
       AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env or environment}
@@ -41,5 +63,60 @@ services:
       retries: 3
       start_period: 15s
 
+  # Dev profile: production build with seeded DB and dummy secrets.
+  # For hot-reload development, use `npm run dev` locally with `docker compose up` for the DB.
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [dev]
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.development
+        required: false
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/bmad
+      AUTH_SECRET: dev-secret-do-not-use-in-production
+      SEED_DATABASE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  app-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [test]
+    restart: "no"
+    ports:
+      - "3001:3000"
+    env_file:
+      - path: .env.test
+        required: false
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-test:5432/bmad_test
+      AUTH_SECRET: test-secret-do-not-use-in-production
+      AUTH_TRUST_HOST: "true"
+      SEED_DATABASE: "true"
+      SKIP_MIGRATIONS: "false"
+    depends_on:
+      db-test:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
 volumes:
   pgdata:
+  pgdata-test:
