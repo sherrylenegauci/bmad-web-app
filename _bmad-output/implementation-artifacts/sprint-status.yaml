@@ -69,11 +69,11 @@ development_status:
   4-4-order-history: done
   epic-4-retrospective: done
 
-  epic-5: in-progress
-  5-1-view-subscription-plans-subscribe: ready-for-dev
-  5-2-manage-subscription: ready-for-dev
-  5-3-subscription-status-delivery-details: ready-for-dev
-  epic-5-retrospective: optional
+  epic-5: done
+  5-1-view-subscription-plans-subscribe: done
+  5-2-manage-subscription: done
+  5-3-subscription-status-delivery-details: done
+  epic-5-retrospective: done
 
   epic-6: backlog
   6-1-cookie-consent-privacy-policy: backlog
