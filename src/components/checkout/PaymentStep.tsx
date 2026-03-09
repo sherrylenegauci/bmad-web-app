@@ -38,13 +38,6 @@ export function PaymentStep({ onBack, onSubmit, isProcessing }: PaymentStepProps
     >
       <h2 className="text-xl font-semibold">Payment Details</h2>
 
-      {process.env.NODE_ENV !== "production" && (
-        <div role="note" aria-label="Test mode information" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200">
-          <p className="font-medium">Test Mode</p>
-          <p className="mt-0.5">Use card <span className="font-mono">4242 4242 4242 4242</span>, any future date, and any 3-digit CVC.</p>
-        </div>
-      )}
-
       <div className="space-y-1.5">
         <Label htmlFor="nameOnCard">Name on Card</Label>
         <Input
