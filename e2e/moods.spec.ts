@@ -101,32 +101,32 @@ test.describe("Moods Catalogue", () => {
   })
 })
 
-test.describe("Homepage Featured Moods", () => {
-  test("homepage shows featured moods section", async ({ page }) => {
+test.describe("Homepage Pairing of the Week", () => {
+  test("homepage shows pairing of the week section", async ({ page }) => {
     await page.goto("/")
-    await expect(page.getByText("Discover by Mood")).toBeVisible()
+    await expect(page.getByText("Pairing of the Week")).toBeVisible()
   })
 
-  test("featured moods link to mood collection pages", async ({ page }) => {
+  test("featured pairing links to mood page", async ({ page }) => {
     await page.goto("/")
     const moodLinks = page.locator('a[href^="/moods/"]')
     await expect(moodLinks.first()).toBeVisible()
   })
 
-  test("featured moods section has view all link", async ({ page }) => {
+  test("featured pairing section has browse all moods link", async ({ page }) => {
     await page.goto("/")
-    const viewAllLink = page.getByRole("link", { name: "View all" })
-    await expect(viewAllLink).toBeVisible()
-    await viewAllLink.click()
+    const browseLink = page.getByRole("link", { name: "Browse all moods" })
+    await expect(browseLink).toBeVisible()
+    await browseLink.click()
     await expect(page).toHaveURL(/\/moods$/)
   })
 
-  test("featured moods section has proper heading structure", async ({
+  test("featured pairing section has proper heading structure", async ({
     page,
   }) => {
     await page.goto("/")
-    const section = page.locator('section[aria-labelledby="featured-moods-heading"]')
+    const section = page.locator('section[aria-labelledby="featured-pairing-heading"]')
     await expect(section).toBeVisible()
-    await expect(section.locator("h2")).toContainText("Discover by Mood")
+    await expect(section.locator("h2")).toContainText("Pairing of the Week")
   })
 })

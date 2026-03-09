@@ -10,21 +10,42 @@ vi.mock("next/link", () => ({
   ),
 }))
 
+// Mock next/image
+vi.mock("next/image", () => ({
+  default: ({ src, alt, ...props }: { src: string; alt: string; [key: string]: unknown }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} {...props} />
+  ),
+}))
+
+// Mock AddPairingToCartButton to avoid store dependencies
+vi.mock("./AddPairingToCartButton", () => ({
+  AddPairingToCartButton: () => (
+    <button data-testid="add-pairing-button">Add Pairing to Cart</button>
+  ),
+}))
+
 const mockPairing = {
   id: "pairing-123",
   description:
-    "The caramel warmth of Colombian Supremo and Joni Mitchell's tender poetry — a slow morning ritual that feeds the soul.",
+    "The caramel warmth of Colombian Supremo and Adele's soulful power — a slow morning ritual that wraps you in comfort.",
   coffee: {
+    id: "coffee-1",
     name: "Colombian Supremo",
     slug: "colombian-supremo",
     origin: "Colombia",
     price: 1299,
+    stockLevel: 10,
+    imageUrl: "https://images.unsplash.com/photo-coffee?w=600",
   },
   vinyl: {
-    title: "Blue",
-    slug: "blue",
-    artist: "Joni Mitchell",
+    id: "vinyl-1",
+    title: "21",
+    slug: "21",
+    artist: "Adele",
     price: 2499,
+    stockLevel: 30,
+    imageUrl: "https://images.unsplash.com/photo-vinyl?w=600",
   },
 }
 
@@ -59,7 +80,7 @@ describe("PairingCard", () => {
         moodColour="#E8A849"
       />
     )
-    expect(screen.getByText("Blue")).toBeDefined()
+    expect(screen.getByText("21")).toBeDefined()
   })
 
   it("renders vinyl artist", () => {
@@ -70,7 +91,7 @@ describe("PairingCard", () => {
         moodColour="#E8A849"
       />
     )
-    expect(screen.getByText("Joni Mitchell")).toBeDefined()
+    expect(screen.getByText("Adele")).toBeDefined()
   })
 
   it("renders formatted prices", () => {
@@ -109,7 +130,7 @@ describe("PairingCard", () => {
     )
     const link = screen.getByRole("link")
     expect(link.getAttribute("aria-label")).toBe(
-      "Colombian Supremo paired with Blue"
+      "Colombian Supremo paired with 21"
     )
   })
 
@@ -121,25 +142,23 @@ describe("PairingCard", () => {
         moodColour="#E8A849"
       />
     )
-    // The description is >100 chars, so it should be truncated with "..."
     const snippetEl = screen.getByText(/\.\.\.$/i)
     expect(snippetEl).toBeDefined()
   })
 
   it("applies mood colour as left border", () => {
-    render(
+    const { container } = render(
       <PairingCard
         pairing={mockPairing}
         moodSlug="slow-morning"
         moodColour="#E8A849"
       />
     )
-    const link = screen.getByRole("link")
-    const style = link.getAttribute("style")
-    expect(style).toContain("border-left: 4px solid")
+    const card = container.firstElementChild as HTMLElement
+    expect(card.style.borderLeft).toContain("4px solid")
   })
 
-  it("renders gradient placeholders for both products", () => {
+  it("renders product images when imageUrl is provided", () => {
     render(
       <PairingCard
         pairing={mockPairing}
@@ -149,7 +168,37 @@ describe("PairingCard", () => {
     )
     const imgs = screen.getAllByRole("img")
     expect(imgs).toHaveLength(2)
+    expect(imgs[0].getAttribute("alt")).toBe("Colombian Supremo coffee")
+    expect(imgs[1].getAttribute("alt")).toBe("21 vinyl record")
+  })
+
+  it("renders gradient placeholders when imageUrl is null", () => {
+    const pairingNoImages = {
+      ...mockPairing,
+      coffee: { ...mockPairing.coffee, imageUrl: null },
+      vinyl: { ...mockPairing.vinyl, imageUrl: null },
+    }
+    render(
+      <PairingCard
+        pairing={pairingNoImages}
+        moodSlug="slow-morning"
+        moodColour="#E8A849"
+      />
+    )
+    const imgs = screen.getAllByRole("img")
+    expect(imgs).toHaveLength(2)
     expect(imgs[0].getAttribute("aria-label")).toBe("Colombian Supremo coffee")
-    expect(imgs[1].getAttribute("aria-label")).toBe("Blue vinyl record")
+    expect(imgs[1].getAttribute("aria-label")).toBe("21 vinyl record")
+  })
+
+  it("renders add pairing to cart button", () => {
+    render(
+      <PairingCard
+        pairing={mockPairing}
+        moodSlug="slow-morning"
+        moodColour="#E8A849"
+      />
+    )
+    expect(screen.getByTestId("add-pairing-button")).toBeDefined()
   })
 })

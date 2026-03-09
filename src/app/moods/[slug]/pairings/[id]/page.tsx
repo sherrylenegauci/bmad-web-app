@@ -5,10 +5,13 @@ import { coffee_products, vinyl_records } from "@/lib/db/schema/products"
 import { eq } from "drizzle-orm"
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
+import { darkenColour } from "@/lib/utils"
 import type { Metadata } from "next"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { StockIndicator } from "@/components/shared/StockIndicator"
+import { AddPairingToCartButton } from "@/components/shared/AddPairingToCartButton"
 
 export const dynamic = "force-dynamic"
 
@@ -17,6 +20,8 @@ const getPairingById = cache(async (id: string) => {
     .select({
       id: mood_pairings.id,
       description: mood_pairings.description,
+      coffee_id: mood_pairings.coffee_id,
+      vinyl_id: mood_pairings.vinyl_id,
       mood_id: moods.id,
       mood_name: moods.name,
       mood_slug: moods.slug,
@@ -28,12 +33,14 @@ const getPairingById = cache(async (id: string) => {
       coffee_tasting_notes: coffee_products.tasting_notes,
       coffee_price: coffee_products.price,
       coffee_stock_level: coffee_products.stock_level,
+      coffee_image_url: coffee_products.image_url,
       vinyl_title: vinyl_records.title,
       vinyl_slug: vinyl_records.slug,
       vinyl_artist: vinyl_records.artist,
       vinyl_genre: vinyl_records.genre,
       vinyl_price: vinyl_records.price,
       vinyl_stock_level: vinyl_records.stock_level,
+      vinyl_image_url: vinyl_records.image_url,
     })
     .from(mood_pairings)
     .innerJoin(moods, eq(mood_pairings.mood_id, moods.id))
@@ -96,18 +103,52 @@ export default async function PairingDetailPage({
           {pairing.description}
         </p>
 
+        {/* Add pairing to cart */}
+        <div className="mt-6 max-w-sm">
+          <AddPairingToCartButton
+            coffee={{
+              productId: pairing.coffee_id,
+              productType: "coffee",
+              productName: pairing.coffee_name,
+              unitPrice: pairing.coffee_price,
+              slug: pairing.coffee_slug,
+              stockLevel: pairing.coffee_stock_level,
+            }}
+            vinyl={{
+              productId: pairing.vinyl_id,
+              productType: "vinyl",
+              productName: pairing.vinyl_title,
+              unitPrice: pairing.vinyl_price,
+              slug: pairing.vinyl_slug,
+              stockLevel: pairing.vinyl_stock_level,
+            }}
+          />
+        </div>
+
         {/* Products grid */}
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
           {/* Coffee section */}
           <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-            <div
-              className="aspect-[4/3]"
-              style={{
-                background: `linear-gradient(135deg, ${pairing.mood_colour}33, ${pairing.mood_colour}66)`,
-              }}
-              role="img"
-              aria-label={`${pairing.coffee_name} coffee`}
-            />
+            {pairing.coffee_image_url ? (
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={pairing.coffee_image_url}
+                  alt={`${pairing.coffee_name} coffee`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+            ) : (
+              <div
+                className="aspect-[4/3]"
+                style={{
+                  background: `linear-gradient(135deg, ${pairing.mood_colour}33, ${pairing.mood_colour}66)`,
+                }}
+                role="img"
+                aria-label={`${pairing.coffee_name} coffee`}
+              />
+            )}
             <div className="flex flex-col gap-2 p-5">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Coffee
@@ -135,14 +176,26 @@ export default async function PairingDetailPage({
 
           {/* Vinyl section */}
           <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-            <div
-              className="aspect-[4/3]"
-              style={{
-                background: `linear-gradient(225deg, ${pairing.mood_colour}33, ${pairing.mood_colour}66)`,
-              }}
-              role="img"
-              aria-label={`${pairing.vinyl_title} vinyl record`}
-            />
+            {pairing.vinyl_image_url ? (
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={pairing.vinyl_image_url}
+                  alt={`${pairing.vinyl_title} vinyl record`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+            ) : (
+              <div
+                className="aspect-[4/3]"
+                style={{
+                  background: `linear-gradient(225deg, ${pairing.mood_colour}33, ${pairing.mood_colour}66)`,
+                }}
+                role="img"
+                aria-label={`${pairing.vinyl_title} vinyl record`}
+              />
+            )}
             <div className="flex flex-col gap-2 p-5">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Vinyl
@@ -168,16 +221,4 @@ export default async function PairingDetailPage({
       </div>
     </div>
   )
-}
-
-function darkenColour(hex: string, factor: number): string {
-  const r = parseInt(hex.slice(1, 3), 16)
-  const g = parseInt(hex.slice(3, 5), 16)
-  const b = parseInt(hex.slice(5, 7), 16)
-
-  const dr = Math.round(r * (1 - factor))
-  const dg = Math.round(g * (1 - factor))
-  const db = Math.round(b * (1 - factor))
-
-  return `#${dr.toString(16).padStart(2, "0")}${dg.toString(16).padStart(2, "0")}${db.toString(16).padStart(2, "0")}`
 }

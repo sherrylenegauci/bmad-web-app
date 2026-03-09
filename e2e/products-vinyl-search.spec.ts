@@ -14,7 +14,7 @@ test.describe("Vinyl Search & Filtering", () => {
     await expect(page).toHaveURL(/q=Kind/)
     await expect(page.getByText("Kind of Blue")).toBeVisible()
     // Should not show non-matching products
-    await expect(page.getByText("In Rainbows")).not.toBeVisible()
+    await expect(page.getByText("Thriller")).not.toBeVisible()
   })
 
   test("searching by artist filters products", async ({ page }) => {
@@ -30,7 +30,7 @@ test.describe("Vinyl Search & Filtering", () => {
     const clearBtn = page.getByRole("button", { name: "Clear search" })
     await clearBtn.click()
     await expect(page).not.toHaveURL(/q=/)
-    await expect(page.getByText("In Rainbows")).toBeVisible()
+    await expect(page.getByText("Thriller")).toBeVisible()
   })
 
   test("genre filter checkboxes are visible", async ({ page }) => {
@@ -48,15 +48,15 @@ test.describe("Vinyl Search & Filtering", () => {
     await expect(page.getByText("Kind of Blue")).toBeVisible()
     await expect(page.getByText("A Love Supreme")).toBeVisible()
     // Non-jazz should not be visible
-    await expect(page.getByText("In Rainbows")).not.toBeVisible()
+    await expect(page.getByText("Thriller")).not.toBeVisible()
   })
 
   test("filtering by artist updates results", async ({ page }) => {
     await page.goto("/products/vinyl")
-    const bowieLabel = page.locator('label').filter({ hasText: /^David Bowie$/ })
-    await bowieLabel.click()
-    await expect(page).toHaveURL(/artist=David/)
-    await expect(page.getByText("Ziggy Stardust", { exact: false })).toBeVisible()
+    const beatlesLabel = page.locator('label').filter({ hasText: /^The Beatles$/ })
+    await beatlesLabel.click()
+    await expect(page).toHaveURL(/artist=The/)
+    await expect(page.getByText("Abbey Road", { exact: false })).toBeVisible()
   })
 
   test("empty state shows when no products match", async ({ page }) => {
@@ -78,10 +78,10 @@ test.describe("Vinyl Search & Filtering", () => {
     await maxPriceInput.fill("25")
     await maxPriceInput.blur()
     await expect(page).toHaveURL(/maxPrice=25/)
-    // Blue by Joni Mitchell at £24.99 should be visible
-    await expect(page.getByText("Blue", { exact: true })).toBeVisible()
-    // Blonde at £44.99 should not be visible
-    await expect(page.getByText("Blonde")).not.toBeVisible()
+    // 21 by Adele at £24.99 should be visible
+    await expect(page.getByText("Adele").first()).toBeVisible()
+    // Thriller at £34.99 should not be visible
+    await expect(page.getByText("Thriller")).not.toBeVisible()
   })
 
   test("has correct SEO metadata", async ({ page }) => {

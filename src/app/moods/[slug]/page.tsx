@@ -37,14 +37,20 @@ const getPairingsForMood = cache(async (moodId: string) => {
     .select({
       id: mood_pairings.id,
       description: mood_pairings.description,
+      coffee_id: coffee_products.id,
       coffee_name: coffee_products.name,
       coffee_slug: coffee_products.slug,
       coffee_origin: coffee_products.origin,
       coffee_price: coffee_products.price,
+      coffee_stock_level: coffee_products.stock_level,
+      coffee_image_url: coffee_products.image_url,
+      vinyl_id: vinyl_records.id,
       vinyl_title: vinyl_records.title,
       vinyl_slug: vinyl_records.slug,
       vinyl_artist: vinyl_records.artist,
       vinyl_price: vinyl_records.price,
+      vinyl_stock_level: vinyl_records.stock_level,
+      vinyl_image_url: vinyl_records.image_url,
     })
     .from(mood_pairings)
     .innerJoin(coffee_products, eq(mood_pairings.coffee_id, coffee_products.id))
@@ -91,16 +97,22 @@ export default async function MoodDetailPage({
     id: row.id,
     description: row.description,
     coffee: {
+      id: row.coffee_id,
       name: row.coffee_name,
       slug: row.coffee_slug,
       origin: row.coffee_origin,
       price: row.coffee_price,
+      stockLevel: row.coffee_stock_level,
+      imageUrl: row.coffee_image_url,
     },
     vinyl: {
+      id: row.vinyl_id,
       title: row.vinyl_title,
       slug: row.vinyl_slug,
       artist: row.vinyl_artist,
       price: row.vinyl_price,
+      stockLevel: row.vinyl_stock_level,
+      imageUrl: row.vinyl_image_url,
     },
   }))
 
