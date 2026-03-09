@@ -67,9 +67,7 @@ export default function CheckoutPage() {
         router.push(`/checkout/confirmation?order=${result.data.orderNumber}`)
       } else {
         setIsProcessing(false)
-        if (result.error.code === "OUT_OF_STOCK") {
-          setError(result.error.message)
-        } else if (result.error.code === "PAYMENT_FAILED") {
+        if (result.error.message) {
           setError(result.error.message)
         } else {
           setError("Something went wrong. Please try again.")
