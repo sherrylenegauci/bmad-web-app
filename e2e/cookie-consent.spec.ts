@@ -43,7 +43,7 @@ test.describe("Cookie Consent Banner", () => {
 test.describe("Privacy Policy Page", () => {
   test("displays privacy policy content", async ({ page }) => {
     await page.goto("/privacy")
-    await expect(page.getByText("Privacy Policy")).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Privacy Policy" })).toBeVisible()
     await expect(page.getByText(/who we are/i)).toBeVisible()
     await expect(page.getByText(/data we collect/i)).toBeVisible()
     await expect(page.getByText(/your rights/i)).toBeVisible()

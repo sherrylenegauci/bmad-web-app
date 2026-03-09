@@ -79,3 +79,6 @@ development_status:
   6-1-cookie-consent-privacy-policy: done
   6-2-account-deletion: done
   epic-6-retrospective: done
+
+  # Infrastructure / DevOps tasks
+  infra-environment-config: done
