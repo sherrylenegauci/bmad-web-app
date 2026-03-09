@@ -86,7 +86,7 @@ development_status:
   epic-7: in-progress
   7-1-test-coverage-infrastructure-ci-gate: done
   7-2-test-coverage-gap-remediation: done
-  7-3-performance-testing-lighthouse-ci: backlog
+  7-3-performance-testing-lighthouse-ci: in-progress
   7-4-security-testing-vulnerability-scanning: backlog
-  7-5-accessibility-testing-compliance: backlog
+  7-5-accessibility-testing-compliance: in-progress
   epic-7-retrospective: optional
