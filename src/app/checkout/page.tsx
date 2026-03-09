@@ -71,6 +71,8 @@ export default function CheckoutPage() {
           setError(result.error.message)
         } else if (result.error.code === "PAYMENT_FAILED") {
           setError(result.error.message)
+        } else if (result.error.code === "VALIDATION_ERROR") {
+          setError(result.error.message)
         } else {
           setError("Something went wrong. Please try again.")
         }
