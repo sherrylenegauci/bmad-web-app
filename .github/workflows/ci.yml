@@ -82,6 +82,10 @@ jobs:
       - run: npm run seed
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - name: Prepare standalone server
+        run: |
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
       - run: npm run test:e2e
 
   lighthouse:
@@ -114,6 +118,10 @@ jobs:
       - run: npm run db:migrate
       - run: npm run seed
       - run: npm run build
+      - name: Prepare standalone server
+        run: |
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
       - run: sudo apt-get install -y libgbm1 || true
       - name: Run Lighthouse CI
         run: |

@@ -21,7 +21,7 @@ export default defineConfig({
   ],
   webServer: {
     command: process.env.CI
-      ? "npm run start"
+      ? "node .next/standalone/server.js"
       : `PORT=${process.env.TEST_PORT || "3000"} npm run dev`,
     url: `http://localhost:${process.env.TEST_PORT || "3000"}`,
     reuseExistingServer: !process.env.CI,
