@@ -47,11 +47,11 @@ export default function Home() {
       </Suspense>
 
       {/* Subscription promo */}
-      <section className="w-full pb-16">
+      <section aria-labelledby="subscription-promo-heading" className="w-full pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl bg-foreground/5 ring-1 ring-foreground/10">
             <div className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12">
-              <h2 className="font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 id="subscription-promo-heading" className="font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
                 Never Run Out of Your Morning Ritual
               </h2>
               <p className="max-w-lg text-muted-foreground">

@@ -3,13 +3,7 @@ import { getCurrentUser } from "@/lib/auth/session"
 import { LogoutButton } from "@/components/auth/logout-button"
 import { MobileNav } from "./MobileNav"
 import { CartBadge } from "./CartBadge"
-
-const navLinks = [
-  { href: "/products/coffee", label: "Coffee" },
-  { href: "/products/vinyl", label: "Vinyl" },
-  { href: "/moods", label: "Moods" },
-  { href: "/account/subscriptions", label: "Subscribe" },
-]
+import { navLinks } from "./nav-links"
 
 export async function Header() {
   const user = await getCurrentUser()
