@@ -1,7 +1,7 @@
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: "npm start",
+      startServerCommand: "node .next/standalone/server.js",
       startServerReadyPattern: "Ready",
       url: [
         "http://localhost:3000",
