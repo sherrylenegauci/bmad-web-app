@@ -237,14 +237,14 @@ async function seed() {
         slug: "slow-morning",
         description:
           "Ease into the day with gentle warmth. No rush, just the quiet pleasure of flavour and sound.",
-        colour: "#E8A849",
+        colour: "#9D6D26",
       },
       {
         name: "Creative Focus",
         slug: "creative-focus",
         description:
           "Sharpen the senses and let ideas flow. Bold flavours and inspiring sounds to fuel the creative process.",
-        colour: "#C75D3A",
+        colour: "#C5512B",
       },
       {
         name: "Evening Wind Down",
@@ -258,14 +258,14 @@ async function seed() {
         slug: "rainy-sunday",
         description:
           "Wrap yourself in comfort. Earthy flavours and soulful music for days spent watching rain and dreaming.",
-        colour: "#A68B6B",
+        colour: "#8B7254",
       },
       {
         name: "Weekend Energy",
         slug: "weekend-energy",
         description:
           "Bright, vibrant, alive. Bold coffees and upbeat records for weekends that refuse to sit still.",
-        colour: "#E07452",
+        colour: "#BC5838",
       },
     ];
     await tx.insert(moods).values(moodValues);
