@@ -89,6 +89,23 @@ export default async function AccountPage() {
         </CardContent>
       </Card>
 
+      <Card className="shadow-[var(--shadow-elevated)]">
+        <CardHeader className="space-y-1.5">
+          <CardTitle className="text-xl tracking-tight">Privacy Settings</CardTitle>
+          <CardDescription className="font-body text-sm">
+            Manage your data rights and account deletion
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link
+            href="/account/privacy"
+            className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Privacy Settings
+          </Link>
+        </CardContent>
+      </Card>
+
       <p className="font-body text-xs text-muted-foreground">
         Member since {createdAt}
       </p>

@@ -1,7 +1,7 @@
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 
-type RateLimitScope = "login" | "register" | "password_reset"
+type RateLimitScope = "login" | "register" | "password_reset" | "account_delete"
 
 const ratelimitByScope = new Map<RateLimitScope, Ratelimit>()
 
