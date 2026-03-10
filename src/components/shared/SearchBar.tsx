@@ -8,19 +8,30 @@ interface SearchBarProps {
   placeholder?: string
 }
 
-function SearchBarInner({ placeholder = "Search products...", initialQuery }: SearchBarProps & { initialQuery: string }) {
+function SearchBarInner({ placeholder = "Search products..." }: SearchBarProps) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const [value, setValue] = useState(initialQuery)
+  const query = searchParams.get("q") || ""
+  const [value, setValue] = useState(query)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const [isPending, startTransition] = useTransition()
+  // Track whether the user is actively typing to avoid overwriting input
+  const isTypingRef = useRef(false)
+
+  // Sync value from URL when it changes externally (back/forward navigation)
+  useEffect(() => {
+    if (!isTypingRef.current) {
+      setValue(query)
+    }
+  }, [query])
 
   const updateUrl = useCallback(
-    (query: string) => {
+    (q: string) => {
       const params = new URLSearchParams(searchParams.toString())
-      if (query.trim()) {
-        params.set("q", query.trim())
+      if (q.trim()) {
+        params.set("q", q.trim())
       } else {
         params.delete("q")
       }
@@ -35,22 +46,26 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value
     setValue(newValue)
+    isTypingRef.current = true
 
     if (timerRef.current) {
       clearTimeout(timerRef.current)
     }
 
     timerRef.current = setTimeout(() => {
+      isTypingRef.current = false
       updateUrl(newValue)
     }, 300)
   }
 
   const handleClear = () => {
     setValue("")
+    isTypingRef.current = false
     if (timerRef.current) {
       clearTimeout(timerRef.current)
     }
     updateUrl("")
+    inputRef.current?.focus()
   }
 
   useEffect(() => {
@@ -75,6 +90,7 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
         />
       )}
       <input
+        ref={inputRef}
         type="search"
         value={value}
         onChange={handleChange}
@@ -97,9 +113,5 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
 }
 
 export function SearchBar({ placeholder }: SearchBarProps) {
-  const searchParams = useSearchParams()
-  const query = searchParams.get("q") || ""
-
-  // Key forces remount when URL query changes (e.g. back/forward navigation)
-  return <SearchBarInner key={query} placeholder={placeholder} initialQuery={query} />
+  return <SearchBarInner placeholder={placeholder} />
 }
