@@ -14,8 +14,7 @@ vi.mock("@/stores/cart-store", () => ({
 }))
 
 vi.mock("@/stores/toast-store", () => ({
-  useToastStore: (selector: (s: Record<string, unknown>) => unknown) =>
-    selector({ showToast: mockShowToast }),
+  showToast: (...args: unknown[]) => mockShowToast(...args),
 }))
 
 const coffee = {
@@ -57,11 +56,11 @@ describe("AddPairingToCartButton", () => {
       expect(mockAddItem).toHaveBeenCalledWith(expect.objectContaining({ productId: "vinyl-1", productType: "vinyl" }))
     })
 
-    it("shows toast with both product names", async () => {
+    it("shows success toast with both product names", async () => {
       const user = userEvent.setup()
       render(<AddPairingToCartButton coffee={coffee} vinyl={vinyl} />)
       await user.click(screen.getByRole("button"))
-      expect(mockShowToast).toHaveBeenCalledWith("Pairing added to cart: Colombian Supremo + Thriller")
+      expect(mockShowToast).toHaveBeenCalledWith("Pairing added to cart: Colombian Supremo + Thriller", "success")
     })
 
     it("shows success state after click", async () => {

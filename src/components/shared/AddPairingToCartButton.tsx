@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react"
 import { ShoppingCart, Check } from "lucide-react"
 import { useCartStore } from "@/stores/cart-store"
-import { useToastStore } from "@/stores/toast-store"
+import { showToast } from "@/stores/toast-store"
 
 interface PairingProduct {
   productId: string
@@ -22,7 +22,6 @@ interface AddPairingToCartButtonProps {
 export function AddPairingToCartButton({ coffee, vinyl }: AddPairingToCartButtonProps) {
   const [state, setState] = useState<"default" | "success">("default")
   const addItem = useCartStore((s) => s.addItem)
-  const showToast = useToastStore((s) => s.showToast)
 
   const coffeeInStock = coffee.stockLevel > 0
   const vinylInStock = vinyl.stockLevel > 0
@@ -33,18 +32,18 @@ export function AddPairingToCartButton({ coffee, vinyl }: AddPairingToCartButton
     addItem({ productId: coffee.productId, productType: coffee.productType, productName: coffee.productName, quantity: 1, unitPrice: coffee.unitPrice, slug: coffee.slug })
     addItem({ productId: vinyl.productId, productType: vinyl.productType, productName: vinyl.productName, quantity: 1, unitPrice: vinyl.unitPrice, slug: vinyl.slug })
     setState("success")
-    showToast(`Pairing added to cart: ${coffee.productName} + ${vinyl.productName}`)
+    showToast(`Pairing added to cart: ${coffee.productName} + ${vinyl.productName}`, "success")
     setTimeout(() => setState("default"), 1500)
-  }, [addItem, showToast, coffee, vinyl])
+  }, [addItem, coffee, vinyl])
 
   const availableItem = coffeeInStock ? coffee : vinyl
 
   const handleAddSingle = useCallback(() => {
     addItem({ productId: availableItem.productId, productType: availableItem.productType, productName: availableItem.productName, quantity: 1, unitPrice: availableItem.unitPrice, slug: availableItem.slug })
     setState("success")
-    showToast(`${availableItem.productName} added to cart`)
+    showToast(`${availableItem.productName} added to cart`, "success")
     setTimeout(() => setState("default"), 1500)
-  }, [addItem, showToast, availableItem])
+  }, [addItem, availableItem])
 
   if (bothOutOfStock) {
     return (

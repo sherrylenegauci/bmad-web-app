@@ -2,18 +2,17 @@
 
 import { useEffect } from "react"
 import { useSearchParams } from "next/navigation"
-import { useToastStore } from "@/stores/toast-store"
+import { showToast } from "@/stores/toast-store"
 
 export function AccountDeletedToast() {
   const searchParams = useSearchParams()
-  const showToast = useToastStore((s) => s.showToast)
 
   useEffect(() => {
     if (searchParams.get("deleted") === "1") {
-      showToast("Your account has been permanently deleted.")
+      showToast("Your account has been permanently deleted.", "success")
       window.history.replaceState({}, "", "/")
     }
-  }, [searchParams, showToast])
+  }, [searchParams])
 
   return null
 }

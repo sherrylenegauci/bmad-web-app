@@ -6,6 +6,7 @@ import { subscribe } from "@/app/actions/subscriptions"
 import { formatPenceToPounds } from "@/lib/utils/currency"
 import { Button } from "@/components/ui/button"
 import { Check } from "lucide-react"
+import { showToast } from "@/stores/toast-store"
 
 interface SubscriptionPlanSelectorProps {
   hasActiveSubscription: boolean
@@ -26,8 +27,10 @@ export function SubscriptionPlanSelector({ hasActiveSubscription, currentPlan }:
       const result = await subscribe({ plan: selectedPlan })
       if (result.success) {
         setSuccess({ plan: result.data.plan, nextDelivery: result.data.nextDelivery })
+        showToast("Subscription activated", "success")
       } else {
         setError(result.error.message)
+        showToast(result.error.message, "error")
       }
     })
   }

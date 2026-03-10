@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
+import { showToast } from "@/stores/toast-store"
 
 interface ProfileFormProps {
   user: { name: string; email: string }
@@ -45,12 +46,15 @@ export function ProfileForm({ user }: ProfileFormProps) {
       const result = await updateProfile(data)
       if (result.success) {
         setSuccessMessage("Profile updated successfully.")
+        showToast("Profile updated", "success")
         router.refresh()
       } else {
         setServerError(result.error.message)
+        showToast(result.error.message, "error")
       }
     } catch {
       setServerError("Something went wrong. Please try again.")
+      showToast("Something went wrong. Please try again.", "error")
     } finally {
       setIsSubmitting(false)
     }

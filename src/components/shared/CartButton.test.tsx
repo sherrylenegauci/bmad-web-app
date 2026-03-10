@@ -3,7 +3,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 import { render, screen, fireEvent } from "@testing-library/react"
 import { CartButton } from "./CartButton"
 import { useCartStore } from "@/stores/cart-store"
-import { useToastStore } from "@/stores/toast-store"
 
 // Mock lucide-react icons
 vi.mock("lucide-react", () => ({
@@ -13,6 +12,11 @@ vi.mock("lucide-react", () => ({
   Check: ({ children, ...props }: Record<string, unknown>) => (
     <svg data-testid="check-icon" {...props}>{children as React.ReactNode}</svg>
   ),
+}))
+
+const mockShowToast = vi.fn()
+vi.mock("@/stores/toast-store", () => ({
+  showToast: (...args: unknown[]) => mockShowToast(...args),
 }))
 
 const defaultProps = {
@@ -27,7 +31,7 @@ const defaultProps = {
 describe("CartButton", () => {
   beforeEach(() => {
     useCartStore.setState({ items: [] })
-    useToastStore.setState({ message: null, onUndo: null })
+    vi.clearAllMocks()
   })
 
   it("renders Add to Cart button when in stock", () => {
@@ -53,10 +57,16 @@ describe("CartButton", () => {
     expect(items[0].quantity).toBe(1)
   })
 
-  it("shows toast notification on add", () => {
+  it("shows success toast with undo action on add", () => {
     render(<CartButton {...defaultProps} />)
     fireEvent.click(screen.getByRole("button"))
-    expect(useToastStore.getState().message).toBe("Ethiopian Yirgacheffe added to cart")
+    expect(mockShowToast).toHaveBeenCalledWith(
+      "Ethiopian Yirgacheffe added to cart",
+      "success",
+      expect.objectContaining({
+        action: expect.objectContaining({ label: "Undo" }),
+      })
+    )
   })
 
   it("does not add to cart when out of stock", () => {
