@@ -8,24 +8,14 @@ interface SearchBarProps {
   placeholder?: string
 }
 
-function SearchBarInner({ placeholder = "Search products..." }: SearchBarProps) {
+function SearchBarInner({ placeholder = "Search products...", initialQuery }: SearchBarProps & { initialQuery: string }) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const query = searchParams.get("q") || ""
-  const [value, setValue] = useState(query)
+  const [value, setValue] = useState(initialQuery)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [isPending, startTransition] = useTransition()
-  // Track whether the user is actively typing to avoid overwriting input
-  const isTypingRef = useRef(false)
-
-  // Sync value from URL when it changes externally (back/forward navigation)
-  useEffect(() => {
-    if (!isTypingRef.current) {
-      setValue(query)
-    }
-  }, [query])
 
   const updateUrl = useCallback(
     (q: string) => {
@@ -46,21 +36,18 @@ function SearchBarInner({ placeholder = "Search products..." }: SearchBarProps) 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value
     setValue(newValue)
-    isTypingRef.current = true
 
     if (timerRef.current) {
       clearTimeout(timerRef.current)
     }
 
     timerRef.current = setTimeout(() => {
-      isTypingRef.current = false
       updateUrl(newValue)
     }, 300)
   }
 
   const handleClear = () => {
     setValue("")
-    isTypingRef.current = false
     if (timerRef.current) {
       clearTimeout(timerRef.current)
     }
@@ -113,5 +100,11 @@ function SearchBarInner({ placeholder = "Search products..." }: SearchBarProps) 
 }
 
 export function SearchBar({ placeholder }: SearchBarProps) {
-  return <SearchBarInner placeholder={placeholder} />
+  const searchParams = useSearchParams()
+  const query = searchParams.get("q") || ""
+
+  // Key on query so back/forward navigation resets the input value.
+  // Focus is preserved during typing because useTransition keeps the
+  // old UI mounted until the navigation completes.
+  return <SearchBarInner key={query} placeholder={placeholder} initialQuery={query} />
 }
