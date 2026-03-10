@@ -1,4 +1,5 @@
 import NextAuth from "next-auth"
+import { CredentialsSignin } from "next-auth"
 import Credentials from "next-auth/providers/credentials"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema/users"
@@ -45,6 +46,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
   session: { strategy: "jwt", maxAge: 30 * 60 },
   jwt: { maxAge: 30 * 60 },
+  logger: {
+    error(error) {
+      // Suppress expected CredentialsSignin errors (invalid login attempts)
+      if (error instanceof CredentialsSignin) return
+      console.error(error)
+    },
+  },
   pages: {
     signIn: "/login",
     newUser: "/register",

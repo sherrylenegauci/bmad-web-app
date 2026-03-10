@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test"
+import { STORAGE_STATE } from "../playwright.config"
 
 test.describe("Subscriptions", () => {
   test.describe("unauthenticated user", () => {
@@ -6,38 +7,42 @@ test.describe("Subscriptions", () => {
       await page.goto("/account/subscriptions")
       await expect(page).toHaveURL(/\/login/)
     })
+
+    test("account page redirects to login", async ({ page }) => {
+      await page.goto("/account")
+      await expect(page).toHaveURL(/\/login/)
+    })
   })
 
   test.describe("authenticated user", () => {
-    // These tests require a logged-in session.
-    // Skipped until auth fixture is available (same pattern as order-history.spec.ts).
+    test.use({ storageState: STORAGE_STATE })
 
-    test.skip("shows subscription plans page", async ({ page }) => {
+    test("shows subscription plans page", async ({ page }) => {
       await page.goto("/account/subscriptions")
       await expect(page.locator("h1")).toHaveText("Coffee Subscriptions")
     })
 
-    test.skip("displays three subscription plans", async ({ page }) => {
+    test("displays three subscription plans", async ({ page }) => {
       await page.goto("/account/subscriptions")
       await expect(page.getByText("Explorer")).toBeVisible()
       await expect(page.getByText("Enthusiast")).toBeVisible()
       await expect(page.getByText("Connoisseur")).toBeVisible()
     })
 
-    test.skip("plan cards show prices in GBP", async ({ page }) => {
+    test("plan cards show prices in GBP", async ({ page }) => {
       await page.goto("/account/subscriptions")
       await expect(page.getByText("£9.99")).toBeVisible()
       await expect(page.getByText("£17.99")).toBeVisible()
       await expect(page.getByText("£29.99")).toBeVisible()
     })
 
-    test.skip("subscribe button disabled without plan selection", async ({ page }) => {
+    test("subscribe button disabled without plan selection", async ({ page }) => {
       await page.goto("/account/subscriptions")
       const button = page.getByRole("button", { name: /subscribe now/i })
       await expect(button).toBeDisabled()
     })
 
-    test.skip("can select a plan via keyboard", async ({ page }) => {
+    test("can select a plan via keyboard", async ({ page }) => {
       await page.goto("/account/subscriptions")
       const explorerCard = page.getByRole("radio", { name: /explorer/i })
       await explorerCard.focus()
@@ -45,8 +50,8 @@ test.describe("Subscriptions", () => {
       await expect(explorerCard).toHaveAttribute("aria-checked", "true")
     })
 
+    // These tests need a user with an active subscription (seed data fixture)
     test.skip("shows management view for subscribed user", async ({ page }) => {
-      // Requires a user with an active subscription
       await page.goto("/account/subscriptions")
       await expect(page.getByText("Your Subscription")).toBeVisible()
     })
@@ -68,12 +73,5 @@ test.describe("Subscriptions", () => {
       await page.getByRole("button", { name: /cancel subscription/i }).click()
       await expect(page.getByText("Are you sure?")).toBeVisible()
     })
-  })
-
-  test("account page has subscription link", async ({ page }) => {
-    // This test works without auth — just checks the page loads
-    // Account page will redirect to login, which is correct behavior
-    await page.goto("/account")
-    await expect(page).toHaveURL(/\/login/)
   })
 })
