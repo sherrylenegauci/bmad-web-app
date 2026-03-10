@@ -11,15 +11,14 @@ test.describe("Password Reset Request Page", () => {
     await expect(page.getByRole("button", { name: /send reset link/i })).toBeVisible()
   })
 
-  test("shows validation error for empty email on blur", async ({ page }) => {
-    await page.getByLabel("Email").focus()
-    await page.getByLabel("Email").blur()
+  test("shows validation error for empty email on submit", async ({ page }) => {
+    await page.getByRole("button", { name: /send reset link/i }).click()
     await expect(page.getByText("Please enter a valid email address")).toBeVisible()
   })
 
   test("shows validation error for invalid email format", async ({ page }) => {
     await page.getByLabel("Email").fill("not-an-email")
-    await page.getByLabel("Email").blur()
+    await page.getByRole("button", { name: /send reset link/i }).click()
     await expect(page.getByText("Please enter a valid email address")).toBeVisible()
   })
 
@@ -39,8 +38,7 @@ test.describe("Password Reset Request Page", () => {
   })
 
   test("form fields have proper aria attributes on validation error", async ({ page }) => {
-    await page.getByLabel("Email").focus()
-    await page.getByLabel("Email").blur()
+    await page.getByRole("button", { name: /send reset link/i }).click()
 
     await expect(page.getByLabel("Email")).toHaveAttribute("aria-invalid", "true")
     await expect(page.getByLabel("Email")).toHaveAttribute("aria-describedby", "email-error")
