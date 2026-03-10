@@ -72,7 +72,7 @@ test.describe("Account Privacy & Deletion", () => {
 
     test("shows delete account section", async ({ page }) => {
       await page.goto("/account/privacy")
-      await expect(page.getByText(/delete account/i)).toBeVisible()
+      await expect(page.getByRole("heading", { name: /delete account/i })).toBeVisible()
     })
 
     test("requires DELETE confirmation to enable delete button", async ({ page }) => {
