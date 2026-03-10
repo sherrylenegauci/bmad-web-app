@@ -4,12 +4,12 @@ import { moods, mood_pairings } from "@/lib/db/schema/moods"
 import { coffee_products, vinyl_records } from "@/lib/db/schema/products"
 import { eq, asc } from "drizzle-orm"
 import { notFound } from "next/navigation"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
 import { darkenColour, contrastTextColour } from "@/lib/utils"
 import type { Metadata } from "next"
 import { MoodTabBar } from "@/components/shared/MoodTabBar"
 import { PairingCard } from "@/components/shared/PairingCard"
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs"
+import { BreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd"
 
 export const dynamic = "force-dynamic"
 
@@ -130,13 +130,16 @@ export default async function MoodDetailPage({
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link
-          href="/moods"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to Moods
-        </Link>
+        <Breadcrumbs items={[
+          { label: "Home", href: "/" },
+          { label: "Moods", href: "/moods" },
+          { label: mood.name },
+        ]} />
+        <BreadcrumbJsonLd items={[
+          { label: "Home", href: "/" },
+          { label: "Moods", href: "/moods" },
+          { label: mood.name },
+        ]} />
 
         <h1 className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight">
           {mood.name}
