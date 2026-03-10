@@ -128,7 +128,7 @@ jobs:
           npx lhci collect
           npx lhci upload
           npx lhci assert
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-report
