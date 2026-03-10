@@ -10,6 +10,7 @@ import { BreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd"
 import { LiveStockIndicator } from "@/components/shared/LiveStockIndicator"
 import { CartButton } from "@/components/shared/CartButton"
 import { PairingSuggestionsSection } from "@/components/shared/PairingSuggestionsSection"
+import { BLUR_DATA_URL } from "@/lib/constants"
 import type { Metadata } from "next"
 
 export const dynamic = "force-dynamic"
@@ -75,6 +76,8 @@ export default async function VinylDetailPage({
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
                 priority
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
               />
             </div>
           ) : (

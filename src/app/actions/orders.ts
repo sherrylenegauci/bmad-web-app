@@ -92,47 +92,62 @@ export async function createOrder(input: unknown) {
     .join(", ")
 
   // Create order and order items, decrement stock
-  const [newOrder] = await db
-    .insert(orders)
-    .values({
-      order_number: orderNumber,
-      user_id: user?.id ?? null,
-      guest_email: user ? null : details.email,
-      status: "pending",
-      total,
-      shipping_address: shippingAddress,
-    })
-    .returning({ id: orders.id, order_number: orders.order_number })
+  try {
+    const [newOrder] = await db
+      .insert(orders)
+      .values({
+        order_number: orderNumber,
+        user_id: user?.id ?? null,
+        guest_email: user ? null : details.email,
+        status: "pending",
+        total,
+        shipping_address: shippingAddress,
+      })
+      .returning({ id: orders.id, order_number: orders.order_number })
 
-  // Insert order items
-  await db.insert(order_items).values(
-    items.map((item) => ({
-      order_id: newOrder.id,
-      product_type: item.productType as "coffee" | "vinyl",
-      product_id: item.productId,
-      product_name: item.productName,
-      quantity: item.quantity,
-      unit_price: item.unitPrice,
-    }))
-  )
+    // Insert order items
+    await db.insert(order_items).values(
+      items.map((item) => ({
+        order_id: newOrder.id,
+        product_type: item.productType as "coffee" | "vinyl",
+        product_id: item.productId,
+        product_name: item.productName,
+        quantity: item.quantity,
+        unit_price: item.unitPrice,
+      }))
+    )
 
-  // Decrement stock
-  await decrementStock(
-    items.map((item) => ({
-      productId: item.productId,
-      productType: item.productType,
-      productName: item.productName,
-      quantity: item.quantity,
-    }))
-  )
+    // Decrement stock
+    await decrementStock(
+      items.map((item) => ({
+        productId: item.productId,
+        productType: item.productType,
+        productName: item.productName,
+        quantity: item.quantity,
+      }))
+    )
 
-  revalidatePath("/")
+    revalidatePath("/")
 
-  return {
-    success: true as const,
-    data: {
-      orderId: newOrder.id,
-      orderNumber: newOrder.order_number,
-    },
+    return {
+      success: true as const,
+      data: {
+        orderId: newOrder.id,
+        orderNumber: newOrder.order_number,
+      },
+    }
+  } catch (err) {
+    console.error("Order creation failed:", err)
+    const message =
+      err instanceof Error && err.message.includes("does not exist")
+        ? "Order system is being updated. Please run database migrations and try again."
+        : "Failed to create your order. Please try again."
+    return {
+      success: false as const,
+      error: {
+        code: "ORDER_CREATION_FAILED",
+        message,
+      },
+    }
   }
 }

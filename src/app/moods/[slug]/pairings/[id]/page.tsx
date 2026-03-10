@@ -7,6 +7,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
 import { darkenColour } from "@/lib/utils"
+import { BLUR_DATA_URL } from "@/lib/constants"
 import type { Metadata } from "next"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs"
@@ -143,6 +144,8 @@ export default async function PairingDetailPage({
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
                 />
               </div>
             ) : (
@@ -190,6 +193,8 @@ export default async function PairingDetailPage({
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
                 />
               </div>
             ) : (

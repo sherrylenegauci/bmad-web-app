@@ -3,6 +3,7 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { StockIndicator } from "@/components/shared/StockIndicator"
+import { BLUR_DATA_URL } from "@/lib/constants"
 
 interface ProductCardProps {
   product: {
@@ -25,7 +26,7 @@ export function ProductCard({ product, type, attributes, className }: ProductCar
     <Link
       href={href}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10 transition-shadow hover:shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "group flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10 transition-all duration-200 hover:scale-[1.02] hover:shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >
@@ -38,6 +39,8 @@ export function ProductCard({ product, type, attributes, className }: ProductCar
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition-transform group-hover:scale-105"
             loading="lazy"
+            placeholder="blur"
+            blurDataURL={BLUR_DATA_URL}
           />
         </div>
       ) : (

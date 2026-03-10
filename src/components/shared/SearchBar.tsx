@@ -1,8 +1,8 @@
 "use client"
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Search, X } from "lucide-react"
+import { useCallback, useEffect, useRef, useState, useTransition } from "react"
+import { Search, X, Loader2 } from "lucide-react"
 
 interface SearchBarProps {
   placeholder?: string
@@ -14,17 +14,21 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
   const searchParams = useSearchParams()
   const [value, setValue] = useState(initialQuery)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [isPending, startTransition] = useTransition()
 
   const updateUrl = useCallback(
-    (query: string) => {
+    (q: string) => {
       const params = new URLSearchParams(searchParams.toString())
-      if (query.trim()) {
-        params.set("q", query.trim())
+      if (q.trim()) {
+        params.set("q", q.trim())
       } else {
         params.delete("q")
       }
       params.delete("page")
-      router.push(`${pathname}?${params.toString()}`)
+      startTransition(() => {
+        router.push(`${pathname}?${params.toString()}`)
+      })
     },
     [router, pathname, searchParams]
   )
@@ -48,6 +52,7 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
       clearTimeout(timerRef.current)
     }
     updateUrl("")
+    inputRef.current?.focus()
   }
 
   useEffect(() => {
@@ -60,17 +65,25 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
 
   return (
     <div role="search" aria-label="Search products" className="relative w-full">
-      <Search
-        className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-        aria-hidden="true"
-      />
+      {isPending ? (
+        <Loader2
+          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground"
+          aria-hidden="true"
+        />
+      ) : (
+        <Search
+          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
+      )}
       <input
+        ref={inputRef}
         type="search"
         value={value}
         onChange={handleChange}
         placeholder={placeholder}
         aria-label="Search"
-        className="w-full rounded-lg border border-input bg-background py-2 pl-10 pr-10 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="w-full rounded-lg border border-input bg-background py-2 pl-10 pr-10 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
       />
       {value && (
         <button
@@ -90,6 +103,8 @@ export function SearchBar({ placeholder }: SearchBarProps) {
   const searchParams = useSearchParams()
   const query = searchParams.get("q") || ""
 
-  // Key forces remount when URL query changes (e.g. back/forward navigation)
+  // Key on query so back/forward navigation resets the input value.
+  // Focus is preserved during typing because useTransition keeps the
+  // old UI mounted until the navigation completes.
   return <SearchBarInner key={query} placeholder={placeholder} initialQuery={query} />
 }

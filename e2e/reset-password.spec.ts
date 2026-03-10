@@ -64,14 +64,14 @@ test.describe("Password Reset Confirm Page", () => {
   test("shows validation error for weak password", async ({ page }) => {
     await page.goto("/reset-password/confirm?token=test-token")
     await page.getByLabel("New password").fill("weak")
-    await page.getByLabel("New password").blur()
+    await page.getByRole("button", { name: /reset password/i }).click()
     await expect(page.getByText(/password must be at least 8 characters/i)).toBeVisible()
   })
 
   test("shows validation error for password without uppercase", async ({ page }) => {
     await page.goto("/reset-password/confirm?token=test-token")
     await page.getByLabel("New password").fill("password1")
-    await page.getByLabel("New password").blur()
+    await page.getByRole("button", { name: /reset password/i }).click()
     await expect(page.getByText(/uppercase/i)).toBeVisible()
   })
 
@@ -84,8 +84,8 @@ test.describe("Password Reset Confirm Page", () => {
 
   test("password field has proper aria attributes on validation error", async ({ page }) => {
     await page.goto("/reset-password/confirm?token=test-token")
-    await page.getByLabel("New password").focus()
-    await page.getByLabel("New password").blur()
+    await page.getByLabel("New password").click()
+    await page.getByRole("button", { name: /reset password/i }).click()
 
     await expect(page.getByLabel("New password")).toHaveAttribute("aria-invalid", "true")
     await expect(page.getByLabel("New password")).toHaveAttribute("aria-describedby", "password-error")
