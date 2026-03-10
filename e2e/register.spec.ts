@@ -14,30 +14,29 @@ test.describe("Registration Page", () => {
   });
 
   test("shows validation errors for empty form submission", async ({ page }) => {
-    await page.getByLabel("Name").focus();
-    await page.getByLabel("Name").blur();
+    await page.getByLabel("Name").click();
+    await page.getByLabel("Email").click();
     await expect(page.getByText("Name is required")).toBeVisible();
 
-    await page.getByLabel("Email").focus();
-    await page.getByLabel("Email").blur();
+    await page.getByLabel("Password").click();
     await expect(page.getByText("Please enter a valid email address")).toBeVisible();
   });
 
   test("shows error for invalid email format", async ({ page }) => {
     await page.getByLabel("Email").fill("not-an-email");
-    await page.getByLabel("Email").blur();
+    await page.getByLabel("Password").click();
     await expect(page.getByText("Please enter a valid email address")).toBeVisible();
   });
 
   test("shows error for weak password", async ({ page }) => {
     await page.getByLabel("Password").fill("weak");
-    await page.getByLabel("Password").blur();
+    await page.getByLabel("Name").click();
     await expect(page.getByText(/password must be at least 8 characters/i)).toBeVisible();
   });
 
   test("shows error for password without uppercase", async ({ page }) => {
     await page.getByLabel("Password").fill("password1");
-    await page.getByLabel("Password").blur();
+    await page.getByLabel("Name").click();
     await expect(page.getByText(/uppercase/i)).toBeVisible();
   });
 
@@ -64,8 +63,8 @@ test.describe("Registration Page", () => {
   });
 
   test("form fields have proper aria attributes on validation error", async ({ page }) => {
-    await page.getByLabel("Name").focus();
-    await page.getByLabel("Name").blur();
+    await page.getByLabel("Name").click();
+    await page.getByLabel("Email").click();
 
     await expect(page.getByLabel("Name")).toHaveAttribute("aria-invalid", "true");
     await expect(page.getByLabel("Name")).toHaveAttribute("aria-describedby", "name-error");

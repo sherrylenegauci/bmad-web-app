@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test"
+import { STORAGE_STATE } from "../playwright.config"
 
 test.describe("Order History", () => {
   test.describe("unauthenticated user", () => {
@@ -14,26 +15,14 @@ test.describe("Order History", () => {
   })
 
   test.describe("authenticated user", () => {
-    // These tests require a logged-in session.
-    // In a real CI setup, you would use a storageState fixture or
-    // login programmatically before each test. For now, we document
-    // the expected flows as skipped tests that can be enabled once
-    // the auth fixture is available.
+    test.use({ storageState: STORAGE_STATE })
 
-    test.skip("shows order history page with orders list", async ({ page }) => {
+    test("shows order history page", async ({ page }) => {
       await page.goto("/account/orders")
       await expect(page.locator("h1")).toHaveText("Order History")
     })
 
-    test.skip("navigates from order list to order detail", async ({ page }) => {
-      await page.goto("/account/orders")
-      const firstOrder = page.locator("a[href^='/account/orders/']").first()
-      await firstOrder.click()
-      await expect(page.locator("h1")).toContainText("Order")
-      await expect(page.locator('nav[aria-label="Breadcrumb"]')).toBeVisible()
-    })
-
-    test.skip("shows empty state for user with no orders", async ({ page }) => {
+    test("shows empty state for user with no orders", async ({ page }) => {
       await page.goto("/account/orders")
       await expect(
         page.getByText("No orders yet. Your first perfect morning is waiting.")
@@ -43,30 +32,27 @@ test.describe("Order History", () => {
       await expect(ctaLink).toHaveAttribute("href", "/moods")
     })
 
+    // These tests need a user with existing orders (seed data fixture)
+    test.skip("navigates from order list to order detail", async ({ page }) => {
+      await page.goto("/account/orders")
+      const firstOrder = page.locator("a[href^='/account/orders/']").first()
+      await firstOrder.click()
+      await expect(page.locator("h1")).toContainText("Order")
+    })
+
     test.skip("order detail shows items and total", async ({ page }) => {
       await page.goto("/account/orders")
       const firstOrder = page.locator("a[href^='/account/orders/']").first()
       await firstOrder.click()
-
       await expect(page.locator("h2", { hasText: "Items" })).toBeVisible()
       await expect(page.getByText("Total")).toBeVisible()
-    })
-
-    test.skip("order detail shows breadcrumb navigation", async ({ page }) => {
-      await page.goto("/account/orders")
-      const firstOrder = page.locator("a[href^='/account/orders/']").first()
-      await firstOrder.click()
-
-      const breadcrumb = page.locator('nav[aria-label="Breadcrumb"]')
-      await expect(breadcrumb).toBeVisible()
-      await expect(breadcrumb.getByText("Home")).toBeVisible()
-      await expect(breadcrumb.getByText("Account")).toBeVisible()
-      await expect(breadcrumb.getByText("Orders")).toBeVisible()
     })
   })
 
   test.describe("account page integration", () => {
-    test.skip("account page has link to order history", async ({ page }) => {
+    test.use({ storageState: STORAGE_STATE })
+
+    test("account page has link to order history", async ({ page }) => {
       await page.goto("/account")
       const link = page.getByRole("link", { name: "View Order History" })
       await expect(link).toBeVisible()

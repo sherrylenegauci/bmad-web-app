@@ -13,20 +13,20 @@ test.describe("Login Page", () => {
   });
 
   test("shows validation error for empty email on blur", async ({ page }) => {
-    await page.getByLabel("Email").focus();
-    await page.getByLabel("Email").blur();
+    await page.getByLabel("Email").click();
+    await page.getByLabel("Password").click();
     await expect(page.getByText("Please enter a valid email address")).toBeVisible();
   });
 
   test("shows validation error for empty password on blur", async ({ page }) => {
-    await page.getByLabel("Password").focus();
-    await page.getByLabel("Password").blur();
+    await page.getByLabel("Password").click();
+    await page.getByLabel("Email").click();
     await expect(page.getByText("Password is required")).toBeVisible();
   });
 
   test("shows error for invalid email format", async ({ page }) => {
     await page.getByLabel("Email").fill("not-an-email");
-    await page.getByLabel("Email").blur();
+    await page.getByLabel("Password").click();
     await expect(page.getByText("Please enter a valid email address")).toBeVisible();
   });
 
@@ -55,8 +55,8 @@ test.describe("Login Page", () => {
   });
 
   test("form fields have proper aria attributes on validation error", async ({ page }) => {
-    await page.getByLabel("Email").focus();
-    await page.getByLabel("Email").blur();
+    await page.getByLabel("Email").click();
+    await page.getByLabel("Password").click();
 
     await expect(page.getByLabel("Email")).toHaveAttribute("aria-invalid", "true");
     await expect(page.getByLabel("Email")).toHaveAttribute("aria-describedby", "email-error");

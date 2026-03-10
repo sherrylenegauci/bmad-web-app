@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test"
+import { STORAGE_STATE } from "../playwright.config"
 
 test.describe("Cookie Consent Banner", () => {
   test.beforeEach(async ({ page }) => {
-    // Clear localStorage before each test
     await page.goto("/")
     await page.evaluate(() => localStorage.clear())
   })
@@ -19,7 +19,6 @@ test.describe("Cookie Consent Banner", () => {
     await page.getByRole("button", { name: /accept all/i }).click()
     await expect(page.getByRole("dialog", { name: /cookie consent/i })).not.toBeVisible()
 
-    // Reload and verify banner stays hidden
     await page.reload()
     await expect(page.getByRole("dialog", { name: /cookie consent/i })).not.toBeVisible()
   })
@@ -63,23 +62,26 @@ test.describe("Privacy Policy Page", () => {
 })
 
 test.describe("Account Privacy & Deletion", () => {
-  // Auth-dependent tests - skip pending auth fixture
-  test.skip("redirects unauthenticated users to login", async ({ page }) => {
+  test("redirects unauthenticated users to login", async ({ page }) => {
     await page.goto("/account/privacy")
     await expect(page).toHaveURL(/\/login/)
   })
 
-  test.skip("shows delete account section for logged-in users", async ({ page }) => {
-    await page.goto("/account/privacy")
-    await expect(page.getByText(/delete account/i)).toBeVisible()
-  })
+  test.describe("authenticated user", () => {
+    test.use({ storageState: STORAGE_STATE })
 
-  test.skip("requires DELETE confirmation to enable delete button", async ({ page }) => {
-    await page.goto("/account/privacy")
-    await page.getByRole("button", { name: /delete account/i }).click()
-    const confirmBtn = page.getByRole("button", { name: /permanently delete/i })
-    await expect(confirmBtn).toBeDisabled()
-    await page.getByLabel(/confirmation input/i).fill("DELETE")
-    await expect(confirmBtn).toBeEnabled()
+    test("shows delete account section", async ({ page }) => {
+      await page.goto("/account/privacy")
+      await expect(page.getByRole("heading", { name: /delete account/i })).toBeVisible()
+    })
+
+    test("requires DELETE confirmation to enable delete button", async ({ page }) => {
+      await page.goto("/account/privacy")
+      await page.getByRole("button", { name: /delete account/i }).click()
+      const confirmBtn = page.getByRole("button", { name: /permanently delete/i })
+      await expect(confirmBtn).toBeDisabled()
+      await page.getByLabel(/confirmation input/i).fill("DELETE")
+      await expect(confirmBtn).toBeEnabled()
+    })
   })
 })
