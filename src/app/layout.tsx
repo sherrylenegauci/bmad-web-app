@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, DM_Serif_Display } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Toast } from "@/components/shared/Toast";
+import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/shared/CookieConsent";
 import "./globals.css";
 
@@ -43,7 +43,7 @@ export default function RootLayout({
         <main className="min-h-[calc(100vh-4rem)]">{children}</main>
         <Footer />
         <CookieConsent />
-        <Toast />
+        <Toaster />
       </body>
     </html>
   );

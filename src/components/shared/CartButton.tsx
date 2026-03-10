@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react"
 import { ShoppingCart, Check } from "lucide-react"
 import { useCartStore } from "@/stores/cart-store"
-import { useToastStore } from "@/stores/toast-store"
+import { showToast } from "@/stores/toast-store"
 
 interface CartButtonProps {
   productId: string
@@ -25,7 +25,6 @@ export function CartButton({
   const [state, setState] = useState<"default" | "success">("default")
   const addItem = useCartStore((s) => s.addItem)
   const removeItem = useCartStore((s) => s.removeItem)
-  const showToast = useToastStore((s) => s.showToast)
 
   const isOutOfStock = stockLevel === 0
 
@@ -43,8 +42,11 @@ export function CartButton({
 
     setState("success")
 
-    showToast(`${productName} added to cart`, () => {
-      removeItem(productId)
+    showToast(`${productName} added to cart`, "success", {
+      action: {
+        label: "Undo",
+        onClick: () => removeItem(productId),
+      },
     })
 
     setTimeout(() => {
@@ -54,7 +56,6 @@ export function CartButton({
     isOutOfStock,
     addItem,
     removeItem,
-    showToast,
     productId,
     productType,
     productName,

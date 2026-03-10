@@ -7,6 +7,7 @@ import { SUBSCRIPTION_PLANS } from "@/lib/subscriptions/plans"
 import { formatPenceToPounds } from "@/lib/utils/currency"
 import { formatOrderDate } from "@/lib/utils/dates"
 import { Button } from "@/components/ui/button"
+import { showToast } from "@/stores/toast-store"
 
 interface SubscriptionData {
   id: string
@@ -34,7 +35,12 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
     startTransition(async () => {
       setError(null)
       const result = await pauseSubscription()
-      if (!result.success) setError(result.error.message)
+      if (result.success) {
+        showToast("Subscription paused", "success")
+      } else {
+        setError(result.error.message)
+        showToast(result.error.message, "error")
+      }
     })
   }
 
@@ -42,7 +48,12 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
     startTransition(async () => {
       setError(null)
       const result = await resumeSubscription()
-      if (!result.success) setError(result.error.message)
+      if (result.success) {
+        showToast("Subscription resumed", "success")
+      } else {
+        setError(result.error.message)
+        showToast(result.error.message, "error")
+      }
     })
   }
 
@@ -50,7 +61,12 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
     startTransition(async () => {
       setError(null)
       const result = await cancelSubscription()
-      if (!result.success) setError(result.error.message)
+      if (result.success) {
+        showToast("Subscription cancelled", "success")
+      } else {
+        setError(result.error.message)
+        showToast(result.error.message, "error")
+      }
       setShowCancelConfirm(false)
     })
   }
@@ -60,9 +76,11 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
       setError(null)
       const result = await changePlan({ plan: newPlan })
       if (result.success) {
+        showToast("Plan updated", "success")
         setShowChangePlan(false)
       } else {
         setError(result.error.message)
+        showToast(result.error.message, "error")
       }
     })
   }

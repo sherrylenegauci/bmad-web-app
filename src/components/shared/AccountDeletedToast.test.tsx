@@ -10,8 +10,7 @@ vi.mock("next/navigation", () => ({
 
 const mockShowToast = vi.fn()
 vi.mock("@/stores/toast-store", () => ({
-  useToastStore: (selector: (s: { showToast: typeof mockShowToast }) => unknown) =>
-    selector({ showToast: mockShowToast }),
+  showToast: (...args: unknown[]) => mockShowToast(...args),
 }))
 
 const mockReplaceState = vi.fn()
@@ -28,7 +27,7 @@ describe("AccountDeletedToast", () => {
   it("shows toast when deleted=1 is in search params", () => {
     mockGet.mockReturnValue("1")
     render(<AccountDeletedToast />)
-    expect(mockShowToast).toHaveBeenCalledWith("Your account has been permanently deleted.")
+    expect(mockShowToast).toHaveBeenCalledWith("Your account has been permanently deleted.", "success")
   })
 
   it("clears the URL param after showing toast", () => {
