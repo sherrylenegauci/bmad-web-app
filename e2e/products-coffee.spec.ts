@@ -34,11 +34,11 @@ test.describe("Coffee Catalogue", () => {
     await expect(page.getByText("In Stock")).toBeVisible()
   })
 
-  test("detail page shows back link to catalogue", async ({ page }) => {
+  test("detail page shows breadcrumb navigation to catalogue", async ({ page }) => {
     await page.goto("/products/coffee/ethiopian-yirgacheffe")
-    const backLink = page.getByText("Back to Coffee Collection")
-    await expect(backLink).toBeVisible()
-    await backLink.click()
+    const nav = page.locator('nav[aria-label="Breadcrumb"]')
+    await expect(nav).toBeVisible()
+    await nav.getByText("Coffee").click()
     await expect(page).toHaveURL(/\/products\/coffee$/)
   })
 

@@ -93,9 +93,9 @@ development_status:
 
   epic-8: in-progress
   8-1-toast-notification-system-with-variants: done
-  8-2-site-branding-metadata: in-progress
-  8-3-skip-to-content-accessibility-link: backlog
-  8-4-breadcrumbs-on-product-mood-detail-pages: backlog
+  8-2-site-branding-metadata: done
+  8-3-skip-to-content-accessibility-link: in-progress
+  8-4-breadcrumbs-on-product-mood-detail-pages: in-progress
   8-5-custom-404-500-error-pages: backlog
   8-6-image-blur-placeholders: backlog
   8-7-search-loading-indicator: backlog

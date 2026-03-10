@@ -3,10 +3,10 @@ import { db } from "@/lib/db"
 import { vinyl_records } from "@/lib/db/schema/products"
 import { eq } from "drizzle-orm"
 import { notFound } from "next/navigation"
-import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeft } from "lucide-react"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs"
+import { BreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd"
 import { LiveStockIndicator } from "@/components/shared/LiveStockIndicator"
 import { CartButton } from "@/components/shared/CartButton"
 import { PairingSuggestionsSection } from "@/components/shared/PairingSuggestionsSection"
@@ -53,13 +53,16 @@ export default async function VinylDetailPage({
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link
-          href="/products/vinyl"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Vinyl Collection
-        </Link>
+        <Breadcrumbs items={[
+          { label: "Home", href: "/" },
+          { label: "Vinyl", href: "/products/vinyl" },
+          { label: product.title },
+        ]} />
+        <BreadcrumbJsonLd items={[
+          { label: "Home", href: "/" },
+          { label: "Vinyl", href: "/products/vinyl" },
+          { label: product.title },
+        ]} />
 
         <div className="grid gap-8 md:grid-cols-2">
           {/* Product Image */}

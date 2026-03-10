@@ -50,11 +50,11 @@ test.describe("Moods Catalogue", () => {
     await expect(pairingLinks.first()).toBeVisible()
   })
 
-  test("mood collection page shows back link to moods", async ({ page }) => {
+  test("mood detail page shows breadcrumb navigation to moods", async ({ page }) => {
     await page.goto("/moods/slow-morning")
-    const backLink = page.getByText("Back to Moods")
-    await expect(backLink).toBeVisible()
-    await backLink.click()
+    const nav = page.locator('nav[aria-label="Breadcrumb"]')
+    await expect(nav).toBeVisible()
+    await nav.getByText("Moods").click()
     await expect(page).toHaveURL(/\/moods$/)
   })
 

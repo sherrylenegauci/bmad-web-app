@@ -6,10 +6,11 @@ import { eq } from "drizzle-orm"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeft } from "lucide-react"
 import { darkenColour } from "@/lib/utils"
 import type { Metadata } from "next"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs"
+import { BreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd"
 import { StockIndicator } from "@/components/shared/StockIndicator"
 import { AddPairingToCartButton } from "@/components/shared/AddPairingToCartButton"
 
@@ -90,13 +91,18 @@ export default async function PairingDetailPage({
       />
 
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link
-          href={`/moods/${pairing.mood_slug}`}
-          className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to {pairing.mood_name}
-        </Link>
+        <Breadcrumbs items={[
+          { label: "Home", href: "/" },
+          { label: "Moods", href: "/moods" },
+          { label: pairing.mood_name, href: `/moods/${pairing.mood_slug}` },
+          { label: `${pairing.coffee_name} × ${pairing.vinyl_title}` },
+        ]} />
+        <BreadcrumbJsonLd items={[
+          { label: "Home", href: "/" },
+          { label: "Moods", href: "/moods" },
+          { label: pairing.mood_name, href: `/moods/${pairing.mood_slug}` },
+          { label: `${pairing.coffee_name} × ${pairing.vinyl_title}` },
+        ]} />
 
         {/* Pairing description */}
         <p className="font-editorial text-xl sm:text-2xl leading-relaxed tracking-tight">

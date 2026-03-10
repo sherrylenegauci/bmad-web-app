@@ -82,13 +82,13 @@ test.describe("View Pairings Within a Mood", () => {
     await expect(page).toHaveURL(/\/products\/vinyl\//)
   })
 
-  test("detail page shows back link to mood", async ({ page }) => {
+  test("detail page shows breadcrumb navigation to mood", async ({ page }) => {
     await page.goto("/moods/slow-morning")
     const pairingLink = page.locator('a[href*="/pairings/"]').first()
     await pairingLink.click()
-    const backLink = page.getByText("Back to Slow Morning")
-    await expect(backLink).toBeVisible()
-    await backLink.click()
+    const nav = page.locator('nav[aria-label="Breadcrumb"]')
+    await expect(nav).toBeVisible()
+    await nav.getByText("Slow Morning").click()
     await expect(page).toHaveURL(/\/moods\/slow-morning/)
   })
 
