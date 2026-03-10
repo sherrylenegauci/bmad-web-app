@@ -8,7 +8,7 @@ test.describe("Homepage", () => {
 
   test("has correct page title", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/Sherrylenegauci/);
+    await expect(page).toHaveTitle(/Brew & Bass/);
   });
 
   test("shows Explore Coffee link", async ({ page }) => {
