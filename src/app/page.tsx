@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Coffee, Disc3, RefreshCw } from "lucide-react";
+import { Coffee, Disc3 } from "lucide-react";
 import { FeaturedPairingBlock } from "@/components/shared/FeaturedPairingBlock";
 import { AccountDeletedToast } from "@/components/shared/AccountDeletedToast";
 
@@ -54,14 +54,23 @@ export default function Home() {
       {/* Subscription promo */}
       <section aria-labelledby="subscription-promo-heading" className="w-full pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-foreground/5 via-foreground/[0.03] to-transparent ring-1 ring-foreground/10">
-            <div className="flex flex-col items-center md:flex-row md:items-stretch">
-              {/* Decorative illustration side */}
-              <div className="flex w-full items-center justify-center bg-foreground/[0.03] px-8 py-10 md:w-2/5 md:py-0">
-                <div className="flex items-center gap-4">
-                  <Coffee className="h-16 w-16 text-foreground/20" strokeWidth={1} />
-                  <RefreshCw className="h-8 w-8 text-foreground/15" strokeWidth={1.5} />
-                  <Disc3 className="h-16 w-16 text-foreground/20" strokeWidth={1} />
+          <div className="relative overflow-hidden rounded-2xl bg-[var(--color-brand-accent-secondary)] text-white ring-1 ring-foreground/10">
+            {/* Background pattern */}
+            <div className="absolute inset-0 opacity-[0.07]">
+              <div className="absolute -left-8 -top-8 h-48 w-48 rounded-full bg-white" />
+              <div className="absolute -bottom-12 -right-12 h-64 w-64 rounded-full bg-white" />
+              <div className="absolute left-1/3 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-white" />
+            </div>
+            <div className="relative flex flex-col items-center md:flex-row md:items-stretch">
+              {/* Decorative side */}
+              <div className="flex w-full items-center justify-center px-8 py-10 md:w-2/5 md:py-16">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex items-end gap-3">
+                    <Coffee className="h-12 w-12 text-[var(--color-brand-accent-light)]" strokeWidth={1.5} />
+                    <Disc3 className="h-16 w-16 text-white/80" strokeWidth={1} />
+                    <Coffee className="h-10 w-10 text-[var(--color-brand-accent-light)]/70" strokeWidth={1.5} />
+                  </div>
+                  <p className="mt-1 text-sm font-medium tracking-wider text-white/50 uppercase">Delivered Monthly</p>
                 </div>
               </div>
               {/* Content side */}
@@ -69,13 +78,13 @@ export default function Home() {
                 <h2 id="subscription-promo-heading" className="font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
                   Never Run Out of Your Morning Ritual
                 </h2>
-                <p className="max-w-lg text-muted-foreground">
+                <p className="max-w-lg text-white/70">
                   Subscribe to freshly roasted, single-origin coffee delivered to your door.
                   Plans from just £9.99/month.
                 </p>
                 <Link
                   href="/account/subscriptions"
-                  className="mt-2 rounded-lg bg-primary px-8 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
+                  className="mt-2 rounded-lg bg-[var(--color-brand-accent)] px-8 py-3 text-sm font-medium text-white shadow-[var(--shadow-subtle)] transition-colors hover:bg-[var(--color-brand-accent-hover)]"
                 >
                   View Subscription Plans
                 </Link>
