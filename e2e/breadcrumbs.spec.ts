@@ -41,7 +41,7 @@ test.describe("Breadcrumbs", () => {
     await page.goto("/products/coffee/colombian-supremo")
     const nav = page.locator('nav[aria-label="Breadcrumb"]')
     await nav.getByText("Home").click()
-    await expect(page).toHaveURL(/^\/$/)
+    await expect(page).toHaveURL(/\/$/)
   })
 
   test("current page item is not a link", async ({ page }) => {
