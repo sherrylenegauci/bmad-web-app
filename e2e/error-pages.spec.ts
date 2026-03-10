@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test"
 
 test.describe("404 Page", () => {
-  test("shows branded 404 page with navigation links", async ({ page }) => {
+  test("displays branded 404 page", async ({ page }) => {
     await page.goto("/this-page-does-not-exist")
     await expect(page.getByText("404")).toBeVisible()
     await expect(page.getByText("Page not found")).toBeVisible()
@@ -9,15 +9,16 @@ test.describe("404 Page", () => {
 
   test("has navigation links to main sections", async ({ page }) => {
     await page.goto("/this-page-does-not-exist")
-    await expect(page.getByRole("link", { name: "Home" })).toBeVisible()
-    await expect(page.getByRole("link", { name: "Coffee" })).toBeVisible()
-    await expect(page.getByRole("link", { name: "Vinyl" })).toBeVisible()
-    await expect(page.getByRole("link", { name: "Moods" })).toBeVisible()
+    const main = page.locator("#main-content")
+    await expect(main.getByRole("link", { name: "Home" })).toBeVisible()
+    await expect(main.getByRole("link", { name: "Coffee" })).toBeVisible()
+    await expect(main.getByRole("link", { name: "Vinyl" })).toBeVisible()
+    await expect(main.getByRole("link", { name: "Moods" })).toBeVisible()
   })
 
   test("home link navigates to homepage", async ({ page }) => {
     await page.goto("/this-page-does-not-exist")
-    await page.getByRole("link", { name: "Home" }).click()
+    await page.locator("#main-content").getByRole("link", { name: "Home" }).click()
     await expect(page).toHaveURL("/")
   })
 
