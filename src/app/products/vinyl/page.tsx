@@ -13,7 +13,7 @@ import { Suspense } from "react"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Vinyl Collection | Brew & Bass",
+  title: "Vinyl Collection",
   description:
     "Browse our curated selection of vinyl records across jazz, rock, folk, and more.",
 }

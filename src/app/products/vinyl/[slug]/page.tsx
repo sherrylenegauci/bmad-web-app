@@ -37,7 +37,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${product.title} by ${product.artist} | Vinyl | Brew & Bass`,
+    title: `${product.title} by ${product.artist} | Vinyl`,
     description: `${product.genre}. ${product.description.slice(0, 155)}`,
   }
 }

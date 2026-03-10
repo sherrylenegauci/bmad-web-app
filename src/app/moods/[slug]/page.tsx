@@ -73,7 +73,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${mood.name} | Moods | Brew & Bass`,
+    title: `${mood.name} | Moods`,
     description: mood.description,
   }
 }
