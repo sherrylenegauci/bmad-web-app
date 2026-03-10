@@ -37,7 +37,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${product.name} | Coffee | Brew & Bass`,
+    title: `${product.name} | Coffee`,
     description: `${product.origin} ${product.roast_profile} roast. ${product.tasting_notes}.`,
   }
 }

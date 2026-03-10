@@ -3,7 +3,7 @@ import Link from "next/link"
 import { DeleteAccountSection } from "@/components/account/DeleteAccountSection"
 
 export const metadata: Metadata = {
-  title: "Privacy Settings | Brew & Bass",
+  title: "Privacy Settings",
   description: "Manage your privacy settings and account data.",
 }
 

@@ -25,8 +25,11 @@ const dmSerifDisplay = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Sherrylenegauci",
-  description: "Coffee & Vinyl - curated pairings for every mood",
+  title: {
+    template: "%s | Brew & Bass",
+    default: "Brew & Bass",
+  },
+  description: "Brew & Bass — specialty coffee and vinyl record pairings curated for every mood",
 };
 
 export default function RootLayout({

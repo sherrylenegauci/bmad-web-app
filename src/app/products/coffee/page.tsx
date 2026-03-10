@@ -13,7 +13,7 @@ import { Suspense } from "react"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Coffee Collection | Brew & Bass",
+  title: "Coffee Collection",
   description:
     "Browse our curated selection of specialty coffees from around the world.",
 }

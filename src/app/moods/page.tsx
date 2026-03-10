@@ -7,7 +7,7 @@ import type { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Discover Your Mood | Brew & Bass",
+  title: "Discover Your Mood",
   description:
     "Browse curated mood collections pairing specialty coffee with vinyl records for every vibe.",
 }

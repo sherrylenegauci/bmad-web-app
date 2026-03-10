@@ -37,6 +37,8 @@ test.describe("Cart Management", () => {
   test("navigate to cart page and see items", async ({ page }) => {
     await page.goto("/products/coffee/colombian-supremo")
     await page.getByRole("button", { name: /add .* to cart/i }).click()
+    // Dismiss toast to avoid it intercepting pointer events on the cart link
+    await page.locator("[data-sonner-toast]").waitFor({ state: "hidden", timeout: 10000 })
     // Click cart link in header
     await page.getByRole("link", { name: /shopping cart/i }).click()
     await expect(page).toHaveURL(/\/cart/)
@@ -47,6 +49,7 @@ test.describe("Cart Management", () => {
   test("update quantity in cart updates totals", async ({ page }) => {
     await page.goto("/products/coffee/colombian-supremo")
     await page.getByRole("button", { name: /add .* to cart/i }).click()
+    await page.locator("[data-sonner-toast]").waitFor({ state: "hidden", timeout: 10000 })
     await page.getByRole("link", { name: /shopping cart/i }).click()
     await expect(page).toHaveURL(/\/cart/)
 
@@ -58,6 +61,7 @@ test.describe("Cart Management", () => {
   test("remove item from cart", async ({ page }) => {
     await page.goto("/products/coffee/colombian-supremo")
     await page.getByRole("button", { name: /add .* to cart/i }).click()
+    await page.locator("[data-sonner-toast]").waitFor({ state: "hidden", timeout: 10000 })
     await page.getByRole("link", { name: /shopping cart/i }).click()
 
     await page.getByRole("button", { name: /remove .* from cart/i }).click()

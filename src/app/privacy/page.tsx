@@ -2,7 +2,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Brew & Bass",
+  title: "Privacy Policy",
   description: "How we collect, use, and protect your personal data.",
 }
 

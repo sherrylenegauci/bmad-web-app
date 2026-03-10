@@ -66,7 +66,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${pairing.coffee_name} × ${pairing.vinyl_title} | ${pairing.mood_name} | Brew & Bass`,
+    title: `${pairing.coffee_name} × ${pairing.vinyl_title} | ${pairing.mood_name}`,
     description: pairing.description,
   }
 }
