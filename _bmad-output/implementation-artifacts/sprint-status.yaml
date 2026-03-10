@@ -94,12 +94,12 @@ development_status:
   epic-8: in-progress
   8-1-toast-notification-system-with-variants: done
   8-2-site-branding-metadata: done
-  8-3-skip-to-content-accessibility-link: in-progress
-  8-4-breadcrumbs-on-product-mood-detail-pages: in-progress
-  8-5-custom-404-500-error-pages: backlog
-  8-6-image-blur-placeholders: backlog
-  8-7-search-loading-indicator: backlog
-  8-8-product-card-hover-animations: backlog
+  8-3-skip-to-content-accessibility-link: done
+  8-4-breadcrumbs-on-product-mood-detail-pages: done
+  8-5-custom-404-500-error-pages: in-progress
+  8-6-image-blur-placeholders: in-progress
+  8-7-search-loading-indicator: in-progress
+  8-8-product-card-hover-animations: in-progress
   epic-8-retrospective: optional
 
   epic-9: backlog

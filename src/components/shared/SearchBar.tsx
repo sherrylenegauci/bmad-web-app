@@ -1,8 +1,8 @@
 "use client"
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Search, X } from "lucide-react"
+import { useCallback, useEffect, useRef, useState, useTransition } from "react"
+import { Search, X, Loader2 } from "lucide-react"
 
 interface SearchBarProps {
   placeholder?: string
@@ -14,6 +14,7 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
   const searchParams = useSearchParams()
   const [value, setValue] = useState(initialQuery)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [isPending, startTransition] = useTransition()
 
   const updateUrl = useCallback(
     (query: string) => {
@@ -24,7 +25,9 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
         params.delete("q")
       }
       params.delete("page")
-      router.push(`${pathname}?${params.toString()}`)
+      startTransition(() => {
+        router.push(`${pathname}?${params.toString()}`)
+      })
     },
     [router, pathname, searchParams]
   )
@@ -60,10 +63,17 @@ function SearchBarInner({ placeholder = "Search products...", initialQuery }: Se
 
   return (
     <div role="search" aria-label="Search products" className="relative w-full">
-      <Search
-        className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-        aria-hidden="true"
-      />
+      {isPending ? (
+        <Loader2
+          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground"
+          aria-hidden="true"
+        />
+      ) : (
+        <Search
+          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
+      )}
       <input
         type="search"
         value={value}
