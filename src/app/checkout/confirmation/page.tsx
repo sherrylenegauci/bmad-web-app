@@ -50,7 +50,7 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
   const isLoggedIn = !!user
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
+    <div className="mx-auto max-w-2xl px-4 py-8">
       <div className="mb-8 text-center" role="status" aria-live="polite">
         <h1 className="text-3xl font-semibold tracking-tight">
           Thank you! Your order is on the way.
@@ -146,6 +146,6 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
           Continue Shopping
         </Link>
       </div>
-    </main>
+    </div>
   )
 }
