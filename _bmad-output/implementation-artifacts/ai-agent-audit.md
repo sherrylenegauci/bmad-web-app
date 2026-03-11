@@ -13,7 +13,7 @@
 
 The entire project was built with Claude Code (Claude Opus 4.6). No human-written code was committed independently. The agent handled:
 
-- **All 7 epics implemented end-to-end:**
+- **All 9 epics implemented end-to-end:**
   - Epic 1: Authentication (registration, login/logout, password reset, profile management) -- 5 stories
   - Epic 2: Product Catalogue (coffee products, vinyl records, search/filtering, stock display) -- 4 stories
   - Epic 3: Mood Pairings (navigation shell, mood collections, pairings view, cross-referenced suggestions) -- 4 stories
@@ -21,9 +21,11 @@ The entire project was built with Claude Code (Claude Opus 4.6). No human-writte
   - Epic 5: Subscriptions (plans, management, status/delivery details) -- 3 stories
   - Epic 6: Privacy & GDPR (cookie consent/privacy policy, account deletion) -- 2 stories
   - Epic 7: QA Enhancements (coverage infrastructure, gap remediation, Lighthouse CI, security scanning, accessibility testing) -- 5 stories
+  - Epic 8: UX Improvements (toast notifications, branding, accessibility skip link, breadcrumbs, error pages, image placeholders, search loading, card hover animations) -- 8 stories
+  - Epic 9: Integration Testing (test infrastructure, checkout flow, stock concurrency, auth/query filters) -- 4 stories
 
-- **27 story specifications** created and implemented across `_bmad-output/implementation-artifacts/`
-- **7 retrospectives** completed (Epics 2-7 have explicit retrospective files; Epic 1 tracked in sprint status)
+- **39 story specifications** created and implemented across `_bmad-output/implementation-artifacts/`
+- **9 retrospectives** completed (all epics have retrospective files or status tracked)
 - **CI/CD pipeline** setup and iterative debugging (`.github/workflows/ci.yml` -- 6 jobs: security, lint, type-check, test, e2e, lighthouse)
 - **Database schema design** with Drizzle ORM, migrations, and seed data
 - **React/Next.js component development** across `src/components/`, `src/app/`, `src/stores/`, `src/lib/`
@@ -43,14 +45,23 @@ The entire project was built with Claude Code (Claude Opus 4.6). No human-writte
 
 ## 2. MCP Server Usage
 
-No MCP (Model Context Protocol) servers were used in this project. All work was performed through Claude Code's built-in tools:
+### Claude-in-Chrome MCP (added in Epic 9)
+
+Starting in Epic 9, the **Claude-in-Chrome MCP** server was used for browser-based performance testing:
+
+- **Tools used:** `tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `javascript_tool`, `read_page`
+- **Purpose:** Collected Chrome Performance API metrics (TTFB, FCP, CLS, TBT, resource sizes, JS heap) across 5 key pages
+- **Output:** `docs/performance-report-2026-03-11.md` — automated Core Web Vitals report
+
+### Built-in Tools
+
+Standard Claude Code tools used throughout the project:
 
 - **File read/write/edit** -- Reading source files, writing new components, editing existing code
 - **Bash** -- Running build commands, git operations, npm scripts
 - **Glob** -- Finding files by pattern (e.g., `src/**/*.test.*`)
 - **Grep** -- Searching code for patterns, finding usages, tracing imports
-
-No external tool integrations, database connectors, or third-party MCP servers were configured.
+- **LSP** -- Code intelligence via VS Code diagnostics for type checking
 
 ---
 
@@ -58,7 +69,7 @@ No external tool integrations, database connectors, or third-party MCP servers w
 
 ### How AI Assisted
 
-- **66 unit/integration test files** generated across `src/` covering:
+- **71 unit/integration test files** generated across `src/` covering:
   - Server actions: `src/app/actions/auth.test.ts`, `src/app/actions/checkout.test.ts`, `src/app/actions/orders.test.ts`, `src/app/actions/account.test.ts`, `src/app/actions/subscriptions.test.ts`
   - Components: `src/components/checkout/PaymentStep.test.tsx`, `src/components/checkout/DetailsStep.test.tsx`, `src/components/auth/profile-form.test.tsx`, `src/components/subscriptions/SubscriptionManagement.test.tsx`, and 50+ more
   - Stores: `src/stores/cart-store.test.ts`, `src/stores/ui-store.test.ts`
@@ -84,6 +95,16 @@ No external tool integrations, database connectors, or third-party MCP servers w
 | Login redirect destination | Agent assumed login redirects to `/account` | Actual redirect is `/` -- traced by running the app and following the redirect chain |
 | Registration form field names | Agent assumed a "Confirm password" field existed | The registration form does not have a confirm password field |
 | Zod validation error messages | Agent guessed incorrect wording for validation errors | Had to inspect actual Zod schema output to match exact message text |
+| Zod v4 strict UUID validation | Used `00000000-0000-0000-0000-...` format UUIDs which fail RFC 4122 validation in Zod v4 | Switched to `a0000000-0000-4000-a000-...` format with valid version (4) and variant (a) nibbles |
+| Vitest fork isolation | Tests with `vi.mock` contaminated other test files when sharing a fork process | Added `isolate: true` and `fileParallelism: false` to integration test config |
+
+### Known Debt Discovered by Integration Tests (Epic 9)
+
+| Issue | Detail | Recommended Fix |
+|-------|--------|-----------------|
+| **Stock overselling race condition** | `decrementStock()` uses `SET stock_level = stock_level - quantity` without a `WHERE stock_level >= quantity` guard. Concurrent orders can cause negative stock. | Add atomic WHERE guard to `src/lib/services/stock.ts` |
+| **Duplicate subscription race condition** | No DB-level unique constraint on `(user_id) WHERE status IN ('active','paused')`. Application-level check in transaction can be bypassed by concurrent requests. | Add partial unique index on subscriptions table |
+| **Non-transactional order creation** | `createOrder` inserts order, then order_items, then decrements stock as separate operations (not in a DB transaction). | Wrap all three operations in a single `db.transaction()` |
 
 ---
 
@@ -184,11 +205,25 @@ Performance audit conducted using Claude Code's built-in tools (no Chrome DevToo
 3. **Medium priority:** Switch product detail pages from `force-dynamic` to `revalidate = 60` for ISR
 4. **Low priority:** Add database indexes on slug columns for faster lookups
 
+### Chrome DevTools MCP Runtime Profiling (Epic 9)
+
+With the Claude-in-Chrome MCP, runtime Core Web Vitals were captured from the dev server:
+
+| Page | TTFB | FCP | DOM Complete | CLS | Long Tasks | TBT | JS Heap |
+|------|------|-----|-------------|-----|------------|-----|---------|
+| `/` (home) | 235ms | 348ms | 546ms | 0.0000 | 0 | 0ms | 24 MB |
+| `/coffee` | 320ms | 440ms | 596ms | 0.0000 | 0 | 0ms | 31 MB |
+| `/vinyl` | 132ms | 224ms | 312ms | 0.0000 | 0 | 0ms | 24 MB |
+| `/moods` | 551ms | 656ms | 823ms | 0.0000 | 0 | 0ms | 25 MB |
+| `/login` | 190ms | 316ms | 471ms | 0.0000 | 0 | 0ms | 33 MB |
+
+**Key findings:** Zero CLS and zero TBT across all pages. `/moods` page has highest TTFB (551ms) due to heavier DB joins.
+
 ### Limitations
 
-- No Chrome DevTools MCP was available for runtime profiling (Core Web Vitals, network waterfall, main thread analysis)
 - Lighthouse CI scores in CI runners are unreliable for performance (external Unsplash images, headless Chrome variance)
-- Could not measure actual Time to Interactive or First Input Delay without browser instrumentation
+- Chrome MCP metrics are from dev server (production build will show better numbers due to minification and SSR)
+- LCP was not captured (requires PerformanceObserver registration before page load)
 
 ---
 
@@ -196,13 +231,15 @@ Performance audit conducted using Claude Code's built-in tools (no Chrome DevToo
 
 | Metric | Value |
 |--------|-------|
-| Epics completed | 7 |
-| Stories delivered | 27 |
-| Retrospectives completed | 7 (Epics 1-7) |
-| Unit test files | 66 |
+| Epics completed | 9 |
+| Stories delivered | 39 |
+| Retrospectives completed | 9 |
+| Unit test files | 71 |
+| Integration test files | 5 (47 tests against real PostgreSQL) |
 | E2E spec files | 24 |
 | Final statement coverage | 94% |
-| CI jobs | 6 (security, lint, type-check, test, e2e, lighthouse) |
-| PRs merged | 37+ |
-| MCP servers used | 0 |
+| CI jobs | 7 (security, lint, type-check, test, integration, e2e, lighthouse) |
+| PRs merged | 56+ |
+| MCP servers used | 1 (Claude-in-Chrome for performance testing) |
+| Known debt items found | 3 (stock overselling, subscription race, non-transactional orders) |
 | Agent model | Claude Opus 4.6 via Claude Code |

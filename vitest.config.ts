@@ -8,6 +8,7 @@ export default defineConfig({
     environment: "node",
     globals: true,
     include: ["src/**/*.test.{ts,tsx}"],
+    exclude: ["src/test/integration/**", "node_modules/**"],
     coverage: {
       provider: "v8",
       reporter: ["text", "text-summary", "html", "lcov"],
