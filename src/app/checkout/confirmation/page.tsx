@@ -150,7 +150,7 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
       )}
 
       <div className="text-center">
-        <Button size="lg" render={<Link href="/moods" />}>
+        <Button size="lg" nativeButton={false} render={<Link href="/moods" />}>
           Continue Shopping
         </Button>
       </div>
