@@ -51,10 +51,16 @@ vi.mock("@/components/ui/button", () => ({
   buttonVariants: () => "button-class",
 }))
 
+// Mock lucide-react
+vi.mock("lucide-react", () => ({
+  CircleCheck: () => <svg data-testid="circle-check" />,
+}))
+
 import ConfirmationPage from "./page"
 
 const mockOrder = {
   id: "order-123",
+  order_number: "ORD-20260115-ABC1",
   status: "confirmed",
   total: 2999,
   shipping_address: "123 Test Street, London",
@@ -119,8 +125,8 @@ describe("ConfirmationPage", () => {
     const result = await ConfirmationPage({ searchParams })
     render(result)
 
-    expect(screen.getByText("Thank you! Your order is on the way.")).toBeTruthy()
-    expect(screen.getByText("order-123")).toBeTruthy()
+    expect(screen.getByText("Order confirmed!")).toBeTruthy()
+    expect(screen.getAllByText("ORD-20260115-ABC1").length).toBeGreaterThan(0)
     expect(screen.getByText("Ethiopian Blend")).toBeTruthy()
     expect(screen.getByText("Kind of Blue Vinyl")).toBeTruthy()
     expect(screen.getByText("123 Test Street, London")).toBeTruthy()

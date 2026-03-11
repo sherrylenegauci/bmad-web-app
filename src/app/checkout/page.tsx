@@ -64,7 +64,7 @@ export default function CheckoutPage() {
 
       if (result.success) {
         clearCart()
-        router.push(`/checkout/confirmation?order=${result.data.orderNumber}`)
+        router.push(`/checkout/confirmation?orderId=${result.data.orderId}`)
       } else {
         setIsProcessing(false)
         if (result.error.message) {

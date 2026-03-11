@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import Link from "next/link"
+import { CircleCheck } from "lucide-react"
 import { db } from "@/lib/db"
 import { orders, order_items } from "@/lib/db/schema/orders"
 import { eq } from "drizzle-orm"
@@ -23,6 +24,7 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
   const [order] = await db
     .select({
       id: orders.id,
+      order_number: orders.order_number,
       status: orders.status,
       total: orders.total,
       shipping_address: orders.shipping_address,
@@ -52,11 +54,17 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <div className="mb-8 text-center" role="status" aria-live="polite">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+          <CircleCheck className="h-10 w-10 text-green-600" />
+        </div>
         <h1 className="text-3xl font-semibold tracking-tight">
-          Thank you! Your order is on the way.
+          Order confirmed!
         </h1>
         <p className="mt-2 font-body text-muted-foreground">
-          We have received your order and will begin processing it shortly.
+          Thank you for your order. We&apos;ll start preparing it right away.
+        </p>
+        <p className="mt-1 font-body text-sm text-muted-foreground">
+          Order number: <span className="font-medium text-foreground">{order.order_number}</span>
         </p>
       </div>
 
@@ -68,7 +76,7 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
           <dl className="mb-4 flex flex-col gap-2 font-body text-sm">
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Order number</dt>
-              <dd className="font-medium" data-testid="order-id">{order.id}</dd>
+              <dd className="font-medium" data-testid="order-id">{order.order_number}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Status</dt>

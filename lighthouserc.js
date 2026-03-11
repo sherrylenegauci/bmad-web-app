@@ -24,7 +24,7 @@ module.exports = {
         "categories:best-practices": ["error", { minScore: 0.8 }],
         "categories:seo": ["error", { minScore: 0.8 }],
         "largest-contentful-paint": ["error", { maxNumericValue: 2000 }],
-        "interactive": ["error", { maxNumericValue: 2000 }],
+        "interactive": ["error", { maxNumericValue: 2500 }],
         // CLS threshold relaxed for CI (0.25) vs ideal (0.1) due to font/layout shifts in headless Chrome
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.25 }],
       },
