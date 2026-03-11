@@ -14,7 +14,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:integration": "test -f .env.local && export $(grep -v '^#' .env.local | xargs); vitest run --config vitest.config.integration.ts",
+    "test:integration": "if test -f .env.local; then export $(grep -v '^#' .env.local | xargs); export DATABASE_URL=\"${DATABASE_URL}_test\"; fi; vitest run --config vitest.config.integration.ts",
     "test:e2e": "playwright test",
     "type-check": "tsc --noEmit",
     "lighthouse": "lhci autorun",
