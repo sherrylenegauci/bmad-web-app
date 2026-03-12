@@ -18,24 +18,24 @@ describe("PasswordInput", () => {
   it("toggles to text type when show button is clicked", async () => {
     const user = userEvent.setup()
     render(<PasswordInput id="pw" />)
-    const toggle = screen.getByRole("button", { name: "Show password" })
+    const toggle = screen.getByRole("button", { name: "Show input" })
 
     await user.click(toggle)
     expect(getInput().type).toBe("text")
-    expect(toggle.getAttribute("aria-label")).toBe("Hide password")
+    expect(toggle.getAttribute("aria-label")).toBe("Hide input")
   })
 
   it("toggles back to password type when hide button is clicked", async () => {
     const user = userEvent.setup()
     render(<PasswordInput id="pw" />)
-    const toggle = screen.getByRole("button", { name: "Show password" })
+    const toggle = screen.getByRole("button", { name: "Show input" })
 
     await user.click(toggle)
     expect(getInput().type).toBe("text")
 
     await user.click(toggle)
     expect(getInput().type).toBe("password")
-    expect(toggle.getAttribute("aria-label")).toBe("Show password")
+    expect(toggle.getAttribute("aria-label")).toBe("Show input")
   })
 
   it("forwards ref to the input element", () => {
@@ -47,7 +47,7 @@ describe("PasswordInput", () => {
 
   it("has tabIndex={-1} on the toggle button", () => {
     render(<PasswordInput id="pw" />)
-    const toggle = screen.getByRole("button", { name: "Show password" })
+    const toggle = screen.getByRole("button", { name: "Show input" })
     expect(toggle.getAttribute("tabindex")).toBe("-1")
   })
 
