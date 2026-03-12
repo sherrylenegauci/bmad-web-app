@@ -14,7 +14,7 @@
 The entire project was built with Claude Code (Claude Opus 4.6). No human-written code was committed independently. The agent handled:
 
 - **All 9 epics implemented end-to-end:**
-  - Epic 1: Authentication (registration, login/logout, password reset, profile management) -- 5 stories
+  - Epic 1: Authentication (registration, login/logout, password reset, profile management, show/hide password) -- 6 stories
   - Epic 2: Product Catalogue (coffee products, vinyl records, search/filtering, stock display) -- 4 stories
   - Epic 3: Mood Pairings (navigation shell, mood collections, pairings view, cross-referenced suggestions) -- 4 stories
   - Epic 4: Cart & Checkout (cart management, checkout with mocked payment, order confirmation, order history) -- 4 stories
@@ -24,12 +24,13 @@ The entire project was built with Claude Code (Claude Opus 4.6). No human-writte
   - Epic 8: UX Improvements (toast notifications, branding, accessibility skip link, breadcrumbs, error pages, image placeholders, search loading, card hover animations) -- 8 stories
   - Epic 9: Integration Testing (test infrastructure, checkout flow, stock concurrency, auth/query filters) -- 4 stories
 
-- **39 story specifications** created and implemented across `_bmad-output/implementation-artifacts/`
+- **40 story specifications** created and implemented across `_bmad-output/implementation-artifacts/`
 - **9 retrospectives** completed (all epics have retrospective files or status tracked)
+- **1 quick-spec** created using the BMAD quick-spec workflow (`/bmad-bmm-quick-spec`) for the show/hide password feature (Story 1.6)
 - **CI/CD pipeline** setup and iterative debugging (`.github/workflows/ci.yml` -- 6 jobs: security, lint, type-check, test, e2e, lighthouse)
 - **Database schema design** with Drizzle ORM, migrations, and seed data
 - **React/Next.js component development** across `src/components/`, `src/app/`, `src/stores/`, `src/lib/`
-- **66 unit/integration test files** in `src/` and **24 E2E spec files** in `e2e/`
+- **72 unit/integration test files** in `src/` and **24 E2E spec files** in `e2e/`
 
 ### Prompts and Workflows That Worked Best
 
@@ -40,6 +41,54 @@ The entire project was built with Claude Code (Claude Opus 4.6). No human-writte
 3. **Specific file paths and error messages when debugging** -- Rather than vague "fix the CI," providing the exact failing log output and file paths (e.g., "Lighthouse CI upload fails in `.github/workflows/ci.yml` line 123, error: no artifacts found") led to faster resolution.
 
 4. **Retrospective-driven iteration** -- Each epic's retrospective surfaced action items that informed the next epic. For example, Epic 5's retro flagged the missing Playwright auth fixture, which was tracked across Epics 6 and 7.
+
+5. **`/bmad-bmm-quick-spec` for small features** -- The 4-step quick-spec workflow (Understand → Investigate → Generate → Review) produced a focused, implementation-ready tech spec for the show/hide password toggle in minutes. The structured approach ensured scope was defined, codebase patterns were documented, and acceptance criteria were testable before any code was written.
+
+---
+
+## 1b. How BMAD Guided the Implementation
+
+The **BMAD (Business Method for AI Development)** workflow system provided a structured, repeatable process that kept the AI agent focused and the human in control at every decision point.
+
+### Workflow Stages Used
+
+| BMAD Workflow | When Used | What It Produced |
+|---------------|-----------|-----------------|
+| **Product Brief** (`/bmad-bmm-create-product-brief`) | Project inception | High-level vision, target users, value proposition for BMAD web app |
+| **PRD** (`/bmad-bmm-create-prd`) | After product brief | Detailed requirements, user stories summary, NFRs, success metrics |
+| **Architecture** (`/bmad-bmm-create-architecture`) | After PRD | Tech stack decisions (Next.js, Drizzle, Auth.js), database schema, component patterns |
+| **UX Design** (`/bmad-bmm-create-ux-design`) | After architecture | Page layouts, navigation flow, responsive design patterns |
+| **Epics & Stories** (`/bmad-bmm-create-epics-and-stories`) | After UX design | 9 epics broken into 40 stories with dependencies and priority order |
+| **Sprint Planning** (`/bmad-bmm-sprint-planning`) | Before each epic | `sprint-status.yaml` tracking all story statuses |
+| **Create Story** (`/bmad-bmm-create-story`) | Before each story | Detailed story spec with acceptance criteria, tasks, dev notes |
+| **Dev Story** (`/bmad-bmm-dev-story`) | Implementation | Story-by-story implementation following the spec exactly |
+| **Retrospective** (`/bmad-bmm-retrospective`) | After each epic | Lessons learned, action items for next epic |
+| **Quick Spec** (`/bmad-bmm-quick-spec`) | Small features (Story 1.6) | 4-step tech spec: Understand → Investigate → Generate → Review |
+
+### How BMAD Prevented Common AI Pitfalls
+
+1. **Scope creep prevention** — Each story spec had explicit "In Scope" and "Out of Scope" sections. The agent could not add features beyond the spec without human approval. For example, when implementing the show/hide password toggle, the spec explicitly excluded the post-checkout registration form.
+
+2. **Consistent architecture** — The architecture doc established patterns (server actions for mutations, Zustand for client state, react-hook-form + Zod for forms) that the agent followed across all 40 stories. Without this, each story might have introduced different patterns.
+
+3. **Verifiable acceptance criteria** — Every story had Given/When/Then acceptance criteria. The agent self-verified against these before marking stories done, catching issues like incorrect redirect destinations and missing form fields.
+
+4. **Knowledge transfer between epics** — Retrospectives captured lessons (e.g., "Vitest mocks need `vi.hoisted()` for NextAuth v5") that informed subsequent epics. Without this, the agent would have repeated the same mistakes.
+
+5. **Human decision points** — BMAD workflows include explicit checkpoints where the agent presents options and waits for human input. This ensured the human made all trade-off decisions (Lighthouse thresholds, coverage exclusions, colour choices) rather than the agent guessing.
+
+6. **Sprint status tracking** — `sprint-status.yaml` provided a single source of truth for what was done, in progress, and backlogged. This prevented the agent from working on stories out of order or missing dependencies.
+
+### BMAD Artifact Chain
+
+```
+Product Brief → PRD → Architecture → UX Design → Epics/Stories
+    → Sprint Plan → Story Specs → Implementation → Retrospective
+                                                        ↓
+                                            Next Epic (informed by retro)
+```
+
+Each artifact built on the previous one. The agent never implemented code without a story spec, and never created a story spec without an epic that traced back to the PRD.
 
 ---
 
@@ -69,7 +118,7 @@ Standard Claude Code tools used throughout the project:
 
 ### How AI Assisted
 
-- **71 unit/integration test files** generated across `src/` covering:
+- **72 unit/integration test files** generated across `src/` covering:
   - Server actions: `src/app/actions/auth.test.ts`, `src/app/actions/checkout.test.ts`, `src/app/actions/orders.test.ts`, `src/app/actions/account.test.ts`, `src/app/actions/subscriptions.test.ts`
   - Components: `src/components/checkout/PaymentStep.test.tsx`, `src/components/checkout/DetailsStep.test.tsx`, `src/components/auth/profile-form.test.tsx`, `src/components/subscriptions/SubscriptionManagement.test.tsx`, and 50+ more
   - Stores: `src/stores/cart-store.test.ts`, `src/stores/ui-store.test.ts`
@@ -84,7 +133,7 @@ Standard Claude Code tools used throughout the project:
   - QA: `e2e/accessibility.spec.ts` (axe-core on 13 pages), `e2e/security.spec.ts` (8 security tests)
 
 - **Coverage improvement:** 48.8% to 94% statements (Epic 7, Story 7.2)
-- **~220 unit tests and 21 E2E tests** added in Epic 7 alone (607 total unit tests at completion)
+- **~220 unit tests and 21 E2E tests** added in Epic 7 alone (625+ total unit tests at completion)
 
 ### What the Agent Missed Initially
 
@@ -97,6 +146,9 @@ Standard Claude Code tools used throughout the project:
 | Zod validation error messages | Agent guessed incorrect wording for validation errors | Had to inspect actual Zod schema output to match exact message text |
 | Zod v4 strict UUID validation | Used `00000000-0000-0000-0000-...` format UUIDs which fail RFC 4122 validation in Zod v4 | Switched to `a0000000-0000-4000-a000-...` format with valid version (4) and variant (a) nibbles |
 | Vitest fork isolation | Tests with `vi.mock` contaminated other test files when sharing a fork process | Added `isolate: true` and `fileParallelism: false` to integration test config |
+| `buttonVariants()` in server component | Called a client function directly in a server component, causing runtime error | Replaced with `<Button render={<Link>}>` pattern |
+| Playwright `getByLabel` collision | `PasswordInput` toggle button's `aria-label="Show password"` caused `getByLabel('Password')` to match 2 elements | Renamed aria-labels to "Show input"/"Hide input" |
+| Integration tests wiped dev DB | Tests used same `DATABASE_URL` as development, `DELETE FROM` wiped seed data | Added `_test` suffix to `DATABASE_URL` in `test:integration` script; separate test database |
 
 ### Known Debt Discovered by Integration Tests (Epic 9)
 
@@ -135,7 +187,17 @@ Standard Claude Code tools used throughout the project:
 - **Problem:** NextAuth v5 calls `NextAuth()` at module import time. Standard `vi.mock()` factories run after imports, so the mock wasn't ready.
 - **Fix:** Used `vi.hoisted()` to define mock return values before any module imports execute. This pattern is now documented in `CLAUDE.md` (memory note) for reuse.
 
-**6. CI Iteration Cycles (Stories 7.3, 7.5)**
+**6. buttonVariants Server Component Error (Story 1.6)**
+- **Problem:** `buttonVariants()` was called directly in the server component `ConfirmationPage`, causing a runtime error: "Attempted to call buttonVariants() from the server but buttonVariants is on the client."
+- **Root cause:** `buttonVariants` is exported from a `"use client"` module. Calling it as a function in a server component is not allowed — only rendering client components is permitted.
+- **Fix:** Replaced `<Link className={buttonVariants(...)}>` with `<Button nativeButton={false} render={<Link>}>` which renders the client component properly from the server.
+
+**7. Playwright getByLabel Collision (Story 1.6)**
+- **Problem:** After adding the `PasswordInput` component with `aria-label="Show password"`, Playwright's `getByLabel('Password')` in E2E auth setup resolved to 2 elements (the input + the toggle button), causing strict mode violations.
+- **Root cause:** Playwright's `getByLabel` fuzzy-matches against both `<label>` associations and `aria-label` attributes. The toggle button's aria-label contained "password".
+- **Fix:** Changed toggle button aria-labels from "Show password"/"Hide password" to "Show input"/"Hide input" to avoid the collision while remaining descriptive.
+
+**8. CI Iteration Cycles (Stories 7.3, 7.5)**
 - **Problem:** Could not fully predict CI behaviour locally. Headless Chrome on Ubuntu runners produces different Lighthouse scores and CLS values than local macOS.
 - **Outcome:** Required 4-5 CI iterations per story. CLS threshold relaxed from 0.1 to 0.25. Performance threshold set to "warn" not "error" because external Unsplash images cause score variance (0.72 vs 0.9 target).
 
@@ -232,14 +294,14 @@ With the Claude-in-Chrome MCP, runtime Core Web Vitals were captured from the de
 | Metric | Value |
 |--------|-------|
 | Epics completed | 9 |
-| Stories delivered | 39 |
+| Stories delivered | 40 |
 | Retrospectives completed | 9 |
-| Unit test files | 71 |
+| Unit test files | 72 |
 | Integration test files | 5 (47 tests against real PostgreSQL) |
 | E2E spec files | 24 |
 | Final statement coverage | 94% |
 | CI jobs | 7 (security, lint, type-check, test, integration, e2e, lighthouse) |
-| PRs merged | 56+ |
+| PRs merged | 60+ |
 | MCP servers used | 1 (Claude-in-Chrome for performance testing) |
 | Known debt items found | 3 (stock overselling, subscription race, non-transactional orders) |
 | Agent model | Claude Opus 4.6 via Claude Code |
