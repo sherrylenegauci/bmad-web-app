@@ -64,6 +64,9 @@ The **BMAD (Business Method for AI Development)** workflow system provided a str
 | **Dev Story** (`/bmad-bmm-dev-story`) | Implementation | Story-by-story implementation following the spec exactly |
 | **Retrospective** (`/bmad-bmm-retrospective`) | After each epic | Lessons learned, action items for next epic |
 | **Quick Spec** (`/bmad-bmm-quick-spec`) | Small features (Story 1.6) | 4-step tech spec: Understand → Investigate → Generate → Review |
+| **Code Review** (`/bmad-bmm-code-review`) | After implementation | Adversarial review finding High/Medium/Low issues per story |
+| **E2E Test Generation** (`/bmad-bmm-qa-generate-e2e-tests`) | After features complete | Automated E2E test specs for auth, products, cart, subscriptions, accessibility |
+| **Sprint Status** (`/bmad-bmm-sprint-status`) | During sprints | Status checks surfacing risks, blockers, and progress |
 
 ### How BMAD Prevented Common AI Pitfalls
 
@@ -83,9 +86,9 @@ The **BMAD (Business Method for AI Development)** workflow system provided a str
 
 ```
 Product Brief → PRD → Architecture → UX Design → Epics/Stories
-    → Sprint Plan → Story Specs → Implementation → Retrospective
-                                                        ↓
-                                            Next Epic (informed by retro)
+    → Sprint Plan → Story Specs → Implementation → Code Review → E2E Tests → Retrospective
+                                                                                    ↓
+                                                                        Next Epic (informed by retro)
 ```
 
 Each artifact built on the previous one. The agent never implemented code without a story spec, and never created a story spec without an epic that traced back to the PRD.
