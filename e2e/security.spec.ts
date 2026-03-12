@@ -78,8 +78,9 @@ test.describe("Security - Rate Limiting Graceful Handling", () => {
     await page.getByRole("button", { name: /sign in/i }).click()
 
     // Should show auth error, not a rate limit or server error
-    await expect(page.getByRole("alert")).toBeVisible()
-    const alertText = await page.getByRole("alert").textContent()
+    const alertBox = page.getByRole("alert").filter({ hasText: /.+/ })
+    await expect(alertBox).toBeVisible()
+    const alertText = await alertBox.textContent()
     expect(alertText).not.toContain("rate")
     expect(alertText).not.toContain("server error")
   })

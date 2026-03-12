@@ -51,6 +51,36 @@ jobs:
       - run: npm ci
       - run: npm run test:coverage
 
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      AUTH_SECRET: ci-test-secret-not-for-production
+      AUTH_TRUST_HOST: "true"
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate
+      - run: npm run test:integration
+
   e2e:
     runs-on: ubuntu-latest
     env:
