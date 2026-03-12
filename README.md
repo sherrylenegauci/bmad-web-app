@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brew Mood & Discs (BMAD)
+
+A curated e-commerce web app pairing specialty coffee with vinyl records, organised by mood. Built with Next.js 16, PostgreSQL, and Drizzle ORM.
+
+## Features
+
+- **Coffee & Vinyl Catalogue** — Browse, search, and filter specialty coffee and vinyl records with stock availability
+- **Mood Pairings** — Curated coffee + vinyl pairings organised by mood (Slow Morning, Creative Focus, Evening Wind Down, etc.)
+- **Cart & Checkout** — Full shopping cart with guest checkout and mocked payment processing
+- **Order History** — View past orders with details
+- **Subscriptions** — Subscribe to coffee plans, manage/pause/cancel subscriptions
+- **Authentication** — Registration, login/logout, password reset via Auth.js v5
+- **Privacy & GDPR** — Cookie consent banner, privacy policy, account deletion
+- **Accessibility** — Skip-to-content link, breadcrumbs, WCAG AA colour contrast, axe-core tested
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| Language | TypeScript |
+| Database | PostgreSQL 16 + Drizzle ORM |
+| Auth | Auth.js v5 (next-auth) |
+| Styling | Tailwind CSS v4 |
+| UI Components | shadcn/ui + Base UI |
+| Forms | react-hook-form + Zod |
+| State | Zustand (cart store) |
+| Testing | Vitest (unit/integration) + Playwright (E2E) |
+| CI/CD | GitHub Actions (6 jobs: security, lint, type-check, test, e2e, lighthouse) |
+| Monitoring | Sentry |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- Docker (for PostgreSQL)
+
+### Setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Start the database
+docker compose up -d
+
+# Run migrations
+npm run db:migrate
+
+# Seed demo data
+npm run seed
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo Accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Email | Password |
+|-------|----------|
+| `demo@example.com` | `Password1!` |
+| `customer@example.com` | `Password1!` |
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run type-check` | TypeScript type checking |
+| `npm run test` | Run unit tests |
+| `npm run test:coverage` | Unit tests with coverage report |
+| `npm run test:integration` | Integration tests (uses separate test DB) |
+| `npm run test:e2e` | Playwright E2E tests |
+| `npm run seed` | Seed database with demo data |
+| `npm run db:migrate` | Run database migrations |
+| `npm run db:generate` | Generate migration files |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/              # Next.js App Router pages and API routes
+│   ├── (auth)/       # Login, register, password reset
+│   ├── account/      # User profile and order history
+│   ├── cart/         # Shopping cart
+│   ├── checkout/     # Checkout flow and confirmation
+│   ├── moods/        # Mood collections and pairings
+│   ├── products/     # Coffee and vinyl catalogues
+│   └── actions/      # Server actions (auth, orders, subscriptions)
+├── components/       # React components
+│   ├── ui/           # shadcn/ui primitives
+│   ├── shared/       # Shared components (navigation, footer, etc.)
+│   └── ...           # Feature-specific components
+├── lib/              # Utilities, DB, auth, queries, validators
+├── stores/           # Zustand stores
+└── test/             # Integration test suites
+e2e/                  # Playwright E2E specs
+```
 
-## Deploy on Vercel
+## Testing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **607+ unit tests** across 66 test files (94% statement coverage)
+- **47 integration tests** against real PostgreSQL (checkout, auth, concurrency, queries)
+- **220+ E2E tests** across 24 spec files (auth flows, products, cart, checkout, accessibility, security)
+- **Lighthouse CI** for performance, accessibility, best practices, and SEO
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Methodology
+
+Built entirely using the **BMAD (Business Method for AI Development)** workflow system with Claude Code (Claude Opus 4.6). See `_bmad-output/implementation-artifacts/ai-agent-audit.md` for the full audit.

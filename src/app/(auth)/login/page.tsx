@@ -9,6 +9,7 @@ import { loginSchema, type LoginInput } from "@/lib/validators/auth"
 import { loginUser } from "@/app/actions/auth"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { PasswordInput } from "@/components/ui/password-input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
@@ -108,9 +109,8 @@ export default function LoginPage() {
 
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="password">Password</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               autoComplete="current-password"
               aria-describedby={errors.password ? "password-error" : undefined}
               aria-invalid={!!errors.password}
