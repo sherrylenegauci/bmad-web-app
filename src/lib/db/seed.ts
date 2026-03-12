@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { coffee_products, vinyl_records } from "./schema/products";
 import { moods, mood_pairings } from "./schema/moods";
 import { users } from "./schema/users";
+import { subscriptions } from "./schema/subscriptions";
 
 async function seed() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL });
@@ -400,6 +401,20 @@ async function seed() {
           "Tea-like Rwandan elegance and Coltrane's devotional warmth. A slow morning that touches the transcendent.",
       },
     ]);
+
+    // Seed demo subscription
+    const [demoUser] = await tx
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, "demo@example.com"));
+
+    await tx.insert(subscriptions).values({
+      user_id: demoUser.id,
+      plan: "enthusiast",
+      status: "active",
+      price: 2499,
+      next_delivery_at: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+    });
   });
 
   console.log("Seeding complete!");
@@ -408,6 +423,7 @@ async function seed() {
   console.log("  Vinyl records: 8");
   console.log("  Moods: 5");
   console.log("  Pairings: 12");
+  console.log("  Subscriptions: 1");
 
   await pool.end();
 }

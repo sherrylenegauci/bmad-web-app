@@ -108,4 +108,4 @@ development_status:
   9-2-checkout-flow-integration-tests: done
   9-3-stock-concurrency-subscription-atomicity-tests: done
   9-4-auth-flow-query-filter-integration-tests: done
-  epic-9-retrospective: optional
+  epic-9-retrospective: done

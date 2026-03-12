@@ -45,17 +45,67 @@ npm install
 # Start the database
 docker compose up -d
 
+# Copy environment template and configure
+cp .env.example .env.local
+# Edit .env.local with your DATABASE_URL, AUTH_SECRET, etc.
+
 # Run migrations
 npm run db:migrate
 
 # Seed demo data
-npm run seed
+export $(grep -v '^#' .env.local | xargs) && npx tsx src/lib/db/seed.ts
 
 # Start dev server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Database Setup
+
+The app uses PostgreSQL 16. The quickest way to get a local database running:
+
+```bash
+# Start PostgreSQL via Docker
+docker compose up -d
+
+# Default connection string (update in .env.local):
+# DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sherrylenegauci
+```
+
+**Environment variables** (`.env.local`):
+
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `AUTH_SECRET` | Random secret for Auth.js session encryption |
+| `AUTH_TRUST_HOST` | Set to `true` for local development |
+
+**Migrations**: Always use `npm run db:generate` to create migration files from schema changes, then `npm run db:migrate` to apply. Never create migration SQL files manually.
+
+**Seeding**: The seed script doesn't auto-load `.env.local`, so run it with:
+```bash
+export $(grep -v '^#' .env.local | xargs) && npx tsx src/lib/db/seed.ts
+```
+
+### Integration Test Database
+
+Integration tests use a **separate database** to avoid wiping development data. The `test:integration` script automatically appends `_test` to your `DATABASE_URL`.
+
+```bash
+# Create the test database (one-time setup)
+createdb sherrylenegauci_test
+# Or via psql:
+# psql -c "CREATE DATABASE sherrylenegauci_test;"
+
+# Run migrations on the test database
+export $(grep -v '^#' .env.local | xargs) && export DATABASE_URL="${DATABASE_URL}_test" && npm run db:migrate
+
+# Run integration tests
+npm run test:integration
+```
+
+In CI, the integration job provisions its own PostgreSQL service container — no manual setup needed.
 
 ### Demo Accounts
 

@@ -4,8 +4,10 @@ import {
   integer,
   timestamp,
   index,
+  uniqueIndex,
   pgEnum,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { users } from "./users";
 
 export const subscription_plan = pgEnum("subscription_plan", [
@@ -43,5 +45,8 @@ export const subscriptions = pgTable(
   (table) => [
     index("idx_subscriptions_user_id").on(table.user_id),
     index("idx_subscriptions_status").on(table.status),
+    uniqueIndex("idx_subscriptions_user_active")
+      .on(table.user_id)
+      .where(sql`status IN ('active', 'paused')`),
   ]
 );
