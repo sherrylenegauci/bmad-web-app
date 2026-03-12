@@ -224,10 +224,10 @@ Patterns observed:
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md -- Story 8.4 acceptance criteria, UX-FR5]
-- [Source: _bmad-output/planning-artifacts/ux-design-specification.md -- Line 1002: Breadcrumbs format, when shown, mobile truncation]
-- [Source: _bmad-output/planning-artifacts/ux-design-specification.md -- Line 623: Journey Patterns breadcrumb context]
-- [Source: _bmad-output/planning-artifacts/ux-design-specification.md -- Line 887: Ghost button styling for breadcrumb links]
+- [Source: docs/epics-ux-improvements.md -- Story 8.4 acceptance criteria, UX-FR5]
+- [Source: docs/ux-design-specification.md -- Line 1002: Breadcrumbs format, when shown, mobile truncation]
+- [Source: docs/ux-design-specification.md -- Line 623: Journey Patterns breadcrumb context]
+- [Source: docs/ux-design-specification.md -- Line 887: Ghost button styling for breadcrumb links]
 - [Source: src/app/products/coffee/[slug]/page.tsx -- Current "Back to Coffee Collection" link, lines 56-62]
 - [Source: src/app/products/vinyl/[slug]/page.tsx -- Current "Back to Vinyl Collection" link, lines 56-62]
 - [Source: src/app/moods/[slug]/page.tsx -- Current "Back to Moods" link, lines 133-139]

@@ -100,9 +100,9 @@ No new source files created. No conflicts with existing structure.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md — Testing: Vitest + Playwright]
-- [Source: _bmad-output/planning-artifacts/architecture.md — CI/CD: GitHub Actions pipeline]
-- [Source: _bmad-output/planning-artifacts/epics.md — Story 7.1 acceptance criteria]
+- [Source: docs/architecture.md — Testing: Vitest + Playwright]
+- [Source: docs/architecture.md — CI/CD: GitHub Actions pipeline]
+- [Source: docs/epics.md — Story 7.1 acceptance criteria]
 - [Source: .github/workflows/ci.yml — current CI configuration]
 - [Source: vitest.config.ts — current test configuration]
 

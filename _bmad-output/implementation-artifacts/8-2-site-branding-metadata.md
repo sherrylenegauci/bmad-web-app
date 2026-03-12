@@ -110,7 +110,7 @@ So that I can identify the site among my open tabs.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md -- Story 8.2 acceptance criteria]
+- [Source: docs/epics-ux-improvements.md -- Story 8.2 acceptance criteria]
 - [Source: src/app/layout.tsx -- Current root metadata: title "Sherrylenegauci", description about coffee & vinyl]
 - [Source: src/app/products/vinyl/page.tsx, coffee/page.tsx, moods/page.tsx, privacy/page.tsx, account/privacy/page.tsx -- Static metadata with hardcoded "| Brew & Bass" suffix]
 - [Source: src/app/products/vinyl/[slug]/page.tsx, coffee/[slug]/page.tsx, moods/[slug]/page.tsx, moods/[slug]/pairings/[id]/page.tsx -- Dynamic metadata with hardcoded "| Brew & Bass" suffix]

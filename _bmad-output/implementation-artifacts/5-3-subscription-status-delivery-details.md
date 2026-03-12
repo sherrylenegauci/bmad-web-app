@@ -72,8 +72,8 @@ so that I know what's coming and when.
 - Coffee product query for delivery display
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics.md#Epic 5, Story 5.3]
-- [Source: _bmad-output/planning-artifacts/architecture.md#FR25]
+- [Source: docs/epics.md#Epic 5, Story 5.3]
+- [Source: docs/architecture.md#FR25]
 - [Source: src/lib/db/schema/subscriptions.ts]
 
 ### Dependencies

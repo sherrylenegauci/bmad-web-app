@@ -159,7 +159,7 @@ vi.mock("@/lib/rate-limit", () => ({
 - [Source: src/app/products/vinyl/page.tsx — vinyl search/filter implementation]
 - [Source: src/lib/db/schema/users.ts — users table, password_hash field]
 - [Source: src/lib/db/schema/password-reset-tokens.ts — token storage]
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md — Epic 9, Story 9.4]
+- [Source: docs/epics-ux-improvements.md — Epic 9, Story 9.4]
 
 ## Dev Agent Record
 

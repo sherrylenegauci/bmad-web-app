@@ -113,7 +113,7 @@ Concurrency tests can be non-deterministic. Mitigations:
 - [Source: src/app/actions/subscriptions.ts — subscribe, pauseSubscription, cancelSubscription]
 - [Source: src/lib/services/stock.ts — validateStock, decrementStock with WHERE guard]
 - [Source: _bmad-output/implementation-artifacts/epic-6-retrospective — partial unique index unaddressed]
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md — Epic 9, Story 9.3]
+- [Source: docs/epics-ux-improvements.md — Epic 9, Story 9.3]
 
 ## Dev Agent Record
 

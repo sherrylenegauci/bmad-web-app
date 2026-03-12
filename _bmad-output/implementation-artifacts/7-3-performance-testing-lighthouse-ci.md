@@ -141,10 +141,10 @@ No source files modified. No conflicts with existing structure.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md — Story 7.3 acceptance criteria, QA-FR2]
-- [Source: _bmad-output/planning-artifacts/epics.md — NFR1-6 performance requirements]
-- [Source: _bmad-output/planning-artifacts/architecture.md — CI/CD: GitHub Actions pipeline]
-- [Source: _bmad-output/planning-artifacts/architecture.md — Performance: 2s initial load, NFR1-6]
+- [Source: docs/epics.md — Story 7.3 acceptance criteria, QA-FR2]
+- [Source: docs/epics.md — NFR1-6 performance requirements]
+- [Source: docs/architecture.md — CI/CD: GitHub Actions pipeline]
+- [Source: docs/architecture.md — Performance: 2s initial load, NFR1-6]
 - [Source: .github/workflows/ci.yml — current CI configuration with e2e job pattern]
 - [Source: package.json — current dependencies and scripts]
 

@@ -1,5 +1,5 @@
 ---
-validationTarget: '_bmad-output/planning-artifacts/prd.md'
+validationTarget: 'docs/prd.md'
 validationDate: 2026-03-07
 inputDocuments: ['prd.md', 'product-brief-sherrylenegauci-2026-03-07.md']
 validationStepsCompleted: ['step-v-02-format-detection', 'step-v-03-density-validation', 'step-v-04-brief-coverage', 'step-v-05-measurability', 'step-v-06-traceability', 'step-v-07-implementation-leakage', 'step-v-08-domain-compliance', 'step-v-09-project-type', 'step-v-10-smart', 'step-v-11-holistic-quality', 'step-v-12-completeness', 'step-v-13-report-complete']
@@ -10,7 +10,7 @@ overallStatus: Pass
 
 # PRD Validation Report
 
-**PRD Being Validated:** _bmad-output/planning-artifacts/prd.md
+**PRD Being Validated:** docs/prd.md
 **Validation Date:** 2026-03-07
 
 ## Input Documents

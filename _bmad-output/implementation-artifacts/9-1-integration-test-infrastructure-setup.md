@@ -111,8 +111,8 @@ integration:
 - Config at project root: `vitest.config.integration.ts`
 
 ### References
-- [Source: _bmad-output/planning-artifacts/architecture.md — Testing Standards section]
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md — Epic 9, Story 9.1]
+- [Source: docs/architecture.md — Testing Standards section]
+- [Source: docs/epics-ux-improvements.md — Epic 9, Story 9.1]
 - [Source: src/lib/db/seed.ts — Seed data patterns]
 - [Source: .github/workflows/ci.yml — CI job patterns]
 - [Source: vitest.config.ts — Base Vitest configuration]

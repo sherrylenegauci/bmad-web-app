@@ -72,8 +72,8 @@ so that I have full control over my coffee deliveries.
 - All management actions update `updated_at` column
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics.md#Epic 5, Story 5.2]
-- [Source: _bmad-output/planning-artifacts/architecture.md#FR24]
+- [Source: docs/epics.md#Epic 5, Story 5.2]
+- [Source: docs/architecture.md#FR24]
 - [Source: src/lib/db/schema/subscriptions.ts]
 
 ### Dependencies

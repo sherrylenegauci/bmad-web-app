@@ -142,9 +142,9 @@ No changes needed to:
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md -- Story 7.5 acceptance criteria, QA-FR4]
-- [Source: _bmad-output/planning-artifacts/architecture.md -- Testing: Vitest + Playwright with accessibility testing]
-- [Source: _bmad-output/planning-artifacts/architecture.md -- NFR17-NFR21: WCAG 2.1 AA, keyboard nav, screen reader, colour contrast, alt text]
+- [Source: docs/epics.md -- Story 7.5 acceptance criteria, QA-FR4]
+- [Source: docs/architecture.md -- Testing: Vitest + Playwright with accessibility testing]
+- [Source: docs/architecture.md -- NFR17-NFR21: WCAG 2.1 AA, keyboard nav, screen reader, colour contrast, alt text]
 - [Source: .github/workflows/ci.yml -- existing E2E CI job configuration]
 - [Source: playwright.config.ts -- Playwright test configuration]
 - [axe-core/playwright docs: https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright]

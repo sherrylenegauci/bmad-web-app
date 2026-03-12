@@ -133,8 +133,8 @@ Recent commits show:
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md -- Story 8.3 acceptance criteria, UX-FR4]
-- [Source: _bmad-output/planning-artifacts/ux-design-specification.md -- Accessibility section: landmark regions, skip link testing, focus states]
+- [Source: docs/epics-ux-improvements.md -- Story 8.3 acceptance criteria, UX-FR4]
+- [Source: docs/ux-design-specification.md -- Accessibility section: landmark regions, skip link testing, focus states]
 - [Source: src/app/layout.tsx -- Current root layout with Header, main, Footer structure]
 - [Source: src/components/layout/Header.tsx -- Sticky header with z-50]
 - [Source: e2e/accessibility.spec.ts -- Existing axe-core accessibility tests]

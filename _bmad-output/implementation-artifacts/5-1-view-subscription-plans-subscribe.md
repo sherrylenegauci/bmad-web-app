@@ -77,8 +77,8 @@ so that I can receive regular coffee deliveries without reordering each time.
 - Payment service: `src/lib/services/payment.ts` [Source: architecture.md#Source Tree]
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics.md#Epic 5, Story 5.1]
-- [Source: _bmad-output/planning-artifacts/architecture.md#FR22-FR25]
+- [Source: docs/epics.md#Epic 5, Story 5.1]
+- [Source: docs/architecture.md#FR22-FR25]
 - [Source: src/lib/db/schema/subscriptions.ts]
 
 ## Dev Agent Record

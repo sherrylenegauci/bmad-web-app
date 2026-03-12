@@ -14,8 +14,8 @@ inputDocuments: ['prd.md', 'architecture.md', 'epics.md', 'ux-design-specificati
 **Author:** Murat (TEA Master Test Architect)
 **Status:** Architecture Review Pending
 **Project:** sherrylenegauci
-**PRD Reference:** `_bmad-output/planning-artifacts/prd.md`
-**ADR Reference:** `_bmad-output/planning-artifacts/architecture.md`
+**PRD Reference:** `docs/prd.md`
+**ADR Reference:** `docs/architecture.md`
 
 ---
 

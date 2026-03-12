@@ -186,9 +186,9 @@ Recent commits show:
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md -- Story 8.1 acceptance criteria, UX-FR1, UX-FR2]
-- [Source: _bmad-output/planning-artifacts/architecture.md -- Frontend: shadcn/ui, Zustand for client state, NFR25 friendly error messages]
-- [Source: _bmad-output/planning-artifacts/ux-design-specification.md -- Feedback Patterns section: toast variants, positioning, timing]
+- [Source: docs/epics-ux-improvements.md -- Story 8.1 acceptance criteria, UX-FR1, UX-FR2]
+- [Source: docs/architecture.md -- Frontend: shadcn/ui, Zustand for client state, NFR25 friendly error messages]
+- [Source: docs/ux-design-specification.md -- Feedback Patterns section: toast variants, positioning, timing]
 - [Source: src/stores/toast-store.ts -- Current custom toast implementation]
 - [Source: src/components/ui/sonner.tsx -- Existing Sonner wrapper (unused)]
 - [Source: src/components/shared/Toast.tsx -- Current custom Toast UI component]

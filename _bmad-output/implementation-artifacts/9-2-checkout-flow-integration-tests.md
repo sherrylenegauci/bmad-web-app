@@ -110,7 +110,7 @@ Flow:
 - [Source: src/app/actions/checkout.ts — registerPostCheckout implementation]
 - [Source: src/lib/validations/checkout.ts — DetailsInput, PaymentInput schemas]
 - [Source: src/lib/services/stock.ts — validateStock, decrementStock]
-- [Source: _bmad-output/planning-artifacts/epics-ux-improvements.md — Epic 9, Story 9.2]
+- [Source: docs/epics-ux-improvements.md — Epic 9, Story 9.2]
 
 ## Dev Agent Record
 
