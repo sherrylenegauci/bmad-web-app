@@ -48,7 +48,11 @@ vi.mock("@/components/ui/card", () => ({
 }))
 
 vi.mock("@/components/ui/button", () => ({
-  buttonVariants: () => "button-class",
+  Button: ({ children, render }: { children: React.ReactNode; render?: { props?: { href?: string } }; size?: string }) => {
+    const href = render?.props?.href
+    if (href) return <a href={href}>{children}</a>
+    return <button>{children}</button>
+  },
 }))
 
 // Mock lucide-react

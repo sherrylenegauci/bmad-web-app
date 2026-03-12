@@ -8,7 +8,7 @@ import { getCurrentUser } from "@/lib/auth/session"
 import { PriceDisplay } from "@/components/shared/PriceDisplay"
 import { PostCheckoutRegistration } from "@/components/checkout/PostCheckoutRegistration"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 
 interface ConfirmationPageProps {
   searchParams: Promise<{ orderId?: string }>
@@ -150,9 +150,9 @@ export default async function ConfirmationPage({ searchParams }: ConfirmationPag
       )}
 
       <div className="text-center">
-        <Link href="/moods" className={buttonVariants({ size: "lg" })}>
+        <Button size="lg" nativeButton={false} render={<Link href="/moods" />}>
           Continue Shopping
-        </Link>
+        </Button>
       </div>
     </div>
   )
