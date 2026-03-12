@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useState } from "react"
 import { pauseSubscription, resumeSubscription, cancelSubscription, changePlan } from "@/app/actions/subscriptions"
 import { SubscriptionStatusBadge, type SubscriptionStatus } from "@/components/shared/SubscriptionStatusBadge"
 import { SUBSCRIPTION_PLANS } from "@/lib/subscriptions/plans"
@@ -24,65 +24,65 @@ interface SubscriptionManagementProps {
 }
 
 export function SubscriptionManagement({ subscription }: SubscriptionManagementProps) {
-  const [isPending, startTransition] = useTransition()
+  const [pendingAction, setPendingAction] = useState<"pause" | "resume" | "cancel" | "changePlan" | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [showChangePlan, setShowChangePlan] = useState(false)
   const [showCancelConfirm, setShowCancelConfirm] = useState(false)
 
   const plan = SUBSCRIPTION_PLANS.find((p) => p.id === subscription.plan)
 
-  function handlePause() {
-    startTransition(async () => {
-      setError(null)
-      const result = await pauseSubscription()
-      if (result.success) {
-        showToast("Subscription paused", "success")
-      } else {
-        setError(result.error.message)
-        showToast(result.error.message, "error")
-      }
-    })
+  async function handlePause() {
+    setPendingAction("pause")
+    setError(null)
+    const result = await pauseSubscription()
+    if (result.success) {
+      showToast("Subscription paused", "success")
+    } else {
+      setError(result.error.message)
+      showToast(result.error.message, "error")
+    }
+    setPendingAction(null)
   }
 
-  function handleResume() {
-    startTransition(async () => {
-      setError(null)
-      const result = await resumeSubscription()
-      if (result.success) {
-        showToast("Subscription resumed", "success")
-      } else {
-        setError(result.error.message)
-        showToast(result.error.message, "error")
-      }
-    })
+  async function handleResume() {
+    setPendingAction("resume")
+    setError(null)
+    const result = await resumeSubscription()
+    if (result.success) {
+      showToast("Subscription resumed", "success")
+    } else {
+      setError(result.error.message)
+      showToast(result.error.message, "error")
+    }
+    setPendingAction(null)
   }
 
-  function handleCancel() {
-    startTransition(async () => {
-      setError(null)
-      const result = await cancelSubscription()
-      if (result.success) {
-        showToast("Subscription cancelled", "success")
-      } else {
-        setError(result.error.message)
-        showToast(result.error.message, "error")
-      }
-      setShowCancelConfirm(false)
-    })
+  async function handleCancel() {
+    setPendingAction("cancel")
+    setError(null)
+    const result = await cancelSubscription()
+    if (result.success) {
+      showToast("Subscription cancelled", "success")
+    } else {
+      setError(result.error.message)
+      showToast(result.error.message, "error")
+    }
+    setShowCancelConfirm(false)
+    setPendingAction(null)
   }
 
-  function handleChangePlan(newPlan: string) {
-    startTransition(async () => {
-      setError(null)
-      const result = await changePlan({ plan: newPlan })
-      if (result.success) {
-        showToast("Plan updated", "success")
-        setShowChangePlan(false)
-      } else {
-        setError(result.error.message)
-        showToast(result.error.message, "error")
-      }
-    })
+  async function handleChangePlan(newPlan: string) {
+    setPendingAction("changePlan")
+    setError(null)
+    const result = await changePlan({ plan: newPlan })
+    if (result.success) {
+      showToast("Plan updated", "success")
+      setShowChangePlan(false)
+    } else {
+      setError(result.error.message)
+      showToast(result.error.message, "error")
+    }
+    setPendingAction(null)
   }
 
   return (
@@ -144,13 +144,13 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
       {/* Actions */}
       {subscription.status === "active" && (
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" onClick={handlePause} disabled={isPending}>
-            {isPending ? "Processing..." : "Pause Subscription"}
+          <Button variant="outline" onClick={handlePause} disabled={pendingAction !== null}>
+            {pendingAction === "pause" ? "Pausing..." : "Pause Subscription"}
           </Button>
-          <Button variant="outline" onClick={() => setShowChangePlan(!showChangePlan)} disabled={isPending}>
+          <Button variant="outline" onClick={() => setShowChangePlan(!showChangePlan)} disabled={pendingAction !== null}>
             Change Plan
           </Button>
-          <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => setShowCancelConfirm(true)} disabled={isPending}>
+          <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => setShowCancelConfirm(true)} disabled={pendingAction !== null}>
             Cancel Subscription
           </Button>
         </div>
@@ -158,10 +158,10 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
 
       {subscription.status === "paused" && (
         <div className="flex flex-wrap gap-3">
-          <Button onClick={handleResume} disabled={isPending}>
-            {isPending ? "Processing..." : "Resume Subscription"}
+          <Button onClick={handleResume} disabled={pendingAction !== null}>
+            {pendingAction === "resume" ? "Resuming..." : "Resume Subscription"}
           </Button>
-          <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => setShowCancelConfirm(true)} disabled={isPending}>
+          <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => setShowCancelConfirm(true)} disabled={pendingAction !== null}>
             Cancel Subscription
           </Button>
         </div>
@@ -182,7 +182,7 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
               <button
                 key={p.id}
                 onClick={() => handleChangePlan(p.id)}
-                disabled={isPending}
+                disabled={pendingAction !== null}
                 className="rounded-lg border p-4 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:opacity-50"
               >
                 <span className="font-semibold">{p.name}</span>
@@ -202,11 +202,11 @@ export function SubscriptionManagement({ subscription }: SubscriptionManagementP
             You will lose access to your subscription immediately. You can always resubscribe later.
           </p>
           <div className="mt-4 flex gap-3">
-            <Button variant="outline" size="sm" onClick={() => setShowCancelConfirm(false)} disabled={isPending}>
+            <Button variant="outline" size="sm" onClick={() => setShowCancelConfirm(false)} disabled={pendingAction !== null}>
               Keep Subscription
             </Button>
-            <Button variant="destructive" size="sm" onClick={handleCancel} disabled={isPending}>
-              {isPending ? "Cancelling..." : "Yes, Cancel"}
+            <Button variant="destructive" size="sm" onClick={handleCancel} disabled={pendingAction !== null}>
+              {pendingAction === "cancel" ? "Cancelling..." : "Yes, Cancel"}
             </Button>
           </div>
         </div>

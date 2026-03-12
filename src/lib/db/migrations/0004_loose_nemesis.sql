@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "idx_subscriptions_user_active" ON "subscriptions" USING btree ("user_id") WHERE status IN ('active', 'paused');
