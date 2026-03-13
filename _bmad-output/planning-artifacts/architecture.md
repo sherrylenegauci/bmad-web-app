@@ -121,7 +121,8 @@ Hot module replacement via Turbopack, TypeScript type checking, ESLint for code 
 
 **Deferred Decisions (Post-MVP):**
 - Social login providers (Phase 2)
-- Redis-based session revocation blocklist (implement if needed)
+- Redis-based session revocation blocklist (Auth.js v5 JWT has no server-side revocation; implement if instant session invalidation is needed)
+- Separate refresh token rotation (Auth.js v5 does not support this natively; current 30-min JWT with sliding expiry is sufficient for MVP)
 - Migration from Vercel to Railway (if costs grow)
 
 ### Data Architecture
@@ -142,8 +143,8 @@ Hot module replacement via Turbopack, TypeScript type checking, ESLint for code 
 |---|---|---|
 | Auth framework | Auth.js v5 | Free, self-hosted, native Next.js integration |
 | Auth providers (MVP) | Email/password only | Social login deferred to Phase 2 |
-| Session strategy | JWT with refresh token rotation | 15-min access tokens, 7-day refresh tokens |
-| Token revocation | Upstash Redis blocklist | Supports GDPR account deletion, password resets |
+| Session strategy | JWT (Auth.js v5 built-in) | 30-minute session maxAge; Auth.js v5 does not support separate refresh token rotation — single JWT with sliding expiry |
+| Token revocation | Not implemented (MVP) | Auth.js v5 JWT strategy has no server-side revocation; session expires naturally. Redis blocklist deferred to Phase 2 if needed |
 | Password hashing | Argon2id | Memory-hard, resists GPU attacks, current best practice |
 | Authorization | Middleware-based RBAC | Two roles (user/admin), centralised in Next.js middleware |
 | Data encryption | PII encrypted at rest (NFR13) | Handled at database layer |
@@ -670,7 +671,7 @@ Project structure directly maps to Next.js App Router conventions. Every FR cate
 | NFR Range | Status | Architectural Support |
 |---|---|---|
 | NFR1-NFR6 (Performance) | Covered | Turbopack, cacheLife/cacheTag, next/image, Redis caching, Tailwind |
-| NFR7-NFR13 (Security) | Covered | HTTPS (Vercel), Argon2id, JWT 15-min tokens, middleware RBAC, Zod validation, GDPR, PII encryption |
+| NFR7-NFR13 (Security) | Covered | HTTPS (Vercel), Argon2id, JWT 30-min sessions, middleware RBAC, Zod validation, GDPR, cookie consent |
 | NFR14-NFR16 (Scalability) | Covered | Vercel auto-scaling, serverless PostgreSQL, Redis, optimised queries |
 | NFR17-NFR21 (Accessibility) | Covered | shadcn/ui (Radix primitives), semantic HTML, WCAG 2.1 AA enforcement |
 | NFR22-NFR25 (Reliability) | Covered | Vercel uptime, Sentry alerting, managed DB backups, ErrorFallback |
@@ -749,6 +750,38 @@ All 5 pattern categories (naming, structure, format, communication, process) spe
 - OpenAPI tooling selection (during API development)
 - Social login providers (Phase 2)
 - Redis session blocklist for instant revocation (if needed)
+
+### Architecture-to-Story Traceability
+
+| Architecture Decision | Stories Implementing It |
+|---|---|
+| **Auth.js v5 + JWT + Argon2id** | 1.1 (scaffold), 1.2 (registration), 1.3 (login/logout), 1.4 (password reset), 1.5 (profile), 1.6 (show/hide password) |
+| **Drizzle ORM + PostgreSQL schema** | 1.1 (scaffold + schema), 2.1–2.4 (products), 3.1–3.3 (moods/pairings), 4.1–4.4 (orders), 5.1–5.3 (subscriptions) |
+| **Next.js Server Actions for mutations** | 1.2–1.5 (auth actions), 4.1 (cart), 4.2 (checkout), 5.1–5.2 (subscriptions), 6.2 (account deletion) |
+| **Zustand client state** | 4.1 (cart store), 8.1 (toast notification store) |
+| **shadcn/ui + Tailwind** | All UI stories; 7.5 (accessibility compliance), 8.1–8.8 (UX improvements) |
+| **Next.js App Router + SSR** | 2.1–2.4 (product pages), 3.1–3.3 (mood/pairing pages), 8.2 (SEO metadata) |
+| **Middleware RBAC** | 1.1 (scaffold), 1.3 (auth middleware), 6.1 (cookie consent) |
+| **React Hook Form + Zod validation** | 1.2 (registration), 1.3 (login), 1.4 (password reset), 1.5 (profile), 4.2 (checkout) |
+| **GitHub Actions CI/CD** | 7.1 (coverage gate), 7.3 (Lighthouse CI), 7.4 (security scanning), 7.5 (accessibility), 9.1 (integration test CI) |
+| **Vitest + Playwright testing** | 7.1–7.2 (coverage), 7.5 (accessibility E2E), 9.1–9.4 (integration tests) |
+| **Rate limiting (IP-based, in-memory MVP)** | 1.3 (login), 7.4 (security testing) |
+| **GDPR / Privacy** | 6.1 (cookie consent + privacy policy), 6.2 (account deletion) |
+| **Stock validation** | 2.4 (stock display), 4.1 (cart add validation), 4.2 (checkout stock check), 9.3 (concurrency tests) |
+| **Subscription commerce** | 5.1 (plans + subscribe), 5.2 (manage), 5.3 (status/delivery), 9.3 (atomicity tests) |
+
+**Decisions spec'd but deferred or adapted during implementation:**
+
+| Spec Decision | Actual Implementation | Reason |
+|---|---|---|
+| JWT 15-min access + 7-day refresh tokens | Auth.js v5 JWT with 30-min sliding session | Auth.js v5 does not support separate refresh token rotation |
+| Upstash Redis for caching/rate limiting | In-memory rate limiter, no Redis | MVP scope; graceful degradation when Redis unavailable |
+| Token revocation via Redis blocklist | Not implemented | Auth.js JWT has no server-side revocation mechanism |
+| PII encrypted at rest (NFR13) | Standard PostgreSQL storage | Encryption at rest handled by managed DB provider (Neon), not application-level |
+| OpenAPI/Swagger documentation | Not implemented | Server Actions don't expose REST endpoints; deferred |
+| Admin CRUD routes (FR26-FR35) | Not implemented | Admin surface deferred to Phase 2 |
+| Support/contact form (FR36-FR38) | Not implemented | Deferred to Phase 2 |
+| Google Analytics (FR41) | Not implemented | Deferred to Phase 2 |
 
 ### Implementation Handoff
 
