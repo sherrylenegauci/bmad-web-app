@@ -1,6 +1,6 @@
 # Story 9.4: Auth Flow & Query Filter Integration Tests
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

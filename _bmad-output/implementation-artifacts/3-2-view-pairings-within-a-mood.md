@@ -1,6 +1,6 @@
 # Story 3.2: View Pairings Within a Mood
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

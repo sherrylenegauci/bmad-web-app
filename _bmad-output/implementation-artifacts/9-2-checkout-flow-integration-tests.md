@@ -1,6 +1,6 @@
 # Story 9.2: Checkout Flow Integration Tests
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

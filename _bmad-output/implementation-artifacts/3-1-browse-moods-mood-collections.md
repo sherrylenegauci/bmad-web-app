@@ -1,6 +1,6 @@
 # Story 3.1: Browse Moods & Mood Collections
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
