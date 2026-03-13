@@ -1,6 +1,6 @@
 # Story 3.0: Site Navigation Shell
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

@@ -1,6 +1,6 @@
 # Story 9.3: Stock Concurrency & Subscription Atomicity Tests
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

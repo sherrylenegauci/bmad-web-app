@@ -1,6 +1,6 @@
 # Story 2.3: Product Search & Filtering
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

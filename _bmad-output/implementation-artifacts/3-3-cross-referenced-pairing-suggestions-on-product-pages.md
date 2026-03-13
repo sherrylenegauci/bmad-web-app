@@ -1,6 +1,6 @@
 # Story 3.3: Cross-Referenced Pairing Suggestions on Product Pages
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 

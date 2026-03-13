@@ -1,6 +1,6 @@
 # Story 9.1: Integration Test Infrastructure Setup
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
