@@ -10,11 +10,11 @@ so that I can securely access my account.
 
 ## Acceptance Criteria
 
-1. **Given** I am on the login page **When** I enter valid credentials and submit **Then** I am authenticated with a JWT (15-min access token, 7-day refresh token) **And** I am redirected to the homepage
+1. **Given** I am on the login page **When** I enter valid credentials and submit **Then** I am authenticated with a JWT (30-min sliding session via Auth.js v5 — separate refresh token rotation deferred, see architecture.md) **And** I am redirected to the homepage
 
 2. **Given** I am logged in **When** I click logout **Then** my session is invalidated and I am redirected to the homepage **And** I can no longer access protected routes
 
-3. **Given** I am logged in **When** 30 minutes of inactivity pass (NFR9) **Then** my session expires and I am prompted to log in again
+3. **Given** I am logged in **When** 30 minutes of inactivity pass (NFR9) **Then** my session expires via JWT maxAge (Auth.js v5 session.maxAge = 1800s) and I am prompted to log in again
 
 4. **Given** I am on the login page **When** I enter incorrect credentials **Then** I see a generic error message ("Invalid email or password") **And** the system does not reveal whether the email exists
 
