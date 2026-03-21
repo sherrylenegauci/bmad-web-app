@@ -770,6 +770,21 @@ All 5 pattern categories (naming, structure, format, communication, process) spe
 | **Stock validation** | 2.4 (stock display), 4.1 (cart add validation), 4.2 (checkout stock check), 9.3 (concurrency tests) |
 | **Subscription commerce** | 5.1 (plans + subscribe), 5.2 (manage), 5.3 (status/delivery), 9.3 (atomicity tests) |
 
+### Story-to-Domain-Model Traceability
+
+| Domain Entity | Schema File | Stories Creating/Modifying | Key Relationships |
+|---|---|---|---|
+| **Users** | `schema/users.ts` | 1.1 (scaffold), 1.2 (registration), 1.4 (password reset), 1.5 (profile), 6.2 (account deletion) | → Orders, Subscriptions, Sessions |
+| **Sessions** | `schema/users.ts` | 1.3 (login/logout), 1.4 (password reset invalidation) | → Users |
+| **Coffee Products** | `schema/products.ts` | 1.1 (schema), 2.1 (catalogue pages), 2.3 (search/filter), 2.4 (stock display) | → Order Items, Mood Pairings |
+| **Vinyl Records** | `schema/products.ts` | 1.1 (schema), 2.2 (catalogue pages), 2.3 (search/filter), 2.4 (stock display) | → Order Items, Mood Pairings |
+| **Moods** | `schema/moods.ts` | 3.1 (browse moods), 3.2 (view pairings) | → Mood Pairings |
+| **Mood Pairings** | `schema/moods.ts` | 3.1 (mood collections), 3.2 (pairing detail), 3.3 (cross-references) | → Moods, Coffee Products, Vinyl Records |
+| **Orders** | `schema/orders.ts` | 4.1 (cart→order), 4.2 (checkout), 4.3 (confirmation), 4.4 (history) | → Users, Order Items |
+| **Order Items** | `schema/orders.ts` | 4.1 (add to cart), 4.2 (checkout validation) | → Orders, Coffee Products, Vinyl Records |
+| **Subscriptions** | `schema/subscriptions.ts` | 5.1 (subscribe), 5.2 (manage), 5.3 (status/delivery) | → Users |
+| **Password Reset Tokens** | `schema/users.ts` | 1.4 (password reset flow) | → Users |
+
 **Decisions spec'd but deferred or adapted during implementation:**
 
 | Spec Decision | Actual Implementation | Reason |

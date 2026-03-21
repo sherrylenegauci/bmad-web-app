@@ -1,6 +1,6 @@
 # Story 1.4: Password Reset
 
-Status: review
+Status: done
 
 ## Story
 
