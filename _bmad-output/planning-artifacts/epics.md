@@ -96,7 +96,7 @@ NFR28: External service failures (payment, analytics) handled gracefully without
 - Starter template: `npx create-next-app@latest sherrylenegauci --typescript --tailwind --eslint --app --src-dir --turbopack` — this is Epic 1 Story 1
 - Tech stack: Next.js 16, TypeScript, Tailwind CSS, Drizzle ORM, PostgreSQL (Neon/Supabase), Auth.js v5, Upstash Redis, Zustand, shadcn/ui, Vitest + Playwright
 - Database schema split by domain: `schema/products.ts`, `schema/orders.ts`, `schema/users.ts`, `schema/moods.ts`, `schema/subscriptions.ts`, `schema/support.ts`
-- Auth: JWT with 15-min access tokens, 7-day refresh tokens, Argon2id password hashing
+- Auth: JWT with 30-min sliding session (Auth.js v5), Argon2id password hashing (separate refresh token rotation deferred — see architecture.md Deferred Decisions)
 - Middleware-based RBAC: two roles (user/admin)
 - API pattern: Server Actions for mutations, Route Handlers for REST endpoints
 - Standard error shape: `{ success, data?, error?: { code, message } }`
@@ -267,7 +267,7 @@ So that I can securely access my account.
 
 **Given** I am on the login page
 **When** I enter valid credentials and submit
-**Then** I am authenticated with a JWT (15-min access token, 7-day refresh token)
+**Then** I am authenticated with a JWT (30-min sliding session — see architecture.md for token strategy rationale)
 **And** I am redirected to the homepage
 
 **Given** I am logged in
