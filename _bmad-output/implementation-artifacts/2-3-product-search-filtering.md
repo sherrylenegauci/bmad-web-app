@@ -322,3 +322,14 @@ drizzle/
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Search within 1s (NFR3) | `src/components/shared/SearchBar.tsx`, `src/lib/queries/products.ts` | `src/components/shared/SearchBar.test.tsx`, `src/lib/queries/products.test.ts`, `e2e/products-coffee-search.spec.ts`, `e2e/products-vinyl-search.spec.ts` |
+| 2 | Coffee filters (roast, origin, price) | `src/components/products/CoffeeFilters.tsx` | `src/components/products/CoffeeFilters.test.tsx`, `e2e/products-coffee-search.spec.ts` |
+| 3 | Vinyl filters (genre, artist, price) | `src/components/products/VinylFilters.tsx` | `src/components/products/VinylFilters.test.tsx`, `e2e/products-vinyl-search.spec.ts` |
+| 4 | Empty state + clear filters CTA | `src/components/shared/EmptyFilterState.tsx` | `src/components/shared/EmptyFilterState.test.tsx`, `e2e/products-coffee-search.spec.ts` |
+| 5 | Keyboard accessibility | `src/components/shared/SearchBar.tsx` | `src/components/shared/SearchBar.test.tsx` |
+| 6 | Pagination | `src/components/shared/Pagination.tsx` | `src/components/shared/Pagination.test.tsx`, `e2e/products-coffee-search.spec.ts` |

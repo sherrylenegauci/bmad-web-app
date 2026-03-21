@@ -88,3 +88,12 @@ so that I have full control over my coffee deliveries.
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Management UI with current plan | `src/components/subscriptions/SubscriptionManagement.tsx` | `src/components/subscriptions/SubscriptionManagement.test.tsx`, `e2e/subscriptions.spec.ts` |
+| 2 | Pause/resume functionality | `src/app/actions/subscriptions.ts` | `src/app/actions/subscriptions.test.ts`, `e2e/subscriptions.spec.ts` |
+| 3 | Cancel with confirmation | `src/app/actions/subscriptions.ts` | `src/app/actions/subscriptions.test.ts`, `e2e/subscriptions.spec.ts` |
+| 4 | Change plan | `src/app/actions/subscriptions.ts` | `src/app/actions/subscriptions.test.ts`, `e2e/subscriptions.spec.ts` |

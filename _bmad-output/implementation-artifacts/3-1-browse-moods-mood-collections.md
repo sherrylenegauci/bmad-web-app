@@ -200,3 +200,13 @@ e2e/
 - [Source: ux-design-specification.md#FeaturedPairingBlock] — homepage featured section
 - [Source: prd.md#FR1, FR5] — Browse mood collections
 - [Source: prd.md#NFR17-19] — Accessibility requirements
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Mood collection cards grid | `src/components/shared/MoodCollectionCard.tsx`, `src/app/moods/page.tsx` | `src/components/shared/MoodCollectionCard.test.tsx`, `e2e/moods.spec.ts` |
+| 2 | Click card → mood page | `src/app/moods/[slug]/page.tsx` | `e2e/moods.spec.ts` |
+| 3 | Featured moods on homepage | `src/app/page.tsx` | `e2e/home.spec.ts` |
+| 4 | Mobile responsive layout | `src/components/shared/MoodCollectionCard.tsx` | `e2e/moods.spec.ts` |
+| 5 | Keyboard + screen reader support | `src/components/shared/MoodCollectionCard.tsx` | `src/components/shared/MoodCollectionCard.test.tsx`, `e2e/moods.spec.ts` |

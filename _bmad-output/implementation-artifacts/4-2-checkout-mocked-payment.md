@@ -96,3 +96,13 @@ paymentSchema: { cardNumber, expiryMonth, expiryYear, cvc, nameOnCard }
 - Story 4.1 (Cart) — cart store provides items
 - Existing auth system — for linking orders to users
 - Existing order schema — orders + order_items tables
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Stepped checkout form | `src/components/checkout/DetailsStep.tsx`, `src/components/checkout/PaymentStep.tsx` | `src/components/checkout/DetailsStep.test.tsx`, `src/components/checkout/PaymentStep.test.tsx`, `e2e/checkout.spec.ts` |
+| 2 | Details step with validation | `src/lib/validations/checkout.ts` | `src/lib/validations/checkout.test.ts`, `e2e/checkout.spec.ts` |
+| 3 | Mocked payment processing | `src/lib/services/payment.ts` | `src/lib/services/payment.test.ts`, `e2e/checkout.spec.ts` |
+| 4 | Stock validation before payment | `src/lib/services/stock.ts` | `src/lib/services/stock.test.ts`, `src/test/integration/checkout.test.ts` |
+| 5 | Order creation + stock decrement | `src/app/actions/orders.ts` | `src/app/actions/orders.test.ts`, `src/test/integration/checkout.test.ts` |

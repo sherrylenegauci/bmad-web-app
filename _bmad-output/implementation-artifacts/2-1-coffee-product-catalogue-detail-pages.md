@@ -357,3 +357,14 @@ None — clean implementation, all tests passed first run.
 - `_bmad-output/implementation-artifacts/sprint-status.yaml` — updated statuses
 - `_bmad-output/implementation-artifacts/2-1-coffee-product-catalogue-detail-pages.md` — story file updated
 - `package.json` — added @testing-library/react, @testing-library/jest-dom, jsdom
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Coffee catalogue with ProductCards | `src/app/products/coffee/page.tsx`, `src/components/shared/ProductCard.tsx` | `src/components/shared/ProductCard.test.tsx`, `e2e/products-coffee.spec.ts` |
+| 2 | Click card → detail page | `src/app/products/coffee/[slug]/page.tsx` | `e2e/products-coffee.spec.ts` |
+| 3 | Full product info on detail | `src/app/products/coffee/[slug]/page.tsx` | `e2e/products-coffee.spec.ts` |
+| 4 | Mobile responsive layout | `src/components/shared/ProductCard.tsx` | `e2e/products-coffee.spec.ts` |
+| 5 | Keyboard nav + screen reader | `src/components/shared/ProductCard.tsx` | `src/components/shared/ProductCard.test.tsx`, `e2e/products-coffee.spec.ts` |
+| 6 | Out-of-stock indicator | `src/components/shared/StockIndicator.tsx` | `src/components/shared/StockIndicator.test.tsx`, `e2e/products-coffee.spec.ts` |

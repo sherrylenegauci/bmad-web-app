@@ -247,3 +247,11 @@ Claude Opus 4.6
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Breadcrumbs on product pages | `src/components/shared/Breadcrumbs.tsx` | `src/components/shared/Breadcrumbs.test.tsx`, `e2e/breadcrumbs.spec.ts` |
+| 2 | Breadcrumbs on mood pages | `src/components/shared/Breadcrumbs.tsx` | `e2e/breadcrumbs.spec.ts` |
+| 3 | JSON-LD structured data | `src/components/shared/BreadcrumbJsonLd.tsx` | `src/components/shared/BreadcrumbJsonLd.test.tsx` |

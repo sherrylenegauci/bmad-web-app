@@ -125,3 +125,10 @@ So that I can identify the site among my open tabs.
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Site metadata + Open Graph | `src/app/layout.tsx` | `src/app/layout.test.ts` |
+| 2 | Favicon and brand assets | `src/app/icon.tsx` | Visual verification |

@@ -42,3 +42,12 @@ so that I can make an informed choice about my data.
 - Banner appears on first visit
 - Banner hidden after accepting
 - Privacy page accessible from footer
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Cookie consent banner | `src/components/shared/CookieConsent.tsx` | `src/components/shared/CookieConsent.test.tsx`, `e2e/cookie-consent.spec.ts` |
+| 2 | Preference persistence (localStorage) | `src/components/shared/CookieConsent.tsx` | `src/components/shared/CookieConsent.test.tsx`, `e2e/cookie-consent.spec.ts` |
+| 3 | Privacy policy page | `src/app/privacy/page.tsx` | `e2e/cookie-consent.spec.ts` |
+| 4 | Keyboard + screen reader accessible | `src/components/shared/CookieConsent.tsx` | `src/components/shared/CookieConsent.test.tsx`, `e2e/cookie-consent.spec.ts` |

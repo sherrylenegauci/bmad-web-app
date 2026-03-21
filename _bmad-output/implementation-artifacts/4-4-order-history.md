@@ -74,3 +74,12 @@ No schema changes — reads from existing orders + order_items tables.
 - Story 4.2/4.3 (Checkout/Confirmation) — creates orders
 - Existing auth system — for protected routes
 - Existing account page — for navigation
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Protected order history page | `src/app/account/orders/page.tsx` | `src/app/account/orders/page.test.tsx`, `e2e/order-history.spec.ts` |
+| 2 | Order list with status badges | `src/components/shared/OrderStatusBadge.tsx` | `src/components/shared/OrderStatusBadge.test.tsx`, `e2e/order-history.spec.ts` |
+| 3 | Click → order detail view | `src/app/account/orders/[id]/page.tsx` | `src/app/account/orders/[id]/page.test.tsx`, `e2e/order-history.spec.ts` |
+| 4 | Empty state (no orders) | `src/app/account/orders/page.tsx` | `e2e/order-history.spec.ts` |

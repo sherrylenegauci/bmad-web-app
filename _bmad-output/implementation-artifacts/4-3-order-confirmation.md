@@ -60,3 +60,12 @@ No schema changes — reads from existing orders + order_items.
 ### Dependencies
 - Story 4.2 (Checkout) — creates orders that this page displays
 - Existing auth system — for post-checkout registration
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Confirmation page after payment | `src/app/checkout/confirmation/page.tsx` | `src/app/checkout/confirmation/page.test.tsx`, `e2e/checkout-confirmation.spec.ts` |
+| 2 | Order details display | `src/components/checkout/OrderSummary.tsx` | `src/components/checkout/OrderSummary.test.tsx`, `e2e/checkout-confirmation.spec.ts` |
+| 3 | Guest registration prompt | `src/components/checkout/PostCheckoutRegistration.tsx` | `src/components/checkout/PostCheckoutRegistration.test.tsx`, `e2e/checkout-confirmation.spec.ts` |
+| 4 | Continue shopping CTA | `src/app/checkout/confirmation/page.tsx` | `e2e/checkout-confirmation.spec.ts` |

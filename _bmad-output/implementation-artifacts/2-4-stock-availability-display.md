@@ -231,3 +231,14 @@ e2e/
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Stock display within 1s (NFR6) | `src/components/shared/LiveStockIndicator.tsx`, `src/app/api/stock/[type]/[slug]/route.ts` | `src/components/shared/LiveStockIndicator.test.tsx`, `src/hooks/useStockPolling.test.ts` |
+| 2 | "In Stock" indicator | `src/components/shared/StockIndicator.tsx` | `src/components/shared/StockIndicator.test.tsx` |
+| 3 | "Low Stock" indicator (≤5) | `src/components/shared/StockIndicator.tsx` | `src/components/shared/StockIndicator.test.tsx` |
+| 4 | "Out of Stock" + disabled cart | `src/components/shared/StockIndicator.tsx` | `src/components/shared/StockIndicator.test.tsx` |
+| 5 | Live polling (30-60s) | `src/hooks/useStockPolling.ts` | `src/hooks/useStockPolling.test.ts`, `src/components/shared/LiveStockIndicator.test.tsx` |
+| 6 | Cache with DB fallback | `src/lib/cache/stock.ts` | `src/lib/cache/stock.test.ts` |

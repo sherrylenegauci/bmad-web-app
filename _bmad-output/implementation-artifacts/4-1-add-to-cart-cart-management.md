@@ -87,3 +87,15 @@ No schema changes needed — cart is client-side only.
 - Zustand (already installed)
 - Existing product detail pages
 - Existing Header component
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Add to Cart button (stock-aware) | `src/components/shared/CartButton.tsx` | `src/components/shared/CartButton.test.tsx`, `e2e/cart.spec.ts` |
+| 2 | Toast on add to cart | `src/stores/toast-store.ts` | `src/stores/toast-store.test.ts`, `e2e/cart.spec.ts` |
+| 3 | Cart badge in header | `src/components/layout/CartBadge.tsx` | `src/components/layout/CartBadge.test.tsx`, `e2e/cart.spec.ts` |
+| 4 | Cart page with item rows | `src/app/cart/page.tsx`, `src/components/shared/CartItemRow.tsx` | `src/app/cart/__tests__/page.test.tsx`, `e2e/cart.spec.ts` |
+| 5 | Quantity management | `src/stores/cart-store.ts`, `src/components/shared/CartItemRow.tsx` | `src/stores/cart-store.test.ts`, `src/components/shared/CartItemRow.test.tsx`, `e2e/cart.spec.ts` |
+| 6 | Empty cart state | `src/app/cart/page.tsx` | `e2e/cart.spec.ts` |
+| 7 | Zustand + localStorage persistence | `src/stores/cart-store.ts` | `src/stores/cart-store.test.ts` |
