@@ -234,3 +234,11 @@ Claude Opus 4.6
 - `src/components/subscriptions/SubscriptionPlanSelector.tsx` — modified (added toast)
 - `src/components/shared/Toast.tsx` — deleted
 - `src/components/shared/Toast.test.tsx` — deleted
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Success toast (4s auto-dismiss) | `src/stores/toast-store.ts` | `src/stores/toast-store.test.ts`, `e2e/cart.spec.ts` |
+| 2 | Error toast (6s auto-dismiss) | `src/stores/toast-store.ts` | `src/stores/toast-store.test.ts` |
+| 3 | Screen reader support (aria-live) | `src/stores/toast-store.ts` | `src/stores/toast-store.test.ts` |

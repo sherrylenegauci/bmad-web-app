@@ -90,3 +90,12 @@ so that I can receive regular coffee deliveries without reordering each time.
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Three subscription plans displayed | `src/components/subscriptions/SubscriptionPlanSelector.tsx` | `src/components/subscriptions/SubscriptionPlanSelector.test.tsx`, `e2e/subscriptions.spec.ts` |
+| 2 | Plan selection + subscribe | `src/app/actions/subscriptions.ts` | `src/app/actions/subscriptions.test.ts`, `e2e/subscriptions.spec.ts` |
+| 3 | Auth required to subscribe | `src/middleware.ts` | `e2e/subscriptions.spec.ts` |
+| 4 | Duplicate prevention | `src/app/actions/subscriptions.ts` | `src/app/actions/subscriptions.test.ts` |

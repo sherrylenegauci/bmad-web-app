@@ -124,3 +124,10 @@ Claude Opus 4.6
 - `package.json` — Added `test:coverage` script, added `@vitest/coverage-v8` devDependency
 - `package-lock.json` — Updated lockfile
 - `.github/workflows/ci.yml` — Changed test job to `npm run test:coverage`
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Coverage thresholds in CI | `vitest.config.ts`, `.github/workflows/ci.yml` | CI pipeline validates thresholds |
+| 2 | Coverage reporting | `vitest.config.ts` | `npm run test:coverage` |

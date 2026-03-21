@@ -222,3 +222,12 @@ e2e/
 - [Source: prd.md#FR2] — View pairings within a mood
 - [Source: prd.md#NFR2] — 500ms navigation
 - [Source: prd.md#NFR17-21] — Accessibility
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Pairing cards with coffee + vinyl | `src/components/shared/PairingCard.tsx` | `src/components/shared/PairingCard.test.tsx`, `e2e/pairings.spec.ts` |
+| 2 | Click → pairing detail view | `src/app/moods/[slug]/pairings/[id]/page.tsx` | `e2e/pairings.spec.ts` |
+| 3 | MoodTabBar for cross-mood nav | `src/components/shared/MoodTabBar.tsx` | `src/components/shared/MoodTabBar.test.tsx`, `e2e/pairings.spec.ts` |
+| 4 | Screen reader + keyboard support | `src/components/shared/PairingCard.tsx`, `src/components/shared/MoodTabBar.tsx` | `src/components/shared/PairingCard.test.tsx`, `src/components/shared/MoodTabBar.test.tsx` |

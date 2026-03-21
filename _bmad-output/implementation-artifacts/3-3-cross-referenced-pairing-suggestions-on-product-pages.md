@@ -197,3 +197,12 @@ e2e/
 - [Source: prd.md#FR3, FR4] — Cross-referenced pairing suggestions
 - [Source: ux-design-specification.md#PairingCard] — compact variant
 - [Source: prd.md#NFR17-18] — Accessibility, keyboard nav
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Coffee page shows vinyl suggestions | `src/components/shared/PairingSuggestionsSection.tsx`, `src/lib/queries/pairings.ts` | `src/components/shared/PairingSuggestionCard.test.tsx`, `src/lib/queries/pairings.test.ts`, `e2e/pairing-suggestions.spec.ts` |
+| 2 | Vinyl page shows coffee suggestions | `src/components/shared/PairingSuggestionsSection.tsx`, `src/lib/queries/pairings.ts` | `src/lib/queries/pairings.test.ts`, `e2e/pairing-suggestions.spec.ts` |
+| 3 | Click suggestion → product page | `src/components/shared/PairingSuggestionCard.tsx` | `e2e/pairing-suggestions.spec.ts` |
+| 4 | No section if no pairings | `src/components/shared/PairingSuggestionsSection.tsx` | `e2e/pairing-suggestions.spec.ts` |

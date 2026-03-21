@@ -124,3 +124,10 @@ Concurrency tests can be non-deterministic. Mitigations:
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Concurrent stock operations | `src/lib/services/stock.ts` | `src/test/integration/stock-concurrency.test.ts` |
+| 2 | Subscription atomicity | `src/app/actions/subscriptions.ts` | `src/test/integration/subscription-atomicity.test.ts` |

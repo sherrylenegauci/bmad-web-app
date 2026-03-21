@@ -40,3 +40,12 @@ so that I can exercise my right to be forgotten under GDPR.
 - Delete action: deletes user, handles errors
 - Privacy page: shows delete option, confirmation flow
 - Auth redirect for unauthenticated users
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Delete option on privacy page | `src/components/account/DeleteAccountSection.tsx` | `src/components/account/DeleteAccountSection.test.tsx`, `e2e/account.spec.ts` |
+| 2 | Type "DELETE" confirmation | `src/components/account/DeleteAccountSection.tsx` | `src/components/account/DeleteAccountSection.test.tsx`, `e2e/account.spec.ts` |
+| 3 | Cascade data deletion | `src/app/actions/account.ts` | `src/app/actions/account.test.ts`, `src/test/integration/auth.test.ts` |
+| 4 | Session invalidation + redirect | `src/app/actions/account.ts` | `src/app/actions/account.test.ts`, `e2e/account.spec.ts` |

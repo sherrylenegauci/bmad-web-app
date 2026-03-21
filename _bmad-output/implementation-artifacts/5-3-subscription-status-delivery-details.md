@@ -89,3 +89,12 @@ so that I know what's coming and when.
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Status display (plan, price, frequency) | `src/components/subscriptions/SubscriptionManagement.tsx` | `src/components/subscriptions/SubscriptionManagement.test.tsx`, `e2e/subscriptions.spec.ts` |
+| 2 | Delivery details (next date, product) | `src/components/subscriptions/SubscriptionManagement.tsx` | `e2e/subscriptions.spec.ts` |
+| 3 | Status badges (active, paused, cancelled) | `src/components/shared/SubscriptionStatusBadge.tsx` | `src/components/shared/SubscriptionStatusBadge.test.tsx`, `e2e/subscriptions.spec.ts` |
+| 4 | Empty state (no subscription) | `src/app/account/subscriptions/page.tsx` | `e2e/subscriptions.spec.ts` |

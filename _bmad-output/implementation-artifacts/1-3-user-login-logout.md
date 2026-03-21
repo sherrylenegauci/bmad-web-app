@@ -338,3 +338,13 @@ Modified files:
 - src/app/actions/auth.test.ts (added loginUser, logoutUser tests)
 - src/lib/auth/index.ts (added jwt.maxAge, session.maxAge)
 - src/app/page.tsx (auth state display with sign in/out)
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Valid credentials → JWT session | `src/lib/auth/index.ts`, `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `src/lib/auth/index.test.ts`, `e2e/login.spec.ts` |
+| 2 | Logout invalidates session | `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `e2e/login.spec.ts` |
+| 3 | 30-min session expiry (NFR9) | `src/lib/auth/index.ts`, `src/lib/auth/config.ts` | `src/lib/auth/config.test.ts`, `src/lib/auth/index.test.ts` |
+| 4 | Generic error, no email enumeration | `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `e2e/login.spec.ts` |
+| 5 | Rate limiting on login | `src/lib/rate-limit.ts` | `src/lib/rate-limit.test.ts`, `src/app/actions/auth.test.ts` |

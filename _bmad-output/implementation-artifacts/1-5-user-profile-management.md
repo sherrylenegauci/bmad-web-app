@@ -259,3 +259,12 @@ None — clean implementation, all tests passed first run.
 - `src/lib/validators/auth.test.ts` — added updateProfileSchema tests
 - `src/app/actions/auth.test.ts` — added updateProfile action tests
 - `e2e/account.spec.ts` — new E2E tests for account page
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | View profile page | `src/app/account/page.tsx` | `e2e/account.spec.ts` |
+| 2 | Update profile name | `src/app/actions/account.ts` | `src/lib/validators/auth.test.ts`, `src/app/actions/account.test.ts`, `e2e/account.spec.ts` |
+| 3 | Validation errors (empty name) | `src/lib/validators/auth.ts` | `src/lib/validators/auth.test.ts`, `e2e/account.spec.ts` |
+| 4 | Unauthenticated redirect to login | `src/middleware.ts` | `e2e/account.spec.ts` |

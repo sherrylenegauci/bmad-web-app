@@ -55,3 +55,10 @@ so that I can verify what I've typed and reduce failed attempts.
 - **Scope decision** — Post-checkout registration form (`PostCheckoutRegistration.tsx`) excluded; can be added later with a single import swap.
 - **aria-label collision** — Initial aria-labels "Show password"/"Hide password" caused Playwright's `getByLabel('Password')` to match 2 elements. Changed to "Show input"/"Hide input" to avoid the collision.
 - **No new dependencies** — Uses `Eye` and `EyeOff` from Lucide React (already installed).
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Toggle on login, register, reset | `src/components/ui/password-input.tsx` | `src/components/ui/password-input.test.tsx`, `e2e/register.spec.ts`, `e2e/login.spec.ts` |
+| 2 | Screen reader announcements | `src/components/ui/password-input.tsx` | `src/components/ui/password-input.test.tsx` |

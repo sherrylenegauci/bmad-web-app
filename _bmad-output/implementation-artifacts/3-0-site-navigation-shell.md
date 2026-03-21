@@ -176,3 +176,13 @@ e2e/navigation.spec.ts     (new)
 - [Source: ux-design-specification.md#Footer] — footer layout and content
 - [Source: architecture.md#Project Structure] — component locations, layout patterns
 - [Source: prd.md#NFR17-18] — WCAG 2.1 AA, keyboard navigation
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Sticky header with nav links | `src/components/layout/Header.tsx` | `src/components/layout/__tests__/Header.test.tsx`, `e2e/navigation.spec.ts` |
+| 2 | Mobile hamburger menu | `src/components/layout/MobileNav.tsx` | `src/components/layout/__tests__/MobileNav.test.tsx`, `e2e/navigation.spec.ts` |
+| 3 | Footer with links | `src/components/layout/Footer.tsx` | `src/components/layout/__tests__/Footer.test.tsx`, `e2e/navigation.spec.ts` |
+| 4 | Auth-aware header state | `src/components/layout/Header.tsx` | `src/components/layout/__tests__/Header.test.tsx`, `e2e/navigation.spec.ts` |
+| 5 | Keyboard navigation | `src/components/layout/Header.tsx` | `src/components/layout/__tests__/Header.test.tsx`, `e2e/navigation.spec.ts` |

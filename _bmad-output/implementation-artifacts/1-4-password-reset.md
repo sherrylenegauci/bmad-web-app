@@ -328,3 +328,12 @@ Modified files:
 - src/app/actions/auth.ts (added requestPasswordReset, resetPassword, hashToken)
 - src/app/actions/auth.test.ts (added 9 tests for new actions)
 - src/app/(auth)/login/page.tsx (added reset success banner)
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Secure time-limited reset token | `src/app/actions/auth.ts`, `src/lib/services/email.ts` | `src/app/actions/auth.test.ts`, `src/lib/services/email.test.ts`, `e2e/reset-password.spec.ts` |
+| 2 | Same response for any email | `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `e2e/reset-password.spec.ts` |
+| 3 | Password update + session invalidation | `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `e2e/reset-password.spec.ts` |
+| 4 | Expired token handling | `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `e2e/reset-password.spec.ts` |

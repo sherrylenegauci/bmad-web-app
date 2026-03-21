@@ -405,3 +405,12 @@ Modified files:
 - .env.local (added AUTH_SECRET)
 - package.json (added dependencies)
 - package-lock.json
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Email+password registration, Argon2id | `src/app/actions/auth.ts`, `src/lib/auth/index.ts` | `src/lib/validators/auth.test.ts`, `src/app/actions/auth.test.ts`, `e2e/register.spec.ts` |
+| 2 | Duplicate email error | `src/app/actions/auth.ts` | `src/app/actions/auth.test.ts`, `e2e/register.spec.ts` |
+| 3 | Inline Zod validation errors | `src/lib/validators/auth.ts` | `src/lib/validators/auth.test.ts`, `e2e/register.spec.ts` |
+| 4 | Accessible form (WCAG 2.1 AA) | `src/app/(auth)/register/page.tsx` | `e2e/register.spec.ts` |

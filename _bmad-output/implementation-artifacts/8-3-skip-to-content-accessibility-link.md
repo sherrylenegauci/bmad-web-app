@@ -150,3 +150,10 @@ Recent commits show:
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Skip link to main content | `src/components/layout/SkipToContent.tsx` | `src/components/layout/SkipToContent.test.tsx`, `e2e/skip-to-content.spec.ts` |
+| 2 | Visually hidden until focused | `src/components/layout/SkipToContent.tsx` | `src/components/layout/SkipToContent.test.tsx` |

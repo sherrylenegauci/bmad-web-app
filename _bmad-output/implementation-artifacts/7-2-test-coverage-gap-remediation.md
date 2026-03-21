@@ -103,3 +103,10 @@ Claude Opus 4.6
 - `src/lib/validators/subscriptions.test.ts` — NEW
 - `src/components/shared/Pagination.test.tsx` — MODIFIED: added 8 tests
 - `vitest.config.ts` — MODIFIED: raised thresholds to 80%, added exclusions
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Fill unit test gaps | All `src/**/*.test.ts(x)` files | `npm run test:coverage` |
+| 2 | Fill E2E test gaps | All `e2e/*.spec.ts` files | `npm run test:e2e` |

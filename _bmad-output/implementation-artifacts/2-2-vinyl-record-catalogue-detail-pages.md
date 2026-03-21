@@ -273,3 +273,14 @@ None — clean implementation mirroring Story 2.1 patterns.
 - `src/app/products/vinyl/[slug]/loading.tsx` (new) — Detail skeleton
 - `src/app/page.tsx` (modified) — Added "Browse Vinyl" link
 - `e2e/products-vinyl.spec.ts` (new) — 10 E2E tests
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Vinyl catalogue with ProductCards | `src/app/products/vinyl/page.tsx`, `src/components/shared/ProductCard.tsx` | `src/components/shared/ProductCard.test.tsx`, `e2e/products-vinyl.spec.ts` |
+| 2 | Click card → detail page | `src/app/products/vinyl/[slug]/page.tsx` | `e2e/products-vinyl.spec.ts` |
+| 3 | Full product info on detail | `src/app/products/vinyl/[slug]/page.tsx` | `e2e/products-vinyl.spec.ts` |
+| 4 | Mobile responsive layout | `src/components/shared/ProductCard.tsx` | `e2e/products-vinyl.spec.ts` |
+| 5 | Keyboard nav + screen reader | `src/components/shared/ProductCard.tsx` | `e2e/products-vinyl.spec.ts` |
+| 6 | Out-of-stock indicator | `src/components/shared/StockIndicator.tsx` | `src/components/shared/StockIndicator.test.tsx`, `e2e/products-vinyl.spec.ts` |

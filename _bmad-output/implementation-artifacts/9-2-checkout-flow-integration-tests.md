@@ -121,3 +121,11 @@ Flow:
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Full checkout integration | `src/app/actions/orders.ts` | `src/test/integration/checkout.test.ts` |
+| 2 | Stock validation during checkout | `src/lib/services/stock.ts` | `src/test/integration/checkout.test.ts` |
+| 3 | Order creation verification | `src/app/actions/orders.ts` | `src/test/integration/checkout.test.ts` |

@@ -170,3 +170,10 @@ vi.mock("@/lib/rate-limit", () => ({
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Auth flow integration | `src/lib/auth/index.ts` | `src/test/integration/auth.test.ts` |
+| 2 | Product query/filter integration | `src/lib/queries/products.ts` | `src/test/integration/product-queries.test.ts` |

@@ -167,3 +167,10 @@ Claude Opus 4.6
 - `.github/workflows/ci.yml` (modified — added lighthouse job)
 - `package.json` (modified — added @lhci/cli, lighthouse scripts)
 - `.gitignore` (modified — added .lighthouseci/)
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Lighthouse CI in pipeline | `lighthouserc.cjs`, `.github/workflows/ci.yml` | CI Lighthouse step |
+| 2 | Performance budgets | `lighthouserc.cjs` | Lighthouse assertions |

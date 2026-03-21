@@ -169,3 +169,10 @@ Claude Opus 4.6
 - `src/app/globals.css` (modified — WCAG AA colour contrast fixes)
 - `src/lib/db/seed.ts` (modified — mood colours, test user)
 - `src/components/shared/FeaturedPairingBlock.tsx` (modified — accessible badge text)
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | axe-core in E2E tests | `e2e/*.spec.ts` | `e2e/accessibility.spec.ts` |
+| 2 | WCAG 2.1 AA compliance | All UI components | `e2e/accessibility.spec.ts` |

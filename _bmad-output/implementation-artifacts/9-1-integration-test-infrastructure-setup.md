@@ -126,3 +126,11 @@ integration:
 ### Completion Notes List
 
 ### File List
+
+## Verification Checklist
+
+| AC# | Description | Key Components | Tests |
+|-----|-------------|----------------|-------|
+| 1 | Integration test framework | `src/test/integration/setup.ts` | `src/test/integration/smoke.test.ts` |
+| 2 | Database test utilities | `src/test/integration/helpers.ts` | `src/test/integration/smoke.test.ts` |
+| 3 | CI integration | `.github/workflows/ci.yml` | CI integration test step |
